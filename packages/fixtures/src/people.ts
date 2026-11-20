@@ -138,6 +138,14 @@ export const PERSONAS: readonly Persona[] = [
   // holder. Scoped to Larkspur Heights, so of the cost centres he sees only the Heights one (never head office,
   // sales or Gardens). He records Heights expenses and petty-cash counts and drafts the Heights budget.
   { id: 'lsp_budget_holder', tenantId: TENANT.id, principalId: 'usr_lsp_0021', app: 'backoffice', displayName: 'Rehan Saleem', email: 'rehan.saleem@example.com', ...holds(TENANT.id, 'budget_holder'), projectScope: ['prj_heights'] },
+  // ---- Gate E.9 (candidate; owner decision E-06, provisional): procurement's fictional people. The officer,
+  // approver and matcher work every Larkspur project; the storekeeper receives for Larkspur Heights only (the
+  // project-limited receiver of the procurement scope tests).
+  { id: 'lsp_procurement_officer', tenantId: TENANT.id, principalId: 'usr_lsp_0040', app: 'backoffice', displayName: 'Areeba Farooq', email: 'areeba.farooq@example.com', ...holds(TENANT.id, 'procurement_officer'), projectScope: 'all' },
+  { id: 'lsp_procurement_approver', tenantId: TENANT.id, principalId: 'usr_lsp_0041', app: 'backoffice', displayName: 'Danish Rafiq', email: 'danish.rafiq@example.com', ...holds(TENANT.id, 'procurement_approver'), projectScope: 'all' },
+  { id: 'lsp_storekeeper', tenantId: TENANT.id, principalId: 'usr_lsp_0042', app: 'backoffice', displayName: 'Yasir Nawaz', email: 'yasir.nawaz@example.com', ...holds(TENANT.id, 'storekeeper'), projectScope: ['prj_heights'] },
+  { id: 'lsp_invoice_matcher', tenantId: TENANT.id, principalId: 'usr_lsp_0043', app: 'backoffice', displayName: 'Sobia Hanif', email: 'sobia.hanif@example.com', ...holds(TENANT.id, 'invoice_matcher'), projectScope: 'all' },
+  // ---- end Gate E.9 ----
   {
     id: 'resident',
     tenantId: TENANT.id,

@@ -262,6 +262,10 @@ export interface BillView extends BillSummary {
   money: MoneyStates;
   history: PayablesEvent[];
   actions: { submit: boolean; approve: boolean; reject: boolean; cancel: boolean; instruct: boolean; attach: boolean };
+  // ---- Gate E.9 (candidate) ----
+  /** The bill is matched to a purchase order with a difference that no second person has approved (E-31): it cannot be approved yet. */
+  procurementHold?: 'match_exception_required';
+  // ---- end Gate E.9 ----
   /** Why the reader cannot decide (shown in words, never a silent missing button). */
   blocked?: 'own_bill' | 'not_submitted' | 'no_permission';
 }
@@ -603,6 +607,10 @@ export interface BvaRow {
   actualPosted: Money;
   /** Approved bills and expenses not posted: shown apart, never counted as actual. */
   approvedNotPosted: Money;
+  // ---- Gate E.9 (candidate) ----
+  /** "Committed — not an expense": open purchase orders, only for readers who may see them (never counted as actual). */
+  committed?: Money;
+  // ---- end Gate E.9 ----
   /** Budget − posted actual. */
   remaining: Money;
 }
@@ -617,6 +625,11 @@ export interface BvaBudget {
   billsIncluded: boolean;
   rows: BvaRow[];
   totals: { budget: Money; actualPosted: Money; approvedNotPosted: Money; remaining: Money };
+  // ---- Gate E.9 (candidate) ----
+  /** Purchase-order commitments are included for this budget (the reader may see the cost centre's orders). */
+  commitmentsIncluded?: boolean;
+  committedTotal?: Money;
+  // ---- end Gate E.9 ----
 }
 
 export interface BudgetVsActual {
@@ -629,5 +642,10 @@ export interface BudgetVsActual {
   entityTotals?: { budget: Money; actualPosted: Money; approvedNotPosted: Money; remaining: Money };
   postingPlanned: true;
   /** Commitments from open purchase orders arrive with E.9 (procurement). */
-  commitments: 'planned';
+  // Gate E.9 (candidate): 'included' when the reader may see purchase orders of at least one budget shown.
+  commitments: 'planned' | 'included';
+  // ---- Gate E.9 (candidate) ----
+  /** Entity-wide commitments, with `entityTotals` and only when every budget of the entity includes them. */
+  entityCommitted?: Money;
+  // ---- end Gate E.9 ----
 }

@@ -111,7 +111,11 @@
     "lsp_finance_controller": "Approve and post what someone else prepared. You never approve your own work.",
     "lsp_ledger_clerk": "Prepare journals for the finance controller to approve. Bank accounts and statements are not part of your role.",
     "lsp_records_clerk": "Keep Larkspur Heights’ documents: upload files and new versions, and draft templates for someone else to approve.",
-    "lsp_budget_holder": "Record Larkspur Heights expenses and cash counts, and draft its budget for someone else to approve."
+    "lsp_budget_holder": "Record Larkspur Heights expenses and cash counts, and draft its budget for someone else to approve.",
+    "lsp_procurement_officer": "Raise purchase requests, collect supplier quotes and prepare purchase orders for someone else to approve.",
+    "lsp_procurement_approver": "Approve purchase requests, orders, amendments and match exceptions that someone else prepared.",
+    "lsp_storekeeper": "Record what Larkspur Heights receives against issued purchase orders, never more than was ordered.",
+    "lsp_invoice_matcher": "Match supplier bills to purchase orders and their receipts, and raise an exception when anything differs."
   },
   "demo": {
     "signInTitle": "Choose a demo identity",
@@ -310,7 +314,11 @@
     "project_manager": "Project manager",
     "ledger_clerk": "Ledger clerk",
     "records_clerk": "Records clerk",
-    "budget_holder": "Budget holder"
+    "budget_holder": "Budget holder",
+    "procurement_officer": "Procurement officer",
+    "procurement_approver": "Procurement approver",
+    "storekeeper": "Storekeeper",
+    "invoice_matcher": "Invoice matching clerk"
   },
   "stepper": {
     "stepOf": "Step {{n}} of {{total}}",

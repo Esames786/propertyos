@@ -1,0 +1,39 @@
+# Gate E.9 Procurement — checkpoint
+
+Agent 2 of Wave 3 (owner directive 19 Nov 2026). Worktree `D:\laragon2\www\propertyos-e9`, branch
+`feature/gate-e9-procurement-claude` from `b9fdffa`. Ports 8973–8975 (`E2E_PORT_OFFSET=3800`). Test output in
+`test-results-e9/` (git-ignored).
+
+## Milestones
+
+| # | State | What |
+|---|---|---|
+| 1 | committed locally (targeted tests only) | Contracts, permissions, roles and personas, mock API (43 endpoints), seed, golden vectors, API tests, E.13 registry, E.8 server connections |
+| 2 | next | UI: the 8 screens, E.8 UI connections, i18n, register rows PARTIAL |
+| 3 | after | e2e, smoke, evidence specs; mutation checks |
+| 4 | after | complete runs on AC under the lock; docs; push; hand-off |
+
+## Milestone 1 (targeted checks)
+
+- Typecheck: clean (before the API test file).
+- Vitest: `procurement.test.ts` 12/12 (vectors), `procurement.api.test.ts` 37/37; developer + roles + contracts suites 541/541 after extending the pinned handler registry.
+
+## How to resume
+
+1. `git status`; read this file and `git log --oneline b9fdffa..`.
+2. Node: `export PATH=/d/laragon2/bin/nodejs/node-v20.20.1-win-x64:$PATH`.
+3. Continue with the next milestone in the table.
+
+## Owner decisions (provisional, fail-closed)
+
+- **E-06** new fictional Larkspur people, each with a role of its own: Areeba Farooq (`lsp_procurement_officer`,
+  `usr_lsp_0040`, all projects), Danish Rafiq (`lsp_procurement_approver`, `usr_lsp_0041`, all), Yasir Nawaz
+  (`lsp_storekeeper`, `usr_lsp_0042`, Larkspur Heights only), Sobia Hanif (`lsp_invoice_matcher`, `usr_lsp_0043`,
+  all). No existing role or person gains anything; D-INT-07 is not extended; none holds an E.8 permission.
+- **E-07** permissions (module `procurement`): `procurement.manage`, `purchase_request.approve`,
+  `purchase_order.approve`, `goods_receipt.record`, `procurement.match`, `match_exception.approve`.
+- **E-31** zero tolerance; a bill matched with a difference is held in E.8 until a second person approves the
+  exception; the lowest quote is never selected automatically; a selection needs a written reason.
+- **E-27** no thresholds; every request, order and amendment needs a second person.
+- **E-17 / E-18** no journal, posting, payment or settlement; an order is "Committed — not an expense".
+- Commitments in budget vs actual only for readers who may also see the cost centre's orders (`procurement.view`).

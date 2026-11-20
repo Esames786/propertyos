@@ -35,6 +35,12 @@ import {
   Ticket,
   UserRound,
   Wrench,
+  // ---- Gate E.9 (candidate) ----
+  PackageCheck,
+  Scale,
+  ShieldAlert,
+  ShoppingCart,
+  // ---- end Gate E.9 ----
   type LucideIcon,
 } from 'lucide-react';
 import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react';
@@ -89,6 +95,13 @@ export const TYPE_ICON: Record<WorkspaceRecordType, LucideIcon> = {
   supplier_payment: Banknote,
   expense: Wallet,
   budget: PiggyBank,
+  // ---- Gate E.9 (candidate): purchase requests, RFQs, purchase orders, receipts and match exceptions ----
+  purchase_request: ClipboardList,
+  rfq: Scale,
+  purchase_order: ShoppingCart,
+  goods_receipt: PackageCheck,
+  match_exception: ShieldAlert,
+  // ---- end Gate E.9 ----
 };
 
 /** A reference never breaks inside itself: it moves to the next line whole (320 px at 200 % text). */

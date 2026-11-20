@@ -39,3 +39,6 @@ export * from './pricing';
 // ---- Gate E.8 (integration candidate) ----
 export * from './payables'; // E.8: suppliers, payables and expenses
 // ---- end Gate E.8 ----
+// ---- Gate E.9 (candidate) ----
+export * from './procurement'; // E.9: purchase requests, RFQs, supplier quotes, purchase orders, receipts and the three-way match
+// ---- end Gate E.9 ----

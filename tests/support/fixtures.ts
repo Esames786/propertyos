@@ -42,6 +42,12 @@ export type PersonaId =
   | 'lsp_records_clerk'
   // Gate E.8 (integration candidate; owner decision E-06, provisional): the Larkspur Heights budget holder.
   | 'lsp_budget_holder'
+  // ---- Gate E.9 (candidate; owner decision E-06, provisional): procurement's four fictional people ----
+  | 'lsp_procurement_officer'
+  | 'lsp_procurement_approver'
+  | 'lsp_storekeeper'
+  | 'lsp_invoice_matcher'
+  // ---- end Gate E.9 ----
   | 'supreme_admin'
   | 'commercial_approver'
   | 'platform_support';

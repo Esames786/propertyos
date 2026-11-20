@@ -8,6 +8,9 @@ import { resolveRecord } from './registry';
 // ---- Gate E.8 (integration candidate) ----
 import { PAYABLES_ACTIVITY_SOURCE } from '../payables/records';
 // ---- end Gate E.8 ----
+// ---- Gate E.9 (candidate) ----
+import { PROCUREMENT_ACTIVITY_SOURCE } from '../procurement/records';
+// ---- end Gate E.9 ----
 
 /**
  * Gate E.13 recent activity (HOME-005), projected by the reader's scope before it is serialised
@@ -67,6 +70,10 @@ const SOURCES: readonly Source[] = [
   },
   // Gate E.8 (integration candidate): each payables record's own history, projected by the reader's scope.
   PAYABLES_ACTIVITY_SOURCE,
+  // ---- Gate E.9 (candidate) ----
+  // Each procurement record's own history, projected by the reader's scope (an order's bill events by E.8's rule).
+  PROCUREMENT_ACTIVITY_SOURCE,
+  // ---- end Gate E.9 ----
 ];
 
 export function activityFor(ctx: HandlerContext, range: ActivityRange, group: ActivityGroup | 'all', who: 'all' | 'mine'): { items: ActivityItem[]; groups: ActivityGroup[] } {

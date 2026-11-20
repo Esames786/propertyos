@@ -49,6 +49,9 @@ import { PERSONAS } from '../../people';
 import { problem, stamp } from '../../society/handlers';
 import { costCentreVisible, entityVisible, entityWhole, requireEntity, type ScopeNeed } from '../scope';
 import { AMOUNT, approvedVersion, BILL_FROM, BUDGET_FROM, budgetVsActual, can, countTotal, EXPENSE_FROM, fiscalYearBounds, instructable, isDate, lineTotal, money, openVersion, paisa, PAYMENT_FROM, sum, validNotes } from './rules';
+// ---- Gate E.9 (candidate) ----
+import { matchHoldsBill, withCommitments } from '../procurement/bridge';
+// ---- end Gate E.9 ----
 import { nextRef, type StoredBill, type StoredBudget, type StoredEvent, type StoredExpense, type StoredPayment, type StoredSupplier } from './state';
 import {
   BILL_APPROVE,
@@ -485,6 +488,11 @@ function billAction(action: 'submit' | 'approve' | 'reject' | 'cancel') {
     const b0 = findBill(p0, ctx.params.id, need);
     // (3) state.
     if (!can(BILL_FROM, action, b0.state)) stateConflict(ctx);
+    // ---- Gate E.9 (candidate): (3) the bill's state includes its three-way match. A bill matched to a purchase order
+    // with a difference is not approved until a second person approves the match exception (E-31, fail closed),
+    // whatever the approver's own procurement access. Nothing changes.
+    if (action === 'approve' && matchHoldsBill(ctx, b0.id)) problem(ctx, 409, 'match_exception_required', 'procurement:problems.matchExceptionRequired');
+    // ---- end Gate E.9 ----
     // (5) maker ≠ checker, by principal.
     if ((action === 'approve' || action === 'reject') && ownBill(p0, b0)) refuse(ctx, 403, 'separation_of_duties', 'ownBill');
     // (6) validation.
@@ -1171,7 +1179,7 @@ export const PAYABLES_HANDLERS: readonly Handler[] = [
   { method: 'POST', pattern: path('/budgets/:id/versions/:sub/withdraw'), access: write('budget.manage'), handle: versionAction('withdraw') },
   { method: 'POST', pattern: path('/budgets/:id/versions/:sub/approve'), access: write('budget.approve'), handle: versionAction('approve') },
   { method: 'POST', pattern: path('/budgets/:id/versions/:sub/reject'), access: write('budget.approve'), handle: versionAction('reject') },
-  { method: 'GET', pattern: path('/budget-vs-actual'), access: read('expense.view'), handle: bva },
+  { method: 'GET', pattern: path('/budget-vs-actual'), access: read('expense.view'), handle: (ctx) => withCommitments(ctx, bva(ctx)) /* Gate E.9 (candidate): purchase-order commitments */ },
 ];
 
 /** Unused export guard: the vocabulary this module serves (kept for the register's mock_api column). */

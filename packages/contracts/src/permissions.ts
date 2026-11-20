@@ -185,6 +185,22 @@ export const PERMISSIONS = [
   'budget.manage',
   'budget.approve',
   // ---- end Gate E.8 ----
+  // ---- Gate E.9 (candidate) ----
+  // Procurement (owner decision E-07, provisional; conservative names). `procurement.view` (existing) reads the
+  // area; every maker-checker pair is split in two. No starter set and no existing person holds any of them
+  // (E-06): only new fictional Larkspur people do (role-templates.ts GATE_E9_ROLES).
+  // Maker: purchase requests, RFQs, supplier quotes, the quote selection, purchase orders and amendments.
+  'procurement.manage',
+  // Checkers: approve a purchase request; approve a purchase order or an amendment (never one's own).
+  'purchase_request.approve',
+  'purchase_order.approve',
+  // Records goods and service receipts against issued purchase orders (never above the ordered quantity).
+  'goods_receipt.record',
+  // Matches a supplier bill (E.8) to a purchase order and its receipts, and raises a match exception.
+  'procurement.match',
+  // Checker: approves a three-way match exception someone else raised (owner decision E-31: zero tolerance).
+  'match_exception.approve',
+  // ---- end Gate E.9 ----
   // Platform HQ (central plane, V3.1). Operators are a separate principal type from tenant staff.
   'platform.dashboard.view',
   'platform.tenants.view',

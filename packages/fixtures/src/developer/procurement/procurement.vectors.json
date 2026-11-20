@@ -1,0 +1,127 @@
+{
+  "about": "Gate E.9 (candidate) golden vectors: exact procurement arithmetic (integer paisa, quantities in integer thousandths, half-up rounding of each line to the paisa), receipts that never exceed the order, the zero-tolerance three-way match (owner decision E-31) and commitments (\"Committed — not an expense\"). No tax rule exists (E.8 has none).",
+  "quantities": [
+    { "text": "12", "milli": "12000", "normal": "12.000" },
+    { "text": "12.5", "milli": "12500", "normal": "12.500" },
+    { "text": "0.001", "milli": "1", "normal": "0.001" },
+    { "text": "2,400", "milli": "2400000", "normal": "2400.000" },
+    { "text": "9999999.999", "milli": "9999999999", "normal": "9999999.999" }
+  ],
+  "invalidQuantities": ["", "abc", "1.2345", "-1", "1e3", "12345678", ".5", "1.", "0x10"],
+  "rounding": [
+    { "name": "exact", "quantity": "3", "unitPrice": "1250.00", "total": "3750.00" },
+    { "name": "1.333 paisa rounds down to one paisa", "quantity": "1.333", "unitPrice": "0.01", "total": "0.01" },
+    { "name": "half a paisa rounds up", "quantity": "0.5", "unitPrice": "0.01", "total": "0.01" },
+    { "name": "less than half a paisa rounds down", "quantity": "0.499", "unitPrice": "0.01", "total": "0.00" },
+    { "name": "2.5 kg at Rs 33.33", "quantity": "2.5", "unitPrice": "33.33", "total": "83.33" },
+    { "name": "18.5 tonnes of steel", "quantity": "18.5", "unitPrice": "265000.00", "total": "4902500.00" },
+    { "name": "large figures stay exact", "quantity": "9999999.999", "unitPrice": "999999999.99", "total": "9999999998900000.00" },
+    { "name": "0.125 at Rs 0.10 (1.25 paisa) rounds down", "quantity": "0.125", "unitPrice": "0.10", "total": "0.01" },
+    { "name": "0.375 at Rs 0.10 (3.75 paisa) rounds up", "quantity": "0.375", "unitPrice": "0.10", "total": "0.04" }
+  ],
+  "documents": [
+    {
+      "name": "the total is the sum of rounded lines, not the rounded sum",
+      "lines": [{ "quantity": "0.5", "unitPrice": "0.01" }, { "quantity": "0.5", "unitPrice": "0.01" }, { "quantity": "0.5", "unitPrice": "0.01" }],
+      "total": "0.03"
+    },
+    {
+      "name": "the Tower C request",
+      "lines": [{ "quantity": "2400", "unitPrice": "1240.00" }, { "quantity": "18.5", "unitPrice": "265000.00" }],
+      "total": "7878500.00"
+    }
+  ],
+  "receipts": [
+    { "name": "within the order", "ordered": "100", "received": "60", "requested": "40", "refused": null, "remaining": "40.000" },
+    { "name": "one thousandth over", "ordered": "100", "received": "60", "requested": "40.001", "refused": "over_receipt", "remaining": "40.000" },
+    { "name": "fully received", "ordered": "100", "received": "100", "requested": "0.001", "refused": "over_receipt", "remaining": "0.000" },
+    { "name": "zero is not a receipt", "ordered": "100", "received": "0", "requested": "0", "refused": "not_positive", "remaining": "100.000" },
+    { "name": "the whole order at once", "ordered": "2400", "received": "0", "requested": "2400", "refused": null, "remaining": "2400.000" }
+  ],
+  "concurrentReceipts": {
+    "about": "Two receipts of 60 against an order of 100, decided one after the other on the same state (the handler checks and writes atomically): the first fits, the second does not.",
+    "ordered": "100",
+    "first": "60",
+    "second": "60",
+    "results": ["accepted", "over_receipt"]
+  },
+  "progress": [
+    { "lines": [{ "ordered": "10", "received": "0" }, { "ordered": "5", "received": "0" }], "progress": "none" },
+    { "lines": [{ "ordered": "10", "received": "10" }, { "ordered": "5", "received": "0" }], "progress": "partial" },
+    { "lines": [{ "ordered": "10", "received": "10" }, { "ordered": "5", "received": "5" }], "progress": "complete" }
+  ],
+  "match": [
+    { "name": "exact: received, billed at the ordered price", "unitPrice": "1240.00", "received": "2400", "billedElsewhere": "0", "billedQty": "2400", "billedAmount": "2976000.00", "available": "2400.000", "expected": "2976000.00", "variance": "0.00", "issues": [] },
+    { "name": "a part bill of what was received", "unitPrice": "1240.00", "received": "1500", "billedElsewhere": "0", "billedQty": "1500", "billedAmount": "1860000.00", "available": "1500.000", "expected": "1860000.00", "variance": "0.00", "issues": [] },
+    { "name": "billed more than received", "unitPrice": "1240.00", "received": "1500", "billedElsewhere": "0", "billedQty": "1600", "billedAmount": "1984000.00", "available": "1500.000", "expected": "1984000.00", "variance": "0.00", "issues": ["quantity_over_received"] },
+    { "name": "one paisa over the ordered price (zero tolerance)", "unitPrice": "1240.00", "received": "1500", "billedElsewhere": "0", "billedQty": "1500", "billedAmount": "1860000.01", "available": "1500.000", "expected": "1860000.00", "variance": "0.01", "issues": ["price_differs"] },
+    { "name": "under the ordered price is a difference too", "unitPrice": "1240.00", "received": "1500", "billedElsewhere": "0", "billedQty": "1500", "billedAmount": "1850000.00", "available": "1500.000", "expected": "1860000.00", "variance": "-10000.00", "issues": ["price_differs"] },
+    { "name": "both differ", "unitPrice": "265000.00", "received": "10", "billedElsewhere": "0", "billedQty": "12", "billedAmount": "3200000.00", "available": "10.000", "expected": "3180000.00", "variance": "20000.00", "issues": ["quantity_over_received", "price_differs"] },
+    { "name": "already billed on another bill", "unitPrice": "1240.00", "received": "2400", "billedElsewhere": "1500", "billedQty": "1000", "billedAmount": "1240000.00", "available": "900.000", "expected": "1240000.00", "variance": "0.00", "issues": ["quantity_over_received"] },
+    { "name": "nothing received yet", "unitPrice": "185000.00", "received": "0", "billedElsewhere": "0", "billedQty": "1", "billedAmount": "185000.00", "available": "0.000", "expected": "185000.00", "variance": "0.00", "issues": ["quantity_over_received"] },
+    { "name": "a rounded line price", "unitPrice": "33.33", "received": "2.5", "billedElsewhere": "0", "billedQty": "2.5", "billedAmount": "83.33", "available": "2.500", "expected": "83.33", "variance": "0.00", "issues": [] }
+  ],
+  "matchResults": [
+    { "issues": [[], []], "result": "matched" },
+    { "issues": [[], ["price_differs"]], "result": "mismatch" },
+    { "issues": [["quantity_over_received"]], "result": "mismatch" }
+  ],
+  "commitments": [
+    { "name": "an approved order commits all of it", "state": "approved", "lines": [{ "category": "materials", "quantity": "2400", "unitPrice": "1240.00", "approvedBilled": "0.00" }], "committed": ["2976000.00"] },
+    { "name": "an issued order, part billed and approved", "state": "issued", "lines": [{ "category": "materials", "quantity": "2400", "unitPrice": "1240.00", "approvedBilled": "1860000.00" }], "committed": ["1116000.00"] },
+    { "name": "a bill not yet approved does not reduce the commitment (the caller passes approved bills only)", "state": "issued", "lines": [{ "category": "materials", "quantity": "10", "unitPrice": "100.00", "approvedBilled": "0.00" }], "committed": ["1000.00"] },
+    { "name": "over-billed never goes negative", "state": "issued", "lines": [{ "category": "materials", "quantity": "10", "unitPrice": "100.00", "approvedBilled": "1200.00" }], "committed": ["0.00"] },
+    { "name": "a draft commits nothing", "state": "draft", "lines": [{ "category": "materials", "quantity": "10", "unitPrice": "100.00", "approvedBilled": "0.00" }], "committed": ["0.00"] },
+    { "name": "awaiting approval commits nothing", "state": "submitted", "lines": [{ "category": "materials", "quantity": "10", "unitPrice": "100.00", "approvedBilled": "0.00" }], "committed": ["0.00"] },
+    { "name": "a closed order releases what was left", "state": "closed", "lines": [{ "category": "materials", "quantity": "10", "unitPrice": "100.00", "approvedBilled": "500.00" }], "committed": ["0.00"] },
+    { "name": "a cancelled order commits nothing", "state": "cancelled", "lines": [{ "category": "contractors", "quantity": "1", "unitPrice": "185000.00", "approvedBilled": "0.00" }], "committed": ["0.00"] },
+    { "name": "per line, with rounding", "state": "approved", "lines": [{ "category": "materials", "quantity": "2.5", "unitPrice": "33.33", "approvedBilled": "0.00" }, { "category": "contractors", "quantity": "1", "unitPrice": "185000.00", "approvedBilled": "185000.00" }], "committed": ["83.33", "0.00"] }
+  ],
+  "commitmentsByCategory": {
+    "orders": [
+      { "state": "approved", "lines": [{ "category": "materials", "quantity": "2400", "unitPrice": "1240.00", "approvedBilled": "0.00" }, { "category": "materials", "quantity": "18.5", "unitPrice": "265000.00", "approvedBilled": "0.00" }] },
+      { "state": "issued", "lines": [{ "category": "contractors", "quantity": "1", "unitPrice": "185000.00", "approvedBilled": "0.00" }] },
+      { "state": "draft", "lines": [{ "category": "materials", "quantity": "100", "unitPrice": "100.00", "approvedBilled": "0.00" }] }
+    ],
+    "byCategory": { "materials": "7878500.00", "contractors": "185000.00" }
+  },
+  "lowest": [
+    { "name": "one lowest", "quotes": [{ "id": "a", "total": "100.00", "live": true }, { "id": "b", "total": "90.00", "live": true }], "lowest": ["b"] },
+    { "name": "a tie: both are lowest, neither is chosen", "quotes": [{ "id": "a", "total": "90.00", "live": true }, { "id": "b", "total": "90.00", "live": true }], "lowest": ["a", "b"] },
+    { "name": "a withdrawn or expired quote is not compared", "quotes": [{ "id": "a", "total": "50.00", "live": false }, { "id": "b", "total": "90.00", "live": true }], "lowest": ["b"] },
+    { "name": "no live quote", "quotes": [{ "id": "a", "total": "50.00", "live": false }], "lowest": [] }
+  ],
+  "transitions": {
+    "pr": [
+      { "action": "submit", "from": "draft", "allowed": true },
+      { "action": "submit", "from": "submitted", "allowed": false },
+      { "action": "approve", "from": "submitted", "allowed": true },
+      { "action": "approve", "from": "draft", "allowed": false },
+      { "action": "approve", "from": "approved", "allowed": false },
+      { "action": "reject", "from": "submitted", "allowed": true },
+      { "action": "cancel", "from": "approved", "allowed": false },
+      { "action": "raiseRfq", "from": "approved", "allowed": true },
+      { "action": "raiseRfq", "from": "submitted", "allowed": false }
+    ],
+    "po": [
+      { "action": "edit", "from": "draft", "allowed": true },
+      { "action": "edit", "from": "submitted", "allowed": false },
+      { "action": "edit", "from": "approved", "allowed": false },
+      { "action": "edit", "from": "issued", "allowed": false },
+      { "action": "amend", "from": "approved", "allowed": true },
+      { "action": "amend", "from": "issued", "allowed": true },
+      { "action": "amend", "from": "draft", "allowed": false },
+      { "action": "amend", "from": "closed", "allowed": false },
+      { "action": "receive", "from": "issued", "allowed": true },
+      { "action": "receive", "from": "approved", "allowed": false },
+      { "action": "receive", "from": "closed", "allowed": false },
+      { "action": "receive", "from": "cancelled", "allowed": false },
+      { "action": "approve", "from": "submitted", "allowed": true },
+      { "action": "approve", "from": "approved", "allowed": false },
+      { "action": "issue", "from": "approved", "allowed": true },
+      { "action": "issue", "from": "submitted", "allowed": false },
+      { "action": "close", "from": "issued", "allowed": true },
+      { "action": "cancel", "from": "closed", "allowed": false }
+    ]
+  }
+}
