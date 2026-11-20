@@ -310,7 +310,10 @@
     "project_manager": "پروجیکٹ مینیجر",
     "ledger_clerk": "لیجر کلرک",
     "records_clerk": "ریکارڈ کلرک",
-    "budget_holder": "بجٹ ہولڈر"
+    "budget_holder": "بجٹ ہولڈر",
+    "site_engineer": "سائٹ انجینئر",
+    "certifying_engineer": "تصدیقی انجینئر",
+    "communications_reviewer": "کمیونیکیشن ریویوئر"
   },
   "stepper": {
     "stepOf": "{{total}} میں سے مرحلہ {{n}}",

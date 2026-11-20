@@ -8,6 +8,9 @@ import { LEDGER_RECORD_PROVIDERS } from '../ledger/records';
 // ---- Gate E.8 (integration candidate) ----
 import { PAYABLES_RECORD_PROVIDERS } from '../payables/records';
 // ---- end Gate E.8 ----
+// ---- Gate E.10 (candidate) ----
+import { CONSTRUCTION_RECORD_PROVIDERS } from '../construction/records';
+// ---- end Gate E.10 ----
 import { CORE_PROVIDERS, otherSearch, resolveWith, type RecordProvider } from './records';
 import { isFavourite } from './store';
 
@@ -19,12 +22,14 @@ import { isFavourite } from './store';
  * the same id prefix (registry.integration.test.ts), so order never decides anything.
  */
 // Gate E.8 (integration candidate): PAYABLES_RECORD_PROVIDERS (supplier, bill, payment instruction, expense, budget) before CORE_PROVIDERS.
-export const PROVIDERS: readonly RecordProvider[] = [...DOCUMENT_PROVIDERS, ...CRM_RECORD_PROVIDERS, ...INVENTORY_RECORD_PROVIDERS, ...LEDGER_RECORD_PROVIDERS, ...PAYABLES_RECORD_PROVIDERS, ...CORE_PROVIDERS];
+// Gate E.10 (candidate): CONSTRUCTION_RECORD_PROVIDERS (milestone, certification, construction update) after E.8's.
+export const PROVIDERS: readonly RecordProvider[] = [...DOCUMENT_PROVIDERS, ...CRM_RECORD_PROVIDERS, ...INVENTORY_RECORD_PROVIDERS, ...LEDGER_RECORD_PROVIDERS, ...PAYABLES_RECORD_PROVIDERS, /* Gate E.10 (candidate) */ ...CONSTRUCTION_RECORD_PROVIDERS, ...CORE_PROVIDERS];
 
 export const resolveRecord = (ctx: HandlerContext, id: string): RecordRef | null => resolveWith(PROVIDERS, ctx, id);
 
 // Gate E.8 (integration candidate): supplier … budget, after the ledger's kinds.
-const TYPE_ORDER: readonly WorkspaceRecordType[] = ['document', 'lead', 'opportunity', 'visit', 'party', 'unit', 'project', 'storage', 'invoice', 'account', 'journal', 'supplier', 'supplier_bill', 'supplier_payment', 'expense', 'budget', 'lease', 'template', 'request', 'maintenance', 'pass', 'vehicle', 'notice', 'tenant'];
+// Gate E.10 (candidate): milestone, certification, construction_update, after E.8's kinds.
+const TYPE_ORDER: readonly WorkspaceRecordType[] = ['document', 'lead', 'opportunity', 'visit', 'party', 'unit', 'project', 'storage', 'invoice', 'account', 'journal', 'supplier', 'supplier_bill', 'supplier_payment', 'expense', 'budget', /* Gate E.10 (candidate) */ 'milestone', 'certification', 'construction_update', 'lease', 'template', 'request', 'maintenance', 'pass', 'vehicle', 'notice', 'tenant'];
 const byTypeOrder = (a: WorkspaceRecordType, b: WorkspaceRecordType) => TYPE_ORDER.indexOf(a) - TYPE_ORDER.indexOf(b);
 
 export const PAGE_SIZE = 20;

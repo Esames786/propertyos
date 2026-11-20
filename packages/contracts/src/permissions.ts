@@ -185,6 +185,17 @@ export const PERMISSIONS = [
   'budget.manage',
   'budget.approve',
   // ---- end Gate E.8 ----
+  // ---- Gate E.10 (candidate) ----
+  // Construction (owner decision E-07, provisional; conservative names). `construction.view` already exists and
+  // reads the area; every maker-checker pair is split in two. No starter set and no existing role or person holds
+  // any of them (E-06): three new fictional Larkspur people do (role-templates.ts).
+  // Maker: milestone plan revisions, progress reports (with an evidence document) and construction updates.
+  'construction.manage',
+  // Checkers: approve a plan revision and certify a progress report (never their own); approve an update for
+  // publication or return it (never their own). Publishing to buyers stays off (E-21).
+  'construction.certify',
+  'construction.publication.approve',
+  // ---- end Gate E.10 ----
   // Platform HQ (central plane, V3.1). Operators are a separate principal type from tenant staff.
   'platform.dashboard.view',
   'platform.tenants.view',

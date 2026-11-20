@@ -310,7 +310,10 @@
     "project_manager": "Project manager",
     "ledger_clerk": "Ledger clerk",
     "records_clerk": "Records clerk",
-    "budget_holder": "Budget holder"
+    "budget_holder": "Budget holder",
+    "site_engineer": "Site engineer",
+    "certifying_engineer": "Certifying engineer",
+    "communications_reviewer": "Communications reviewer"
   },
   "stepper": {
     "stepOf": "Step {{n}} of {{total}}",

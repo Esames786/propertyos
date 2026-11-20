@@ -137,7 +137,10 @@
     "expense.view": "See expenses and budgets",
     "expense.approve": "Approve expenses and claims, witness cash counts",
     "budget.manage": "Prepare budget versions",
-    "budget.approve": "Approve budget versions"
+    "budget.approve": "Approve budget versions",
+    "construction.manage": "Draft milestone plan revisions, progress reports and construction updates",
+    "construction.certify": "Approve plan revisions and certify progress reports",
+    "construction.publication.approve": "Approve construction updates for publication"
   },
   "hub": {
     "nav": {
@@ -177,7 +180,10 @@
       "supplier_bill": "Supplier bill",
       "supplier_payment": "Payment instruction",
       "expense": "Expense",
-      "budget": "Budget"
+      "budget": "Budget",
+      "milestone": "Milestone",
+      "certification": "Progress report",
+      "construction_update": "Construction update"
     },
     "typesPlural": {
       "lead": "Leads",
@@ -203,7 +209,10 @@
       "supplier_bill": "Supplier bills",
       "supplier_payment": "Payment instructions",
       "expense": "Expenses and claims",
-      "budget": "Budgets"
+      "budget": "Budgets",
+      "milestone": "Milestones",
+      "certification": "Progress reports",
+      "construction_update": "Construction updates"
     },
     "today": "Today",
     "sessionNote": "Kept for this sign-in only: signing out or switching identity clears this list. A record you can no longer open disappears from it.",
@@ -304,7 +313,10 @@
         "bill_approval": "Supplier bill waiting for approval",
         "payment_approval": "Payment instruction waiting for approval (not a payment)",
         "expense_approval": "Expense waiting for approval",
-        "budget_approval": "Budget version {{version}} waiting for approval"
+        "budget_approval": "Budget version {{version}} waiting for approval",
+        "certification_review": "Progress report waiting for certification ({{progress}} %)",
+        "plan_review": "Milestone plan revision {{version}} waiting for approval",
+        "update_review": "Construction update waiting for review"
       },
       "kindName": {
         "follow_up": "Follow-ups",
@@ -320,7 +332,10 @@
         "bill_approval": "Bill approvals",
         "payment_approval": "Payment instruction approvals",
         "expense_approval": "Expense approvals",
-        "budget_approval": "Budget approvals"
+        "budget_approval": "Budget approvals",
+        "certification_review": "Certifications",
+        "plan_review": "Plan revisions",
+        "update_review": "Update reviews"
       },
       "action": {
         "follow_up": "Log follow-up",
@@ -336,7 +351,10 @@
         "bill_approval": "Review bill",
         "payment_approval": "Review instruction",
         "expense_approval": "Review expense",
-        "budget_approval": "Review budget"
+        "budget_approval": "Review budget",
+        "certification_review": "Review evidence",
+        "plan_review": "Review revision",
+        "update_review": "Review update"
       },
       "approvalItem": "{{label}}",
       "due": "Due {{when}}",
@@ -387,7 +405,8 @@
         "crm": "Sales",
         "documents": "Documents",
         "templates": "Templates and policies",
-        "payables": "Payables and expenses"
+        "payables": "Payables and expenses",
+        "construction": "Construction"
       },
       "you": "You",
       "more": "Show older activity",
@@ -408,7 +427,10 @@
         "paymentInstructions": "Payment instructions (not settled)",
         "budgets": "Budgets this bill counts against",
         "budget": "Budget this expense counts against",
-        "expenses": "Expenses on this cost centre"
+        "expenses": "Expenses on this cost centre",
+        "progressReports": "Progress reports",
+        "constructionUpdates": "Construction updates",
+        "milestone": "Milestone"
       },
       "documents_one": "Documents ({{count}})",
       "documents_other": "Documents ({{count}})",

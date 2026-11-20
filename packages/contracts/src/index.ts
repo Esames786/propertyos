@@ -39,3 +39,6 @@ export * from './pricing';
 // ---- Gate E.8 (integration candidate) ----
 export * from './payables'; // E.8: suppliers, payables and expenses
 // ---- end Gate E.8 ----
+// ---- Gate E.10 (candidate) ----
+export * from './construction'; // E.10: milestones, certification, construction updates (publication off, E-21)
+// ---- end Gate E.10 ----

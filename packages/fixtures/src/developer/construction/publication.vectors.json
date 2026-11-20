@@ -1,0 +1,48 @@
+{
+  "description": "Gate E.10 publication audience (owner decision E-21, proposed default, NOT approved): verified buyers whose booking of a unit of the project (or of the update's tower) is in force on the day, co-buyers included; cancelled, transferred-out, unverified and not-in-force holdings never count; a person counts once. A count, never a list.",
+  "on": "2026-10-26",
+  "holdings": [
+    { "id": "h1", "partyId": "p_a", "projectId": "prj_x", "towerId": "twr_a", "role": "buyer", "verified": true, "booking": "in_force", "from": "2025-01-01" },
+    { "id": "h2", "partyId": "p_b", "projectId": "prj_x", "towerId": "twr_b", "role": "buyer", "verified": true, "booking": "in_force", "from": "2025-03-01" },
+    { "id": "h3", "partyId": "p_c", "projectId": "prj_x", "towerId": "twr_b", "role": "co_buyer", "verified": true, "booking": "in_force", "from": "2025-03-01" },
+    { "id": "h4", "partyId": "p_d", "projectId": "prj_x", "towerId": "twr_b", "role": "buyer", "verified": true, "booking": "cancelled", "from": "2025-02-01", "to": "2026-06-30" },
+    { "id": "h5", "partyId": "p_e", "projectId": "prj_x", "towerId": "twr_b", "role": "buyer", "verified": true, "booking": "transferred", "from": "2024-05-01", "to": "2026-04-01" },
+    { "id": "h6", "partyId": "p_f", "projectId": "prj_x", "towerId": "twr_b", "role": "buyer", "verified": false, "booking": "in_force", "from": "2026-10-20" },
+    { "id": "h7", "partyId": "p_g", "projectId": "prj_x", "towerId": "twr_b", "role": "buyer", "verified": true, "booking": "in_force", "from": "2026-11-15" },
+    { "id": "h8", "partyId": "p_b", "projectId": "prj_x", "towerId": "twr_a", "role": "buyer", "verified": true, "booking": "in_force", "from": "2025-08-01" },
+    { "id": "h9", "partyId": "p_h", "projectId": "prj_y", "towerId": "twr_y", "role": "buyer", "verified": true, "booking": "in_force", "from": "2025-01-01" },
+    { "id": "h10", "partyId": "p_i", "projectId": "prj_x", "towerId": "twr_b", "role": "co_buyer", "verified": true, "booking": "cancelled", "from": "2025-02-01", "to": "2026-06-30" }
+  ],
+  "cases": [
+    {
+      "name": "tower B buyers only: the buyer and the co-buyer of the in-force booking",
+      "scope": { "projectId": "prj_x", "towerId": "twr_b" },
+      "count": 2,
+      "excluded": { "other_project": 1, "other_tower": 2, "unverified": 1, "cancelled": 2, "transferred": 1, "not_in_force": 1 }
+    },
+    {
+      "name": "the whole project: a person with units in two towers counts once",
+      "scope": { "projectId": "prj_x" },
+      "count": 3,
+      "excluded": { "other_project": 1, "other_tower": 0, "unverified": 1, "cancelled": 2, "transferred": 1, "not_in_force": 1 }
+    },
+    {
+      "name": "tower A: one buyer, also a buyer in tower B",
+      "scope": { "projectId": "prj_x", "towerId": "twr_a" },
+      "count": 2,
+      "excluded": { "other_project": 1, "other_tower": 7, "unverified": 0, "cancelled": 0, "transferred": 0, "not_in_force": 0 }
+    },
+    {
+      "name": "another project: its own buyer only",
+      "scope": { "projectId": "prj_y" },
+      "count": 1,
+      "excluded": { "other_project": 9, "other_tower": 0, "unverified": 0, "cancelled": 0, "transferred": 0, "not_in_force": 0 }
+    },
+    {
+      "name": "a project with no holding: nobody",
+      "scope": { "projectId": "prj_z" },
+      "count": 0,
+      "excluded": { "other_project": 10, "other_tower": 0, "unverified": 0, "cancelled": 0, "transferred": 0, "not_in_force": 0 }
+    }
+  ]
+}

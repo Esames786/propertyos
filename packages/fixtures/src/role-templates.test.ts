@@ -37,6 +37,10 @@ describe('tenant roles', () => {
       ['records_clerk', ['lsp_records_clerk']],
       // Gate E.8 (integration candidate; owner decision E-06, provisional): the Larkspur Heights budget holder.
       ['budget_holder', ['lsp_budget_holder']],
+      // Gate E.10 (candidate; owner decision E-06, provisional): the construction maker and its two checkers.
+      ['site_engineer', ['lsp_site_engineer']],
+      ['certifying_engineer', ['lsp_certifying_engineer']],
+      ['communications_reviewer', ['lsp_comms_reviewer']],
     ]);
     expect(rolesOf('tnt_alnoor', 'association').find((r) => r.id === 'accounts_officer')).toMatchObject({ starter: null, holders: ['alnoor_accounts'] });
     // Posting is finance's (owner decision, C.1 review): the building manager no longer holds it.

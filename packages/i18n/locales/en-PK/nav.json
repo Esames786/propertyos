@@ -44,7 +44,8 @@
     "rentalSettings": "Rental settings",
     "accounting": "Accounting",
     "suppliers": "Suppliers and bills",
-    "expenses": "Expenses and budgets"
+    "expenses": "Expenses and budgets",
+    "construction": "Construction"
   },
   "header": {
     "search": "Search",

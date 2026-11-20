@@ -138,6 +138,13 @@ export const PERSONAS: readonly Persona[] = [
   // holder. Scoped to Larkspur Heights, so of the cost centres he sees only the Heights one (never head office,
   // sales or Gardens). He records Heights expenses and petty-cash counts and drafts the Heights budget.
   { id: 'lsp_budget_holder', tenantId: TENANT.id, principalId: 'usr_lsp_0021', app: 'backoffice', displayName: 'Rehan Saleem', email: 'rehan.saleem@example.com', ...holds(TENANT.id, 'budget_holder'), projectScope: ['prj_heights'] },
+  // ---- Gate E.10 (candidate; owner decision E-06, provisional): three fictional construction people. The site
+  // engineer works Larkspur Heights only (he never sees Larkspur Gardens); the certifying engineer and the
+  // communications reviewer check every project. Each holds one new Larkspur role (role-templates.ts). ----
+  { id: 'lsp_site_engineer', tenantId: TENANT.id, principalId: 'usr_lsp_0030', app: 'backoffice', displayName: 'Adeel Shafiq', email: 'adeel.shafiq@example.com', ...holds(TENANT.id, 'site_engineer'), projectScope: ['prj_heights'] },
+  { id: 'lsp_certifying_engineer', tenantId: TENANT.id, principalId: 'usr_lsp_0031', app: 'backoffice', displayName: 'Rabia Siddiq', email: 'rabia.siddiq@example.com', ...holds(TENANT.id, 'certifying_engineer'), projectScope: 'all' },
+  { id: 'lsp_comms_reviewer', tenantId: TENANT.id, principalId: 'usr_lsp_0032', app: 'backoffice', displayName: 'Kamil Hashmi', email: 'kamil.hashmi@example.com', ...holds(TENANT.id, 'communications_reviewer'), projectScope: 'all' },
+  // ---- end Gate E.10 ----
   {
     id: 'resident',
     tenantId: TENANT.id,

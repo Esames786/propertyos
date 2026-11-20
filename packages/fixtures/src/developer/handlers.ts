@@ -12,6 +12,9 @@ import { PRICING_HANDLERS } from './pricing/handlers';
 // ---- Gate E.8 (integration candidate) ----
 import { PAYABLES_HANDLERS } from './payables/handlers';
 // ---- end Gate E.8 ----
+// ---- Gate E.10 (candidate) ----
+import { CONSTRUCTION_HANDLERS } from './construction/handlers';
+// ---- end Gate E.10 ----
 
 /**
  * Gate E.0 deliverable 6 (mock API): the developer ERP's handler registration point.
@@ -118,6 +121,9 @@ export const DEVELOPER_AREA_HANDLERS: ReadonlyArray<readonly Handler[]> = [
   // ---- Gate E.8 (integration candidate) ----
   PAYABLES_HANDLERS, // E.8: suppliers, supplier bills, payment instructions, expenses, claims, petty cash, budgets
   // ---- end Gate E.8 ----
+  // ---- Gate E.10 (candidate) ----
+  CONSTRUCTION_HANDLERS, // E.10: milestones and their plan, progress certification, construction updates (publication off, E-21)
+  // ---- end Gate E.10 ----
 ];
 
 export const DEVELOPER_HANDLERS: readonly Handler[] = [...DEVELOPER_CORE_HANDLERS, ...DEVELOPER_AREA_HANDLERS.flat()];

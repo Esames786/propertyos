@@ -13,6 +13,9 @@ import { ledgerState } from '../ledger/state';
 // ---- Gate E.8 (integration candidate) ----
 import { payablesTaskProviders } from '../payables/records';
 // ---- end Gate E.8 ----
+// ---- Gate E.10 (candidate) ----
+import { constructionTaskProviders } from '../construction/records';
+// ---- end Gate E.10 ----
 
 /**
  * Gate E.13 task providers (HOME-002 my tasks, HOME-004 work queue). Each provider declares what it
@@ -209,6 +212,10 @@ const AREA_PROVIDERS: readonly TaskProvider[] = [
   // Gate E.8 (integration candidate): supplier bills, payment instructions, expenses and budget versions waiting
   // for approval, for the checkers who may decide them; never the maker's own (developer/payables/records.ts).
   ...payablesTaskProviders(urgencyOf),
+  // ---- Gate E.10 (candidate): progress reports to certify, plan revisions to approve and updates to review, for the
+  // checkers who may decide them; never the maker's own (developer/construction/records.ts). ----
+  ...constructionTaskProviders(),
+  // ---- end Gate E.10 ----
 ];
 
 export function tasksFor(ctx: HandlerContext, scope: Scope): { items: TaskItem[]; kinds: TaskKind[] } {

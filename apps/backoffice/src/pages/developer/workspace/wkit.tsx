@@ -4,6 +4,11 @@ import { cn, dynamicT, Link, Switch, useAnnounce, useApiQuery, useCan, useT, use
 import { useQueryClient } from '@tanstack/react-query';
 import {
   Activity,
+  // ---- Gate E.10 (candidate) ----
+  BadgeCheck,
+  Flag,
+  HardHat,
+  // ---- end Gate E.10 ----
   Archive,
   Banknote,
   PiggyBank,
@@ -89,6 +94,11 @@ export const TYPE_ICON: Record<WorkspaceRecordType, LucideIcon> = {
   supplier_payment: Banknote,
   expense: Wallet,
   budget: PiggyBank,
+  // ---- Gate E.10 (candidate): milestones, progress reports (certifications), construction updates. ----
+  milestone: Flag,
+  certification: BadgeCheck,
+  construction_update: HardHat,
+  // ---- end Gate E.10 ----
 };
 
 /** A reference never breaks inside itself: it moves to the next line whole (320 px at 200 % text). */
