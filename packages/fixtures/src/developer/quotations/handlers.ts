@@ -2,19 +2,18 @@ import type { QuotationWorksheet, UnitPricePickerItem } from '@repo/contracts';
 import { invalid, notFound, requires, type Handler, type HandlerContext } from '../../handler-types';
 import { crmScopeOf } from '../crm/scope';
 import { allLeads } from '../crm/views';
-import { PIPELINE_SECTION, PIPELINE_VERSION, type PipelineState } from '../crm/state';
+import { pipelineState } from '../crm/state';
 import { inventoryVisible } from '../inventory/scope';
 import { quotationWorksheet } from './snapshot';
 import { InvalidPlanError } from '../pricing/calculator';
 
 /**
- * E.4 CRM-013 preview only. Never open a demo state section: read a seeded CRM
- * section only if it already exists, otherwise this preview cannot name an
- * opportunity. The existing E.1 opportunity API initializes CRM state.
+ * E.4 CRM-013 calculation only. Reuse E.1's canonical seeded opportunity state,
+ * even on a direct request before opening the opportunity list. The only
+ * initialization is E.1's normal demo seed, never a quotation or financial write.
  */
 function opportunityFor(ctx: HandlerContext, id: string) {
-  const section = ctx.demo.peekSection<PipelineState>(PIPELINE_SECTION);
-  const opportunity = section?.version === PIPELINE_VERSION ? section.opportunities.find((o) => o.id === id) : undefined;
+  const opportunity = pipelineState(ctx).opportunities.find((o) => o.id === id);
   const lead = opportunity ? allLeads(ctx).find((l) => l.id === opportunity.leadId) : undefined;
   if (!opportunity || !lead || opportunity.projectId !== lead.projectId || !crmScopeOf(ctx).leadOpen(lead)) notFound(ctx);
   return { opportunity, lead };
