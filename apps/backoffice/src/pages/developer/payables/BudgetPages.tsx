@@ -31,6 +31,9 @@ import {
 } from './apkit';
 import { FavouriteStar, PayRelated } from './connect';
 import { moneyText, paisaOf } from './money';
+// ---- Gate E.9 (candidate) ----
+import { BvaCommitments } from '../procurement/connect';
+// ---- end Gate E.9 ----
 
 /**
  * Gate E.8 EXP-007 budgets, EXP-008 the budget workspace and EXP-009 budget vs actual (provisional,
@@ -436,6 +439,9 @@ function BvaTable({ b }: { b: BvaBudget }) {
           </li>
         ))}
       </ul>
+      {/* ---- Gate E.9 (candidate): purchase-order commitments, "Committed — not an expense" (readers who may see orders) ---- */}
+      {b.commitmentsIncluded && <BvaCommitments b={b} />}
+      {/* ---- end Gate E.9 ---- */}
     </section>
   );
 }

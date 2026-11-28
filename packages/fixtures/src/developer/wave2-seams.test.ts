@@ -89,7 +89,7 @@ describe('one canonical set across the base, E.3 and E.8', () => {
     const text = source('apps/backoffice/src/prototype/routes.developer.tsx');
     const block = text.slice(text.indexOf('export const DEVELOPER_AREAS'), text.indexOf('export const DEVELOPER_ROUTES'));
     const areas = [...block.matchAll(/\{ area: '([a-z]+)'/g)].map((m) => m[1]);
-    expect(areas).toEqual(['crm', 'projects', 'inventory', 'ledger', 'workspace', 'documents', 'pricing', 'payables']);
+    expect(areas).toEqual(['crm', 'projects', 'inventory', 'ledger', 'workspace', 'documents', 'pricing', 'payables', /* Gate E.9 (candidate): */ 'procurement']);
   });
 
   it('E.8 stays DEV-only: no payables screen declares another edition (DevScreen serves DEV by default)', () => {

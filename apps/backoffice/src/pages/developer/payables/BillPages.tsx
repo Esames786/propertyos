@@ -36,6 +36,9 @@ import {
 } from './apkit';
 import { FavouriteStar, PayRelated } from './connect';
 import { NewPaymentDrawer } from './PaymentPages';
+// ---- Gate E.9 (candidate) ----
+import { BillMatchPanel } from '../procurement/connect';
+// ---- end Gate E.9 ----
 
 /**
  * Gate E.8 SUP-003 supplier bills, SUP-004 the bill workspace and SUP-008 the utilities register
@@ -202,6 +205,13 @@ export function BillWorkspacePage({ id }: { id: string }) {
       <PayNav current="bills" />
       <ProvisionalNotice screen="bill" />
       <BlockedNote reason={b.blocked} />
+      {/* ---- Gate E.9 (candidate): a bill held by its three-way match, said in words to every approver (E-31) ---- */}
+      {b.procurementHold && (
+        <InlineAlert tone="warning" title={t('procurement:billMatch.holdTitle')} data-testid="pay-bill-procurement-hold">
+          {t('procurement:billMatch.holdBody')}
+        </InlineAlert>
+      )}
+      {/* ---- end Gate E.9 ---- */}
       {act.error ? <ProblemAlert error={act.error} /> : null}
       {b.state === 'approved' && (
         <InlineAlert tone="warning" title={t('payables:bill.obligationTitle')} data-testid="pay-bill-obligation">
@@ -251,6 +261,9 @@ export function BillWorkspacePage({ id }: { id: string }) {
               )}
             </FactGrid>
           </Panel>
+          {/* ---- Gate E.9 (candidate): the matched purchase order, its receipts and the three-way match ---- */}
+          <BillMatchPanel billId={b.id} />
+          {/* ---- end Gate E.9 ---- */}
           {b.actions.attach && (
             <Panel title={t('payables:bill.attachTitle')}>
               <EvidencePicker value={evidence} onChange={setEvidence} kind="invoice" sampleName={t('payables:evidence.sampleInvoice', { ref: b.supplierInvoiceNo })} testId="pay-bill-evidence" />

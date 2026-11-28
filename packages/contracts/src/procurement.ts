@@ -35,12 +35,14 @@ export const QUANTITY_DECIMALS = 3;
 
 export const PR_STATES = ['draft', 'submitted', 'approved', 'rejected', 'cancelled'] as const;
 export type PrState = (typeof PR_STATES)[number];
-export const PR_FILTERS = ['all', ...PR_STATES] as const;
+/** `to_source` = approved and not yet on an RFQ. */
+export const PR_FILTERS = ['all', 'to_source', ...PR_STATES] as const;
 export type PrFilter = (typeof PR_FILTERS)[number];
 
 export const RFQ_STATES = ['open', 'selected', 'ordered', 'cancelled'] as const;
 export type RfqState = (typeof RFQ_STATES)[number];
-export const RFQ_FILTERS = ['all', ...RFQ_STATES] as const;
+/** `to_select` = open with at least one live quote. */
+export const RFQ_FILTERS = ['all', 'to_select', ...RFQ_STATES] as const;
 export type RfqFilter = (typeof RFQ_FILTERS)[number];
 
 export const QUOTE_STATES = ['recorded', 'withdrawn'] as const;
@@ -48,8 +50,12 @@ export type SupplierQuoteState = (typeof QUOTE_STATES)[number];
 
 export const PO_STATES = ['draft', 'submitted', 'approved', 'rejected', 'issued', 'closed', 'cancelled'] as const;
 export type PoState = (typeof PO_STATES)[number];
-/** `open` = approved or issued (a live commitment); `to_receive` = issued with something still to receive. */
-export const PO_FILTERS = ['all', 'open', 'to_receive', ...PO_STATES] as const;
+/**
+ * `open` = approved or issued (a live commitment); `to_receive` = issued with something still to receive;
+ * `amendment_pending` = an amendment awaits approval; `exception_required` / `exception_pending` = a bill's match
+ * has a difference without an exception, or with one awaiting a second person.
+ */
+export const PO_FILTERS = ['all', 'open', 'to_receive', 'amendment_pending', 'exception_required', 'exception_pending', ...PO_STATES] as const;
 export type PoFilter = (typeof PO_FILTERS)[number];
 
 export const AMENDMENT_STATES = ['submitted', 'approved', 'rejected', 'withdrawn'] as const;
@@ -497,6 +503,7 @@ export interface ProcOverview {
   requests: { draft: number; submitted: number; approvedWithoutRfq: number };
   rfqs: { open: number; awaitingSelection: number; selectedWithoutPo: number };
   orders: { draft: number; submitted: number; approved: number; issued: number; toReceive: number; pendingAmendments: number };
+  /** Orders with a match needing an exception, and orders with one awaiting a second person. */
   matches: { exceptionRequired: number; exceptionPending: number };
   /** "Committed — not an expense", over the listed projects. */
   committed: Money;

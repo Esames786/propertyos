@@ -65,7 +65,6 @@ import {
   poView,
   PR_APPROVE,
   PROC_MANAGE,
-  PROC_VIEW,
   projectOrderHistory,
   projectRef,
   prSummary,
@@ -141,7 +140,6 @@ function overview(ctx: HandlerContext): ProcOverview {
   const prs = x.st.requests.filter(ofEntity);
   const rfqs = x.st.rfqs.filter(ofEntity);
   const pos = x.st.orders.filter(ofEntity);
-  const allMatches = pos.flatMap((o) => o.matches.map((m) => ({ o, m })));
   const approverPr = may(x, 'purchase_request.approve');
   const approverPo = may(x, 'purchase_order.approve');
   const exceptionDecider = may(x, 'match_exception.approve') && may(x, 'supplier.view');
@@ -163,7 +161,7 @@ function overview(ctx: HandlerContext): ProcOverview {
       toReceive: pos.filter((o) => toReceive(x, o)).length,
       pendingAmendments: pos.filter((o) => !!pendingAmendment(o)).length,
     },
-    matches: { exceptionRequired: allMatches.filter(({ m }) => matchStatus(x, m) === 'exception_required').length, exceptionPending: allMatches.filter(({ m }) => matchStatus(x, m) === 'exception_pending').length },
+    matches: { exceptionRequired: pos.filter((o) => o.matches.some((m) => matchStatus(x, m) === 'exception_required')).length, exceptionPending: pos.filter((o) => o.matches.some((m) => matchStatus(x, m) === 'exception_pending')).length },
     committed: money(sum(pos.map((o) => poCommitted(x, o)))),
     mine: {
       approveRequests: approverPr ? prs.filter((r) => r.state === 'submitted' && inScope(x, r, PR_APPROVE) && !ownPr(x, r)).length : 0,
@@ -187,8 +185,9 @@ function prList(ctx: HandlerContext): PrList {
   const term = query(ctx, 'q');
   const state = stateFilter<PrFilter>(query(ctx, 'state'), PR_FILTERS);
   const base = x.st.requests.filter((r) => r.legalEntityId === scope.entity.id && listed(x, r) && (!project || r.projectId === project) && (!term || textMatches(term, r.ref, r.title, ...r.lines.map((l) => l.description))));
-  const counts = Object.fromEntries(PR_FILTERS.map((f) => [f, f === 'all' ? base.length : base.filter((r) => r.state === f).length])) as PrList['counts'];
-  const items = base.filter((r) => state === 'all' || r.state === state).sort(newestFirst);
+  const inFilter = (r: StoredPr, f: PrFilter) => f === 'all' || (f === 'to_source' ? r.state === 'approved' && !r.rfqId : r.state === f);
+  const counts = Object.fromEntries(PR_FILTERS.map((f) => [f, base.filter((r) => inFilter(r, f)).length])) as PrList['counts'];
+  const items = base.filter((r) => inFilter(r, state)).sort(newestFirst);
   const canCreate = may(x, 'procurement.manage') && x.ctx.data.projects.some((p) => p.legalEntityId === scope.entity.id && projectGoverned(ctx, [p.id], PROC_MANAGE));
   return { scope, items: items.map((r) => prSummary(x, r)), counts, canCreate };
 }
@@ -300,8 +299,9 @@ function rfqList(ctx: HandlerContext): RfqList {
   const term = query(ctx, 'q');
   const state = stateFilter<RfqFilter>(query(ctx, 'state'), RFQ_FILTERS);
   const base = x.st.rfqs.filter((r) => r.legalEntityId === scope.entity.id && listed(x, r) && (!project || r.projectId === project) && (!term || textMatches(term, r.ref, r.title, ...r.supplierIds.map((id) => x.pay.suppliers.find((s) => s.id === id)?.name))));
-  const counts = Object.fromEntries(RFQ_FILTERS.map((f) => [f, f === 'all' ? base.length : base.filter((r) => r.state === f).length])) as RfqList['counts'];
-  const items = base.filter((r) => state === 'all' || r.state === state).sort(newestFirst);
+  const inFilter = (r: StoredRfq, f: RfqFilter) => f === 'all' || (f === 'to_select' ? r.state === 'open' && liveQuotes(r).length > 0 : r.state === f);
+  const counts = Object.fromEntries(RFQ_FILTERS.map((f) => [f, base.filter((r) => inFilter(r, f)).length])) as RfqList['counts'];
+  const items = base.filter((r) => inFilter(r, state)).sort(newestFirst);
   const canCreate = may(x, 'procurement.manage') && may(x, 'supplier.view');
   return { scope, items: items.map((r) => rfqSummary(x, r)), counts, canCreate };
 }
@@ -511,7 +511,9 @@ function poList(ctx: HandlerContext): PoList {
   const term = query(ctx, 'q');
   const state = stateFilter<PoFilter>(query(ctx, 'state'), PO_FILTERS);
   const base = x.st.orders.filter((o) => o.legalEntityId === scope.entity.id && listed(x, o) && (!project || o.projectId === project) && (!supplier || o.supplierId === supplier) && (!term || textMatches(term, o.ref, x.pay.suppliers.find((s) => s.id === o.supplierId)?.name, ...o.lines.map((l) => l.description))));
-  const inFilter = (o: StoredPo, f: PoFilter) => f === 'all' || (f === 'open' ? o.state === 'approved' || o.state === 'issued' : f === 'to_receive' ? toReceive(x, o) : o.state === f);
+  const hasStatus = (o: StoredPo, s: 'exception_required' | 'exception_pending') => o.matches.some((m) => matchStatus(x, m) === s);
+  const inFilter = (o: StoredPo, f: PoFilter) =>
+    f === 'all' || (f === 'open' ? o.state === 'approved' || o.state === 'issued' : f === 'to_receive' ? toReceive(x, o) : f === 'amendment_pending' ? !!pendingAmendment(o) : f === 'exception_required' || f === 'exception_pending' ? hasStatus(o, f) : o.state === f);
   const counts = Object.fromEntries(PO_FILTERS.map((f) => [f, base.filter((o) => inFilter(o, f)).length])) as PoList['counts'];
   const items = base.filter((o) => inFilter(o, state)).sort(newestFirst);
   const byCc = new Map<string, { committed: bigint; orders: number }>();
