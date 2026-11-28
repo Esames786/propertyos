@@ -37,14 +37,17 @@ base `b9fdffa` (tested code head of `integration/e-wave2`). Ports 8773–8775 (`
 - [x] E.13 contract lists extended (record types, task kinds, activity group).
 - [x] Fixtures: state (seed), rules, audience (pure), views (scope + projection), handlers; registered in
   `DEVELOPER_AREA_HANDLERS`.
+- [x] E.13 providers/tasks/activity (`records.ts`) + registry, TYPE_ORDER, wkit icons, workspace/nav labels.
+- [x] Vitest: construction.api.test.ts + construction.test.ts (41/41), publication.vectors.json.
+- [x] (WIP, does not compile yet) PORTAL-012 body extracted to `packages/ui/src/portal/construction.tsx`
+  (customer-web page uses it; `shared.tsx` re-exports MilestoneList/Section); tour CON-TOUR-001; nav item;
+  routes registered; ckit.tsx + routes.tsx. The seven pages and the `construction` namespace are next.
 
 ## Next
 
-- [ ] Typecheck clean; E.13 providers/tasks/activity (`records.ts`) + registry, TYPE_ORDER, wkit icons, labels.
-- [ ] i18n `construction` namespace EN/UR + resources.ts; workspace.json/nav.json labels.
-- [ ] Vitest: API negatives, projection narrow/full, idempotency, audience vectors (`publication.vectors.json`).
-- [ ] Shared PORTAL-012 view in `packages/ui` (customer-web page uses it, tests unchanged).
-- [ ] Screens PRJ-008, CON-001…006 + routes + nav + Project 360 link + tour.
+- [ ] Pages: ProjectOverviewPage, DashboardPage, MilestonesPage, UpdatesPage, UpdateEditorPage, PreviewPage,
+  MediaTimelinePage; Project 360 link (delimited block).
+- [ ] i18n `construction` namespace EN/UR + resources.ts block; typecheck + lint clean.
 - [ ] Register rows → PARTIAL, `npm run register:sync` (139 / 107 / 116).
 - [ ] E2E, evidence, smoke specs; mutation checks; final complete run on AC under the lock; docs; push.
 
@@ -52,4 +55,5 @@ base `b9fdffa` (tested code head of `integration/e-wave2`). Ports 8773–8775 (`
 
 | SHA | What | Tests |
 |---|---|---|
-| (pending) | Milestone 1: contracts, permissions, personas, fixtures and mock API | typecheck only |
+| e5e3f5f | Milestone 1: contracts, permissions, personas, fixtures, mock API, E.13 wiring | typecheck; Vitest targeted (construction 41/41, foundation, role-templates, registry) |
+| (next) | WIP milestone 2: shared PORTAL-012 view, tour, nav, routes, ckit (does not compile yet) | none |

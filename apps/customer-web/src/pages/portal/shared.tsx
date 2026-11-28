@@ -265,34 +265,9 @@ export function ReceiptCard({ receipt, fmt, headingLevel = 3 }: { receipt: Porta
   );
 }
 
-/** Milestones as a compact list: name, state in words, a bar (the words carry the meaning). */
-export function MilestoneList({ milestones, fmt, dense = false }: { milestones: ProjectMilestone[]; fmt: PortalFormat; dense?: boolean }) {
-  const { t } = useT();
-  return (
-    <ol className={cn('grid gap-3', !dense && 'sm:grid-cols-2')}>
-      {milestones.map((m) => {
-        const state = m.progress >= 1 ? 'done' : m.progress > 0 ? 'active' : 'upcoming';
-        return (
-          <li key={m.key} className="min-w-0">
-            <div className="flex items-baseline justify-between gap-3 text-sm">
-              <span className="flex min-w-0 items-center gap-1.5 font-medium text-text">
-                {state === 'done' ? <CheckCircle2 aria-hidden className="size-4 shrink-0 text-success" /> : <span aria-hidden className={cn('size-2.5 shrink-0 rounded-pill', state === 'active' ? 'bg-primary' : 'bg-border-control')} />}
-                <span className="truncate">{t(`portal:construction.milestone.${m.key}`)}</span>
-              </span>
-              <span className={cn('shrink-0 text-xs', state === 'done' ? 'text-success' : 'text-muted')}>
-                {state === 'active' ? t('portal:construction.milestoneState.active', { percent: fmt.percent(m.progress) }) : t(`portal:construction.milestoneState.${state}`)}
-              </span>
-            </div>
-            <div aria-hidden className="mt-1.5 h-1.5 overflow-hidden rounded-pill bg-primary-soft">
-              <div className={cn('h-full rounded-pill', state === 'done' ? 'bg-success' : 'bg-primary')} style={{ width: `${Math.round(m.progress * 100)}%` }} />
-            </div>
-            {!dense && <p className="mt-1 text-xs text-muted">{t('portal:construction.target', { date: fmt.date(m.date) })}</p>}
-          </li>
-        );
-      })}
-    </ol>
-  );
-}
+// Gate E.10 (candidate): MilestoneList moved to packages/ui (PortalMilestoneList, the same markup), shared with the
+// office's customer publication preview (CON-005); re-exported here under its old name.
+export { PortalMilestoneList as MilestoneList } from '@repo/ui';
 
 /** Horizontal progress bar with its value stated in text next to it (role="progressbar" for AT). */
 export function ProgressBar({ value, label, className, tone = 'success' }: { value: number; label: string; className?: string; tone?: 'success' | 'primary' | 'inverse' }) {
@@ -342,38 +317,5 @@ export function PortalSkeleton({ title, variant = 'list' }: { title: string; var
   );
 }
 
-/** Section wrapper: a real h2 heading with optional link, tour anchor and test id. */
-export function Section({
-  id,
-  title,
-  action,
-  tourId,
-  testId,
-  className,
-  children,
-}: {
-  id: string;
-  title: string;
-  action?: { label: string; href: string };
-  tourId?: string;
-  testId?: string;
-  className?: string;
-  children: ReactNode;
-}) {
-  return (
-    <section aria-labelledby={id} data-tour-id={tourId} data-testid={testId} className={cn('min-w-0', className)}>
-      <div className="mb-3 flex items-end justify-between gap-3">
-        <h2 id={id} className="text-lg font-bold tracking-tight text-text sm:text-xl">
-          {title}
-        </h2>
-        {action && (
-          <Link href={action.href} variant="plain" className="inline-flex min-h-11 shrink-0 items-center gap-1 text-sm font-semibold text-primary data-hovered:underline">
-            {action.label}
-            <DirectionalIcon icon={ArrowRight} className="size-4" />
-          </Link>
-        )}
-      </div>
-      {children}
-    </section>
-  );
-}
+// Gate E.10 (candidate): Section moved to packages/ui (PortalSection, the same markup); re-exported here under its old name.
+export { PortalSection as Section } from '@repo/ui';

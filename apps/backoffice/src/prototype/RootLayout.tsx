@@ -1,10 +1,13 @@
 import { CRM_TOUR, GLOBAL_TOUR, GuidedTourProvider, LAB_TOUR, SOCIETY_TOUR } from '@repo/ui/onboarding';
+// ---- Gate E.10 (candidate) ----
+import { CONSTRUCTION_TOUR } from '@repo/ui/onboarding';
+// ---- end Gate E.10 ----
 import { NavigationProvider } from '@repo/ui';
 import { useCallback } from 'react';
 import { Outlet, ScrollRestoration, useHref, useLocation, useNavigate } from 'react-router';
 import { TOUR_LINKS } from '../nav.config';
 
-const TOURS = [GLOBAL_TOUR, CRM_TOUR, LAB_TOUR, SOCIETY_TOUR];
+const TOURS = [GLOBAL_TOUR, CRM_TOUR, LAB_TOUR, SOCIETY_TOUR, /* Gate E.10 (candidate): replayable, never offered automatically */ CONSTRUCTION_TOUR];
 
 /** A society's staff are welcomed with the building manager's tour (GUIDE-008); everyone else with the essentials. */
 const welcomeTourFor = (personaId: string) => (SOCIETY_TOUR.applicablePersonas.includes(personaId) ? SOCIETY_TOUR.id : GLOBAL_TOUR.id);

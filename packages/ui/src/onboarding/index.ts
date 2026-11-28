@@ -16,5 +16,8 @@ export { CRM_TOUR } from './tours/crm';
 export { SOCIETY_TOUR } from './tours/society';
 export { PORTAL_TOUR } from './tours/portal';
 export { DUES_TOUR } from './tours/dues';
+// ---- Gate E.10 (candidate) ----
+export { CONSTRUCTION_TOUR } from './tours/construction';
+// ---- end Gate E.10 ----
 export { HQ_TOUR, HQ_CREATE_TOUR } from './tours/hq';
 export { TourLibraryView, TextGuideView } from './TourLibraryView';

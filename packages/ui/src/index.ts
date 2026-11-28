@@ -70,6 +70,9 @@ export * from './charts';
 // Property presentation
 export { Photo, IllustrativeChip } from './property/Photo';
 export { PlotIllustration } from './property/PlotIllustration';
+// ---- Gate E.10 (candidate): PORTAL-012's construction body, shared with the office's publication preview (CON-005) ----
+export { PortalConstructionView, PortalMilestoneList, PortalSection, type PortalConstructionFormat, type PortalConstructionUpdateView, type PortalConstructionViewProps } from './portal/construction';
+// ---- end Gate E.10 ----
 
 // Feedback
 export { ToastProvider, useToast } from './feedback/Toast';
