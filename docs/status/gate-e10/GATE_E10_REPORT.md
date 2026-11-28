@@ -97,3 +97,33 @@ generated file (seven rows). Customer-web: `pages/portal/ConstructionPage.tsx` r
 - **PORTAL-012 itself clips at 320 px** (F-E10-01); the preview reproduces it and the layout checks set that copy
   aside, documented in the spec.
 - **Library photos:** the six fictional images without people or real places (the city window view is left out).
+
+## 6. Tests (details in test-results.md)
+
+- **Vitest:** `construction.api.test.ts` (31 tests: permissions, scope and no oracle, certified progress, E-20,
+  certification evidence and maker ≠ checker, plan revisions, updates and E-21, preview and audience, bound
+  idempotency, narrow-vs-full projection, PRJ-008, E.13 tasks) and `construction.test.ts` (10: publication vectors,
+  progress arithmetic); seams extended in `foundation.test.ts`, `role-templates.test.ts`,
+  `registry.integration.test.ts`, `wave2-seams.test.ts`.
+- **Browser:** `tests/e2e/e10-construction.spec.ts` (18: the certification journey, validation, the plan, the
+  update journey with withheld publication and tombstone, the reader's view, PORTAL-012 unchanged, scope and
+  access outcomes, menu and KPI links, the tour, axe at 1440/390 px in EN and UR, 320 px at 200 % in EN and UR,
+  dark mode, keyboard walk); `tests/smoke/e10.smoke.spec.ts` (3, Firefox and WebKit);
+  `tests/evidence/gatee10.evidence.spec.ts` (6, 100 viewport PNGs).
+- **Mutations:** Vitest 28/28 non-equivalent caught (one equivalent, replaced); browser 4/4.
+
+## 7. Integration readiness
+
+- Every shared-file change is a `Gate E.10 (candidate)` block appended after E.8's (or keys appended at the end of
+  a JSON object); four one-line lists were extended in place (TASK_KINDS, ACTIVITY_GROUPS, PROVIDERS, TYPE_ORDER,
+  the RootLayout tour list) and are marked inline. Reserved names only: area `construction`, namespace
+  `construction`, `developer/construction/`, `contracts/src/construction.ts`, `usr_lsp_0030`–`0032`, prefixes
+  `cms_ cmc_ cup_ cmd_` (registry test: one provider per prefix; `cmd_` has none).
+- Expected conflicts at the combination with E.9 and E.4-holds: the same gate-block positions (after E.8's) in
+  `permissions.ts`, `access.ts`, `index.ts`, `handlers.ts`, `routes.developer.tsx`, `resources.ts`,
+  `role-templates.ts` and its test, `people.ts`, `persona.ts`, `fixtures.ts`, `registry.ts`, `tasks.ts`,
+  `activity.ts`, `productivity.ts`, `wkit.tsx`, `tenantWorkspace.ts`, the JSON label files, the register CSV and
+  `register.generated.ts` (rows disjoint), `wave2-seams.test.ts` and `registry.integration.test.ts` (pinned
+  lists). Each is "keep both blocks"; the pinned lists take every area in order.
+- Not touched: `dev-screen.tsx`, the base's roles and permissions, other agents' worktrees, GPT's branches,
+  `main`, the VPS.
