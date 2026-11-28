@@ -50,7 +50,8 @@ describe('Gate E.9 seams', () => {
     const main = source('apps/backoffice/src/main.tsx');
     const shippedList = source('apps/backoffice/src/prototype/build-personas.ts');
     const e2eList = source('apps/backoffice/src/prototype/build-personas.e2e.ts');
-    for (const shipped of [main, shippedList]) expect(shipped).not.toMatch(/E9QA|e9qa|fixtures\/testing/);
+    // Nothing the principal scan looks for (scripts/check-test-principals.mjs), comments included: the sources travel in the sourcemaps.
+    for (const shipped of [main, shippedList]) expect(shipped).not.toMatch(/E9QA|e9qa|E3QA|e3qa|fixtures\/testing|test-principals|build-personas\.e2e/);
     expect(shippedList).toContain('export const BUILD_PERSONAS_E9: readonly Persona[] = [];');
     expect(e2eList).toContain("export { E3QA_TEST_PRINCIPALS as BUILD_PERSONAS } from '@repo/fixtures/testing';");
     expect(e2eList).toContain("export { E9QA_TEST_PRINCIPALS as BUILD_PERSONAS_E9 } from '@repo/fixtures/testing';");
