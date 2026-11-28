@@ -1,7 +1,7 @@
 import { ApiError, CONSTRUCTION_LIMITS as LIM, type ConstructionProjects, type DocumentCreated, type DocumentsList, type MilestoneFilter, type MilestoneRow, type MilestonesView, type MilestoneView, type PlanVersionView, type ReportView } from '@repo/contracts';
 import { Button, Drawer, EmptyState, ErrorState, FilterPills, InlineAlert, isKeyReused, Link, NotFoundState, PageHeader, Panel, PlainTextArea, PlainTextField, UrlTabs, useApiQuery, useCan, useCreateKey, useQueryParam, useQueryParams, useT } from '@repo/ui';
 import { BadgeCheck, FilePlus2, Flag, Paperclip, Send, Undo2, XCircle } from 'lucide-react';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { FileTrigger } from 'react-aria-components';
 import {
   BlockedNote,
@@ -288,6 +288,9 @@ function ReviseDrawer({ d, onClose }: { d: MilestonesView; onClose: () => void }
   const name = useMilestoneName();
   const a = useAction<MilestonesView>();
   const [key, renewKey] = useCreateKey('con-plan');
+  useEffect(() => {
+    if (isKeyReused(a.error)) renewKey();
+  }, [a.error, renewKey]);
   const [lines, setLines] = useState(d.milestones.map((m) => ({ milestoneId: m.id, key: m.key, weight: String(m.weight), plannedDate: m.plannedDate })));
   const [reason, setReason] = useState('');
   const [tried, setTried] = useState(false);
@@ -302,7 +305,7 @@ function ReviseDrawer({ d, onClose }: { d: MilestonesView; onClose: () => void }
     if (r) {
       renewKey();
       onClose();
-    } else if (isKeyReused(a.error)) renewKey();
+    }
   };
   return (
     <Drawer isOpen onOpenChange={(o) => !o && onClose()} title={t('construction:plan.reviseTitle')} size="lg" testId="con-plan-drawer" footer={
@@ -456,6 +459,9 @@ function NewReportDrawer({ d, m, onClose }: { d: MilestonesView; m: MilestoneRow
   const set = useQueryParams();
   const a = useAction<ReportView>();
   const [key, renewKey] = useCreateKey('con-report');
+  useEffect(() => {
+    if (isKeyReused(a.error)) renewKey();
+  }, [a.error, renewKey]);
   const [progress, setProgress] = useState('');
   const [note, setNote] = useState('');
   const [doc, setDoc] = useState<string | null>(null);
@@ -503,6 +509,9 @@ function EvidencePicker({ projectId, value, onChange, errorKey, optional = false
   const docs = useApiQuery<DocumentsList>(canView ? { method: 'GET', path: '/documents', query: { record: projectId } } : null);
   const a = useAction<DocumentCreated>();
   const [key, renewKey] = useCreateKey('con-evidence');
+  useEffect(() => {
+    if (isKeyReused(a.error)) renewKey();
+  }, [a.error, renewKey]);
   const [title, setTitle] = useState('');
   const [file, setFile] = useState<{ fileName: string; mimeType: string; sizeBytes: number; content: string } | null>(null);
   const [fileProblem, setFileProblem] = useState<string | null>(null);

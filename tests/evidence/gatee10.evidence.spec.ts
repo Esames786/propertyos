@@ -33,7 +33,7 @@ async function shot(page: Page, name: string) {
 async function shotAt(page: Page, target: Locator, name: string) {
   await target.first().evaluate((el) => {
     const header = document.querySelector('[data-testid="app-header"]')?.getBoundingClientRect().height ?? 0;
-    window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY - header - 8);
+    window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY - header - 24);
   });
   await shot(page, name);
 }
