@@ -69,6 +69,18 @@ describe('E.4 pure quotation worksheet is non-effective and exact', () => {
 });
 
 describe('E.4 quotation preview follows E.1 lead and E.2 unit permissions', () => {
+
+  it('allows a direct preview before visiting opportunities list in this fresh demo session', async () => {
+    const baseline = world();
+    const opportunities = await baseline.api.request<{ items: Array<{ id: string; projectId: string }> }>({ method: 'GET', path: '/opportunities' });
+    const units = await baseline.api.request<{ items: UnitPricePickerItem[] }>({ method: 'GET', path: '/pricing/units' });
+    const opp = opportunities.items.find((o) => units.items.some((u) => u.projectId === o.projectId))!;
+    const selectedUnit = units.items.find((u) => u.projectId === opp.projectId)!;
+    const fresh = world(); // No preceding /opportunities request in this session.
+    const result = await preview(fresh.api, opp.id, selectedUnit.id);
+    expect(result).toMatchObject({ opportunity: { id: opp.id }, unit: { id: selectedUnit.id }, canSend: false, postingAllowed: false });
+  });
+
   it('returns a non-posting worksheet for a visible lead, opportunity and project unit', async () => {
     const w = world();
     const opportunities = await w.api.request<{ items: Array<{ id: string; leadId: string; projectId: string }> }>({ method: 'GET', path: '/opportunities' });
