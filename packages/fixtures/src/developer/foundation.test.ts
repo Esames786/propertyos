@@ -31,6 +31,14 @@ const E8_PAIRS = [
   { subject: 'expense', maker: 'expense.create', checker: 'expense.approve' },
   { subject: 'budget', maker: 'budget.manage', checker: 'budget.approve' },
 ];
+/**
+ * Gate E.4 (candidate; E-07/E-11/E-12, provisional): the holder of a unit never overrides holds, and the reservation
+ * maker who records a token proof never holds the evidence-review permission (E-12's checker is E.6's verification).
+ */
+const E4_PAIRS = [
+  { subject: 'hold_override', maker: 'unit.hold', checker: 'unit.hold.override' },
+  { subject: 'token_evidence', maker: 'reservation.manage', checker: 'finance.evidence.review' },
+];
 const L = datasetFor('tnt_larkspur')!;
 const heightsLead = L.leads.find((l) => l.projectId === 'prj_heights')!;
 const NEVER_LEAD = 'led_never_issued_e0';
@@ -93,7 +101,7 @@ describe('permissions and personas (E-06, E-07)', () => {
   });
 
   it('every maker-checker pair is split: nobody holds both sides, and each side has a holder at Larkspur', () => {
-    for (const pair of [...table.pairs, ...E8_PAIRS]) {
+    for (const pair of [...table.pairs, ...E8_PAIRS, ...E4_PAIRS]) {
       for (const p of ALL_PERSONAS) expect(p.permissions.includes(pair.maker as never) && p.permissions.includes(pair.checker as never), `${pair.subject} ${p.id}`).toBe(false);
       const larkspur = PERSONAS.filter((p) => p.tenantId === 'tnt_larkspur');
       expect(larkspur.some((p) => p.permissions.includes(pair.maker as never)), pair.subject).toBe(true);

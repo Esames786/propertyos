@@ -40,7 +40,7 @@ function ActivityRow({ item }: { item: ActivityItem }) {
       </span>
       <div className="min-w-0 flex-1 space-y-0.5">
         <p className="text-sm text-text [overflow-wrap:anywhere]">
-          <bdi className="font-medium">{item.mine ? t('workspace:hub.activity.you') : item.actorName}</bdi> {dt(item.messageKey, params(item))}
+          <bdi className="font-medium">{item.mine ? t('workspace:hub.activity.you') : item.actorName || t('workspace:hub.activity.colleague') /* Gate E.4 (candidate): a name withheld (D-INT-05) */}</bdi> {dt(item.messageKey, params(item))}
         </p>
         <p className="text-sm [overflow-wrap:anywhere]">
           <Link href={item.record.href} data-testid="activity-record">

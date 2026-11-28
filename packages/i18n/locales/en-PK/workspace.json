@@ -137,7 +137,9 @@
     "expense.view": "See expenses and budgets",
     "expense.approve": "Approve expenses and claims, witness cash counts",
     "budget.manage": "Prepare budget versions",
-    "budget.approve": "Approve budget versions"
+    "budget.approve": "Approve budget versions",
+    "unit.hold.override": "Release a colleague’s unit hold, with a reason",
+    "reservation.manage": "Reserve units from your own holds and record token proofs"
   },
   "hub": {
     "nav": {
@@ -177,7 +179,8 @@
       "supplier_bill": "Supplier bill",
       "supplier_payment": "Payment instruction",
       "expense": "Expense",
-      "budget": "Budget"
+      "budget": "Budget",
+      "reservation": "Reservation"
     },
     "typesPlural": {
       "lead": "Leads",
@@ -203,7 +206,8 @@
       "supplier_bill": "Supplier bills",
       "supplier_payment": "Payment instructions",
       "expense": "Expenses and claims",
-      "budget": "Budgets"
+      "budget": "Budgets",
+      "reservation": "Reservations"
     },
     "today": "Today",
     "sessionNote": "Kept for this sign-in only: signing out or switching identity clears this list. A record you can no longer open disappears from it.",
@@ -304,7 +308,8 @@
         "bill_approval": "Supplier bill waiting for approval",
         "payment_approval": "Payment instruction waiting for approval (not a payment)",
         "expense_approval": "Expense waiting for approval",
-        "budget_approval": "Budget version {{version}} waiting for approval"
+        "budget_approval": "Budget version {{version}} waiting for approval",
+        "token_proof": "Token proof awaiting bank evidence"
       },
       "kindName": {
         "follow_up": "Follow-ups",
@@ -320,7 +325,8 @@
         "bill_approval": "Bill approvals",
         "payment_approval": "Payment instruction approvals",
         "expense_approval": "Expense approvals",
-        "budget_approval": "Budget approvals"
+        "budget_approval": "Budget approvals",
+        "token_proof": "Token proofs"
       },
       "action": {
         "follow_up": "Log follow-up",
@@ -336,7 +342,8 @@
         "bill_approval": "Review bill",
         "payment_approval": "Review instruction",
         "expense_approval": "Review expense",
-        "budget_approval": "Review budget"
+        "budget_approval": "Review budget",
+        "token_proof": "Open reservation"
       },
       "approvalItem": "{{label}}",
       "due": "Due {{when}}",
@@ -387,12 +394,14 @@
         "crm": "Sales",
         "documents": "Documents",
         "templates": "Templates and policies",
-        "payables": "Payables and expenses"
+        "payables": "Payables and expenses",
+        "reservations": "Reservations"
       },
       "you": "You",
       "more": "Show older activity",
       "none": "No activity in this period",
-      "noneBody": "Choose a longer period, or open a record to start working."
+      "noneBody": "Choose a longer period, or open a record to start working.",
+      "colleague": "A colleague"
     },
     "related": {
       "rel": {
@@ -408,7 +417,9 @@
         "paymentInstructions": "Payment instructions (not settled)",
         "budgets": "Budgets this bill counts against",
         "budget": "Budget this expense counts against",
-        "expenses": "Expenses on this cost centre"
+        "expenses": "Expenses on this cost centre",
+        "unit": "Unit",
+        "lead": "Lead"
       },
       "documents_one": "Documents ({{count}})",
       "documents_other": "Documents ({{count}})",

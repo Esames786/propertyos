@@ -7,6 +7,9 @@ import { leadOpenTo } from '../crm/scope';
 import { projectGoverned } from '../scope';
 import { society, societyRecordAccess, societySearch } from '../../society/handlers';
 import { directoryTenant } from '../../tenant-directory';
+// ---- Gate E.4 (candidate) ----
+import { SELLING_LINKED_PROVIDERS } from '../selling/records';
+// ---- end Gate E.4 ----
 
 /**
  * Gate E.13 record registry, core part: one provider per kind of record that exists today. A
@@ -394,7 +397,12 @@ export function resolveWith(providers: readonly RecordProvider[], ctx: HandlerCo
   return provider ? provider.resolve(ctx, id) : null;
 }
 
-export const resolveCore = (ctx: HandlerContext, id: string) => resolveWith(CORE_PROVIDERS, ctx, id);
+// ---- Gate E.4 (candidate) ----
+// A document may also be linked to an E.4 reservation (its token proof, written only by POST /reservations/:id/
+// token-proof), resolved by E.4's own rule. DOCUMENT_LINK_TYPES is unchanged, so DOC-003's generic upload and new
+// versions still refuse that kind; the providers are read at call time (no import-order dependency).
+export const resolveCore = (ctx: HandlerContext, id: string) => resolveWith([...CORE_PROVIDERS, ...SELLING_LINKED_PROVIDERS], ctx, id);
+// ---- end Gate E.4 ----
 
 /** The reader may attach a document to this (visible) record under its kind's own change rule. */
 export function attachableCore(ctx: HandlerContext, id: string): boolean {

@@ -15,6 +15,9 @@ export interface Persona {
     | 'lsp_finance_controller'
     /** Gate E.8 (integration candidate; owner decision E-06, provisional): the Larkspur Heights budget holder (cost-centre limited). */
     | 'lsp_budget_holder'
+    /** Gate E.4 (candidate; owner decision E-06, provisional): the reservation maker and the hold-override supervisor, both fictional. */
+    | 'lsp_sales_executive'
+    | 'lsp_sales_supervisor'
     | 'resident'
     | 'facility_manager'
     | 'society_admin'

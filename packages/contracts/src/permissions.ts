@@ -185,6 +185,18 @@ export const PERMISSIONS = [
   'budget.manage',
   'budget.approve',
   // ---- end Gate E.8 ----
+  // ---- Gate E.4 (candidate) ----
+  // Holds and reservations (owner decisions E-07 and E-11/E-12, provisional; conservative names). Holding and
+  // releasing one's own hold stay `unit.hold`; reading stays `lead.view`. No starter set and no existing
+  // role or person holds either new permission (E-06): two new fictional Larkspur people do (role-templates.ts).
+  // Override: release a colleague's active hold, with a mandatory reason (E-11's "override with reason"). The
+  // pair is split: no holder of unit.hold holds this (foundation.test.ts).
+  'unit.hold.override',
+  // Reservation maker: convert one's own active hold into a reservation, record a token proof (a demo document,
+  // "awaiting bank evidence"), cancel with a reason. The checker side (verifying bank evidence, E-12) is E.6's
+  // staff verification, not built: nobody holding this also holds finance.evidence.review (foundation.test.ts).
+  'reservation.manage',
+  // ---- end Gate E.4 ----
   // Platform HQ (central plane, V3.1). Operators are a separate principal type from tenant staff.
   'platform.dashboard.view',
   'platform.tenants.view',

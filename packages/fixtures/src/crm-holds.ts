@@ -1,5 +1,5 @@
 import type { UnitHoldView } from '@repo/contracts';
-import type { DemoOverlay } from './demo-store';
+import { holdIdFor, type DemoOverlay, type EndedHold } from './demo-store';
 import { leadOpenTo } from './developer/crm/scope';
 import type { HandlerContext } from './handler-types';
 import { ALL_PERSONAS } from './people';
@@ -49,6 +49,8 @@ export const holdUntil = (now: number): string => new Date(now + HOLD_DURATION_M
 
 /** Only the initiating principal; a legacy hold without a recorded principal is released by nobody. */
 export function releasableBy(hold: StoredHold, principalId: string | undefined): boolean {
+  // Gate E.4 (candidate): a hold made into a reservation ends with that reservation (cancelled there), never by a release.
+  if (hold.convertedTo) return false;
   return typeof hold.principalId === 'string' && hold.principalId.length > 0 && hold.principalId === principalId;
 }
 
@@ -109,3 +111,36 @@ export function holdViewFor(ctx: HandlerContext, hold: StoredHold, now: number):
     ...(mayRelease(hold, ctx.persona?.principalId, now) ? { releasable: true as const } : {}),
   };
 }
+
+// ---------------------------------------------------------------------------------------------
+// ---- Gate E.4 (candidate): hold ids, states and history on the one hold store ----
+// ---------------------------------------------------------------------------------------------
+// The hold list (CRM-015), the hold unit drawer (CRM-016) and reservations (CRM-017/018) read the same store as
+// E.0's CRM quick view and E.2's unit drawer, through the helpers above (one clock, `activeHolds`, `mayRelease`,
+// `holdViewFor`, which is unchanged). E.4 adds: a derived id per hold, the "converted" marker (a converted hold
+// keeps the unit, so no second hold or reservation can be placed on it, and nobody may release it), and the
+// store's history of holds that ended (`DemoPartition.release` / `hold` keep the record instead of deleting it).
+
+export type { EndedHold };
+
+/** The id of the hold now stored on a unit (derived from the unit's history; see `holdIdFor`). */
+export function currentHoldId(ctx: Pick<HandlerContext, 'demo'>, unitId: string): string {
+  return holdIdFor(unitId, ctx.demo.holdHistory().filter((h) => h.unitId === unitId).length + 1);
+}
+
+/** When a hold was placed: its expiry minus the illustrative duration (every hold is placed for exactly that long). */
+export const holdPlacedAt = (until: string): string => {
+  const t = Date.parse(until);
+  return Number.isFinite(t) ? new Date(t - HOLD_DURATION_MS).toISOString() : until;
+};
+
+/** The state of a stored or ended hold at `now`: a converted hold is "converted" whether or not its time ran out. */
+export function holdStateAt(hold: StoredHold | EndedHold, now: number): 'active' | 'converted' | 'expired' | 'released' | 'cancelled' {
+  if ('ended' in hold) return hold.ended;
+  if (hold.convertedTo) return 'converted';
+  return holdActive(hold, now) ? 'active' : 'expired';
+}
+
+/** An active hold that is not converted: the one a holder may release, an override may cancel, or its holder may reserve. */
+export const holdOpen = (hold: StoredHold | undefined, now: number): hold is StoredHold => holdActive(hold, now) && !hold.convertedTo;
+// ---- end Gate E.4 ----

@@ -1,0 +1,348 @@
+{
+  "nav": {
+    "label": "Holds and reservations",
+    "holds": "Unit holds",
+    "reservations": "Reservations"
+  },
+  "provisional": {
+    "title": "Provisional (Gate E.4)",
+    "holds": "Holds run on the one hold store the unit screens use. Owner decision E-11 (hold policy) is pending: the 48 hours are illustrative and extensions are not enabled.",
+    "reservations": "A reservation is never confirmed in this prototype: a token proof waits for bank evidence that staff verify (Gate E.6, owner decision E-12 pending).",
+    "fictional": "All people, units, amounts and documents are fictional. Nothing here moves money or changes real inventory."
+  },
+  "policy": {
+    "title": "Hold rules (owner decision E-11 pending)",
+    "duration": "Illustrative {{hours}}-hour hold",
+    "one": "One hold or reservation per unit",
+    "release": "Released by its holder, or by a supervisor’s override with a reason",
+    "extension": "Extension: Not enabled — owner decision E-11 pending"
+  },
+  "evidence": {
+    "title": "A reservation is never confirmed here",
+    "body": "A token proof is a document the buyer sent. Only staff verifying it against bank evidence can confirm a reservation, and that arrives with Gate E.6 (owner decision E-12 pending).",
+    "step1": "Reserved — token not verified",
+    "step2": "Proof received — awaiting bank evidence",
+    "step3": "Bank evidence verified by staff: not available yet (Gate E.6)",
+    "step4": "Booking: arrives with Gate E.5",
+    "stepsLabel": "How a reservation moves on",
+    "now": "You are here",
+    "later": "Not available"
+  },
+  "holdState": {
+    "active": "Held",
+    "converted": "Converted to a reservation",
+    "expired": "Expired",
+    "released": "Released by its holder",
+    "cancelled": "Cancelled by an override",
+    "seed": "Held in the demo seed"
+  },
+  "state": {
+    "reserved": "Reserved — token not verified",
+    "proof_received": "Proof received — awaiting bank evidence",
+    "expired": "Expired — never confirmed",
+    "cancelled": "Cancelled — nothing forfeited"
+  },
+  "countdown": {
+    "left": "{{time}} left",
+    "hm": "{{h}} h {{m}} min",
+    "m": "{{m}} min",
+    "expiresAt": "Expires {{when}}",
+    "expiredAt": "Expired {{when}}",
+    "endedAt": "Ended {{when}}",
+    "deadline": "Deadline {{when}}",
+    "noExpiry": "No expiry recorded",
+    "lapsed": "Time is up"
+  },
+  "who": {
+    "you": "You",
+    "colleague": "A colleague",
+    "clock": "The hold clock"
+  },
+  "holds": {
+    "title": "Unit holds",
+    "intro": "Units held for a lead, how long each hold has left, and what happened to earlier holds. A hold changes no real inventory.",
+    "new": "Hold a unit",
+    "tour": "Take the tour",
+    "filterLabel": "Show holds",
+    "filter": {
+      "active": "Active",
+      "expiring": "Expiring soon",
+      "converted": "Reserved",
+      "expired": "Expired",
+      "released": "Released",
+      "cancelled": "Cancelled",
+      "seed": "Demo seed",
+      "all": "All"
+    },
+    "mine": "My holds only",
+    "project": "Project",
+    "allProjects": "All projects",
+    "search": "Search holds",
+    "searchHint": "A unit, a project, or a lead you may see",
+    "kpi": {
+      "label": "Holds at a glance",
+      "active": "Active holds",
+      "expiring": "Expiring within {{hours}} h",
+      "mine": "My active holds",
+      "converted": "Converted to reservations",
+      "expired": "Expired holds",
+      "show": "Show these holds"
+    },
+    "list": "Holds",
+    "none": "No holds to show",
+    "noneFiltered": "No holds match these filters",
+    "noneHint": "Hold an available unit for one of your leads; it stays held for the illustrative 48 hours.",
+    "leadHidden": "Lead not shown: it is not assigned to you",
+    "seedNote": "Held in the demo seed: no hold record or expiry, and nobody can release it here",
+    "heldBy": "Held by {{name}}",
+    "heldByYou": "You placed this hold",
+    "heldByColleague": "Placed by a colleague",
+    "reservation": "Reservation",
+    "open": "Details for {{unit}}",
+    "shown": "Showing {{count}} of {{total}}",
+    "loadingLive": "Updating the countdown every minute; nothing is announced"
+  },
+  "drawer": {
+    "title": "Hold a unit",
+    "titleUnit": "Unit {{ref}}",
+    "choose": "Choose a unit to hold or to see its hold",
+    "chooseUnit": "Unit",
+    "chooseUnitHint": "Available units of your projects that you may hold",
+    "noUnits": "No available unit you may hold matches",
+    "lead": "For which lead?",
+    "leadHint": "Open leads of this unit’s project that you may see",
+    "noLeads": "None of your open leads is in this unit’s project.",
+    "leadRequired": "Choose the lead this unit is held for.",
+    "hold": "Hold for {{hours}} hours",
+    "holdDone": "{{unit}} held until {{until}}",
+    "release": "Release hold",
+    "releaseTitle": "Release your hold on {{unit}}?",
+    "releaseBody": "The unit becomes available to everyone straight away.",
+    "released": "Hold on {{unit}} released",
+    "reserve": "Make a reservation",
+    "reserveTitle": "Make a reservation of {{unit}}?",
+    "reserveBody": "The reservation keeps this hold’s deadline ({{until}}) and reads “Reserved — token not verified” until staff verify bank evidence (Gate E.6). Nothing is paid or booked.",
+    "reserveConfirm": "Make the reservation",
+    "reservedToast": "Reservation {{ref}} made: token not verified",
+    "override": "Override release",
+    "overrideTitle": "Release a colleague’s hold on {{unit}}",
+    "overrideBody": "Only for a hold that must end early. The reason is kept in the hold’s history; the holder and the lead’s readers see it.",
+    "reason": "Reason",
+    "reasonHint": "{{min}} to {{max}} characters",
+    "overrideConfirm": "Release with this reason",
+    "overrideDone": "Hold on {{unit}} cancelled by override",
+    "extend": "Extend hold",
+    "extendDisabled": "Not enabled — owner decision E-11 pending",
+    "current": "Current hold",
+    "free": "Not held: this unit is available.",
+    "notAvailable": "Not available to hold (it is not available stock).",
+    "history": "Hold history",
+    "historyNone": "No hold history for this unit yet",
+    "price": "List price (illustrative)",
+    "type": "Type",
+    "project": "Project",
+    "links": "Related",
+    "openUnit": "Open the unit (INV-002)",
+    "openLead": "Open the lead",
+    "openReservation": "Open reservation {{ref}}",
+    "close": "Close",
+    "cancel": "Cancel",
+    "notFound": "This unit is not available to you"
+  },
+  "blocked": {
+    "reserve": {
+      "no_permission": "Making a reservation needs the reservation permission (owner decisions E-06 and E-07 pending).",
+      "not_holder": "Only the person who placed this hold can make it a reservation.",
+      "lead_hidden": "The lead is not assigned to you any more, so the hold cannot become your reservation.",
+      "lead_not_open": "The lead is no longer open, so the hold cannot become a reservation.",
+      "not_active": "There is no active hold to make into a reservation.",
+      "converted": "This hold is already a reservation."
+    },
+    "override": {
+      "no_permission": "Releasing a colleague’s hold needs the override permission (owner decision E-11 pending).",
+      "own_hold": "This is your own hold: release it instead.",
+      "not_active": "There is no active hold to release.",
+      "converted": "A reservation holds this unit: it is cancelled on the reservation."
+    }
+  },
+  "events": {
+    "placed": "Hold placed",
+    "released": "Released by its holder",
+    "cancelled": "Cancelled by an override",
+    "expired": "Expired",
+    "converted": "Made into a reservation",
+    "reservation_ended": "Its reservation ended; the unit is free again",
+    "reasonLabel": "Reason"
+  },
+  "reservations": {
+    "title": "Reservations",
+    "intro": "Units reserved from a hold for one of your leads. None is confirmed here: a token proof waits for bank evidence verified by staff.",
+    "filterLabel": "Show reservations",
+    "filter": {
+      "open": "Open",
+      "reserved": "Token not verified",
+      "proof_received": "Awaiting bank evidence",
+      "expiring": "Deadline soon",
+      "expired": "Expired",
+      "cancelled": "Cancelled",
+      "all": "All"
+    },
+    "mine": "Made by me only",
+    "search": "Search reservations",
+    "searchHint": "A reference, a unit or a customer you may see",
+    "kpi": {
+      "label": "Reservations at a glance",
+      "open": "Open reservations",
+      "awaitingEvidence": "Proofs awaiting bank evidence",
+      "expiring": "Deadline within {{hours}} h",
+      "expired": "Expired",
+      "cancelled": "Cancelled",
+      "show": "Show these reservations"
+    },
+    "list": "Reservations",
+    "none": "No reservations to show",
+    "noneFiltered": "No reservations match these filters",
+    "noneHint": "A reservation is made from your own active hold, on the hold’s details.",
+    "toHolds": "Go to unit holds",
+    "proofOnFile": "Token proof on file",
+    "noProof": "No token proof yet",
+    "madeBy": "Made by {{name}}",
+    "madeByYou": "You made this reservation",
+    "madeByColleague": "Made by a colleague",
+    "open": "Open {{ref}}"
+  },
+  "workspace": {
+    "chooseTitle": "Reservation",
+    "chooseBody": "Choose a reservation from the list to see it here.",
+    "back": "Back to reservations",
+    "entity": "Reservation",
+    "metrics": {
+      "unit": "Unit",
+      "deadline": "Deadline",
+      "proof": "Token proof",
+      "created": "Made"
+    },
+    "actions": "What you can do",
+    "tokenProof": "Record token proof",
+    "cancel": "Cancel reservation",
+    "cancelTitle": "Cancel reservation {{ref}}?",
+    "cancelBody": "The unit becomes available again. Nothing is forfeited or deducted (owner decisions E-12 and E-14 pending).",
+    "cancelConfirm": "Cancel with this reason",
+    "cancelled": "Reservation {{ref}} cancelled; the unit is available again",
+    "confirm": "Confirm reservation",
+    "confirmDisabled": "Not available — staff must first verify bank evidence (Gate E.6, owner decision E-12 pending)",
+    "book": "Create a booking",
+    "bookDisabled": "Bookings arrive with Gate E.5",
+    "blocked": {
+      "no_permission": "Changing a reservation needs the reservation permission (owner decisions E-06 and E-07 pending).",
+      "not_open": "This reservation is closed.",
+      "expired": "This reservation expired with its hold; nothing more can be recorded on it.",
+      "proof_on_file": "A token proof is already on file."
+    },
+    "validity": "The reservation keeps its hold’s deadline. A longer reservation period needs owner decision E-12.",
+    "quotation": "Quotation: not linked (quotations arrive with CRM-012 to CRM-014)",
+    "hold": "Made from hold",
+    "openHold": "Open the hold",
+    "customer": "Customer (lead)",
+    "unitSection": "Unit and lead",
+    "cancellation": "Cancellation",
+    "cancelledBy": "Cancelled by {{name}}",
+    "cancelledByYou": "You cancelled it",
+    "cancelledByColleague": "Cancelled by a colleague",
+    "history": "History",
+    "historyNone": "No history",
+    "notFound": "Reservation not available",
+    "related": "Related records"
+  },
+  "proof": {
+    "title": "Token proof",
+    "none": "No token proof recorded yet.",
+    "intro": "Record what the buyer sent: the amount they say they transferred, the date, the bank reference and the slip. It stays a proof, not a payment.",
+    "amount": "Declared amount (PKR)",
+    "amountHint": "As on the slip, up to the unit’s list price",
+    "paidOn": "Transfer date (as declared)",
+    "payerRef": "Bank reference",
+    "payerRefHint": "Letters, digits, spaces, “-” or “/” (3 to 40)",
+    "file": "Proof document (demo)",
+    "fileHint": "An image or PDF up to 1 MB, kept in this browser only. It becomes a document linked to this reservation.",
+    "attach": "Attach a file",
+    "sample": "Use the demo slip",
+    "sampleName": "Demo transfer slip (fictional).txt",
+    "attached": "Attached: {{name}}",
+    "noFile": "No file attached",
+    "fileRequired": "Attach the proof document or use the demo slip.",
+    "save": "Save token proof",
+    "saved": "Token proof recorded: awaiting bank evidence",
+    "state": "Proof received — awaiting bank evidence",
+    "document": "Document",
+    "openDocument": "Open {{ref}}",
+    "documentWithheld": "Opening documents needs the document permission",
+    "receivedBy": "Recorded by {{name}}",
+    "receivedByYou": "You recorded it",
+    "receivedByColleague": "Recorded by a colleague",
+    "receivedAt": "Recorded",
+    "notPayment": "A proof is not a payment: the token stays unverified until staff match it to bank evidence (Gate E.6)."
+  },
+  "history": {
+    "reserved": "Reserved unit {{unit}}; token not verified",
+    "proof_received": "Token proof recorded ({{amount}}); awaiting bank evidence",
+    "cancelled": "Cancelled; nothing forfeited",
+    "expired": "Expired with its hold, never confirmed"
+  },
+  "errors": {
+    "reasonRequired": "Give a reason.",
+    "reasonLength": "Write {{min}} to {{max}} characters.",
+    "holdRequired": "The hold to convert is missing.",
+    "amountRequired": "Enter the declared amount.",
+    "amountInvalid": "Enter an amount above zero with at most two decimals.",
+    "amountAbovePrice": "The amount cannot exceed the unit’s list price.",
+    "paidOnRequired": "Enter the transfer date.",
+    "paidOnInvalid": "Enter a valid date.",
+    "paidOnFuture": "The transfer date cannot be in the future.",
+    "payerRefRequired": "Enter the bank reference.",
+    "payerRefInvalid": "Use 3 to 40 letters, digits, spaces, “-” or “/”."
+  },
+  "problems": {
+    "training_not_supported": "Practice mode has no holds or reservations of its own. Nothing was changed.",
+    "own_hold": "This is your own hold: release it instead. Nothing was changed.",
+    "extension_not_enabled": "Extending a hold is not enabled (owner decision E-11 pending). Nothing was changed.",
+    "hold_changed": "This hold changed since you opened it. Refresh and try again. Nothing was changed.",
+    "lead_not_open": "The lead is no longer open, so the hold cannot become a reservation. Nothing was changed.",
+    "reservation_expired": "This reservation expired with its hold. Nothing was changed.",
+    "proof_on_file": "A token proof is already on file. Nothing was changed.",
+    "reservation_not_open": "This reservation is closed. Nothing was changed.",
+    "confirmation_not_available": "A reservation is confirmed only after staff verify bank evidence (Gate E.6, owner decision E-12 pending). Nothing was changed."
+  },
+  "tour": {
+    "name": "Unit holds and reservations",
+    "summary": "How holds expire, who may release them, and why a reservation is never confirmed here.",
+    "intro": {
+      "title": "Holds and reservations",
+      "body": "A hold keeps a unit for one lead for an illustrative 48 hours. Its holder can make it a reservation, which waits for bank evidence."
+    },
+    "kpis": {
+      "title": "At a glance",
+      "body": "Each figure counts holds you may see. Choose one to show exactly those holds."
+    },
+    "policy": {
+      "title": "The rules",
+      "body": "One hold or reservation per unit. Extension is not enabled until the owner sets a hold policy (E-11)."
+    },
+    "filters": {
+      "title": "Find a hold",
+      "body": "Filter by state, by project, or show only your own holds. Leads you are not assigned stay hidden."
+    },
+    "list": {
+      "title": "Each hold",
+      "body": "Every hold shows how long it has left. Open one to release it, make it a reservation or see its history."
+    },
+    "nav": {
+      "title": "Reservations",
+      "body": "Reservations made from holds are listed here. Each reads “Reserved — token not verified” until staff verify bank evidence."
+    },
+    "done": {
+      "title": "That’s it",
+      "body": "Replay this tour any time from Help → Tours, or from the Unit holds page."
+    }
+  }
+}

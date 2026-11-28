@@ -39,3 +39,6 @@ export * from './pricing';
 // ---- Gate E.8 (integration candidate) ----
 export * from './payables'; // E.8: suppliers, payables and expenses
 // ---- end Gate E.8 ----
+// ---- Gate E.4 (candidate) ----
+export * from './reservations'; // E.4: unit holds and reservations (CRM-015…018; quotations are GPT's)
+// ---- end Gate E.4 ----

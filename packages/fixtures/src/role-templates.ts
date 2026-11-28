@@ -252,6 +252,13 @@ export const LARKSPUR_ERP_ROLES: readonly TenantRoleTemplate[] = withGateE8([
   larkspurRole('records_clerk', 'common:roles.records_clerk', ['project.context.use', 'lead.view', 'unit.view', 'customer.view', 'document.view', 'document.upload', 'document_template.manage'], 'lsp_records_clerk'),
   // Gate E.8 (integration candidate): the Larkspur Heights budget holder, cost-centre limited by project scope.
   larkspurRole('budget_holder', 'common:roles.budget_holder', ['project.context.use', 'expense.view', 'expense.create', 'budget.manage'], 'lsp_budget_holder'),
+  // ---- Gate E.4 (candidate; owner decisions E-06/E-07, provisional): holds and reservations. No starter set and no
+  // existing person changes. The reservation maker works her own leads (sales starter + lead.manage) and holds the
+  // new reservation.manage; she holds no evidence-review permission (E-12's checker is E.6's). The supervisor holds
+  // only the new unit.hold.override (and reads): he never holds units, so nobody holds both sides of the override.
+  larkspurRole('sales_executive', 'common:roles.sales_executive', [...STARTER_PERMISSIONS.sales, 'lead.manage', 'reservation.manage', 'document.view', 'document.upload'], 'lsp_sales_executive'),
+  larkspurRole('sales_supervisor', 'common:roles.sales_supervisor', ['project.context.use', 'lead.view', 'unit.view', 'customer.view', 'unit.hold.override'], 'lsp_sales_supervisor'),
+  // ---- end Gate E.4 ----
 ]);
 
 const TENANT_ROLES: Readonly<Record<string, readonly TenantRoleTemplate[]>> = {

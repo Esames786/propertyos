@@ -386,3 +386,9 @@ export const DOCUMENT_HANDLERS: readonly Handler[] = [
 ];
 
 
+
+// ---- Gate E.4 (candidate) ----
+// E.4's token proof (POST /reservations/:id/token-proof) keeps its demo file as an E.13 document linked to the
+// reservation: the same file checks and organisation storage budget as DOC-003's upload, not a copy of them.
+export { checkFile as checkDocumentFile, checkBudget as checkDocumentBudget };
+// ---- end Gate E.4 ----

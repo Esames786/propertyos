@@ -42,6 +42,9 @@ export type PersonaId =
   | 'lsp_records_clerk'
   // Gate E.8 (integration candidate; owner decision E-06, provisional): the Larkspur Heights budget holder.
   | 'lsp_budget_holder'
+  // Gate E.4 (candidate; owner decision E-06, provisional): the reservation maker and the hold-override supervisor.
+  | 'lsp_sales_executive'
+  | 'lsp_sales_supervisor'
   | 'supreme_admin'
   | 'commercial_approver'
   | 'platform_support';

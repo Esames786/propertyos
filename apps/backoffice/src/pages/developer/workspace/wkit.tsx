@@ -10,6 +10,8 @@ import {
   Receipt,
   Truck,
   Wallet,
+  // Gate E.4 (candidate)
+  Lock,
   BookOpen,
   CalendarClock,
   NotebookPen,
@@ -89,6 +91,8 @@ export const TYPE_ICON: Record<WorkspaceRecordType, LucideIcon> = {
   supplier_payment: Banknote,
   expense: Wallet,
   budget: PiggyBank,
+  // Gate E.4 (candidate): reservations.
+  reservation: Lock,
 };
 
 /** A reference never breaks inside itself: it moves to the next line whole (320 px at 200 % text). */
