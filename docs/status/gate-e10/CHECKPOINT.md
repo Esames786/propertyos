@@ -24,13 +24,17 @@ base `b9fdffa` (tested code head of `integration/e-wave2`). Ports 8773–8775 (`
 - [x] Browser specs: e2e (18), evidence, Firefox/WebKit smoke (3).
 - [x] Layout fixes for 320 px / 200 % and dark mode (commit f4c0f28).
 - [x] Vitest mutation run 1: 23/27 (M06, M10, M11 answered by stronger tests; M16 equivalent).
-- [ ] Mutation run 2 (`mut-e10-b.json`): in progress.
-- [ ] Targeted e2e re-run after the fixes: in progress.
+- [x] Mutation run 2 (`mut-e10-b.json`): 5/5. Total 28/28 non-equivalent caught (M16 equivalent). Browser mutants 4/4.
+- [x] Targeted: e2e + evidence 24/24, Firefox + WebKit smoke 6/6 (one worker each).
+- [x] Pre-final: typecheck 0, lint 0, register 139/107/116, route audit 7/7, normal build 0 test principals, test build.
+- [x] Full Vitest under load: 2208/2212; the seam test pinned DEVELOPER_AREAS (extended, 13a4356); the three known
+  timeout-prone suites passed alone (community 61, finance.api 17, rentals.integration 4).
+- [ ] Final under the lock (`wait-final.sh` polls every 2 min; agent 3 held the lock at 20:00Z): quiet full Vitest,
+  complete Chromium + evidence, FF/WK smoke, intermittent repeats.
 
 ## Next
 
-1. Browser mutants (rebuild per mutant): publish button enabled, KPI without link, Project 360 link for everyone.
-2. Final checkpoint on AC under the lock: typecheck, lint, full Vitest, normal build + `check-test-principals`,
+1. Final checkpoint on AC under the lock: typecheck, lint, full Vitest, normal build + `check-test-principals`,
    `final.sh` (complete Chromium + evidence, FF/WK smoke, intermittent repeats), restore other gates' PNGs,
    inspect E.10 PNGs (`png-widths.cjs`), axe counts (`axe-count.cjs`).
 3. test-results.md; finish the report; commit; push (no force); `git ls-remote`; hand-off; STOP.
@@ -45,3 +49,5 @@ base `b9fdffa` (tested code head of `integration/e-wave2`). Ports 8773–8775 (`
 | d2c974d | Register adoption (139 / 107 / 116) | register:sync |
 | 18cc99b | WIP: browser specs | first targeted run |
 | f4c0f28 | Layout and dark-mode fixes; stronger tests; docs drafts | Vitest 41/41; mutation run 1 |
+| cceb3c1, f1417cc | Buyer frame full width; title hyphenation; test-results draft | targeted 24/24 + 6/6; mutations |
+| 13a4356 | Wave 2 seam test extended for the construction area | Vitest seam 13/13 |
