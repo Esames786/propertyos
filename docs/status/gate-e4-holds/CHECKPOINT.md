@@ -47,17 +47,18 @@ output: `test-results-e4h/` (git-ignored).
 - Scripts: test-results-e4h/scratch (env, build, preview, serve-check, stop-previews, power, lock-power, final).
 - Mutations: test-results-e4h/mut/e4h.json (35 Vitest mutants) + mutate.cjs.
 
-## State (28 Nov, ~19:40Z)
+## State (28 Nov, ~21:45Z)
 
-- Candidate code head **35caba9** (typecheck, lint clean; normal build 0 test-principal hits).
-- Vitest mutations 34/35 caught (I01 equivalent). Full Vitest 2,212/2,213 under load (finance.api timeout; alone 17/17).
-- Final complete run started 19:32Z under the lock (`test-results-e4h/final-run.log`, `final-e2e.log`; 900 Chromium
-  tests), then the C.2 videos, the evidence restore, Firefox + WebKit smoke, the two intermittents.
+- Pushed **c0f22ed** (labelled backup; final code head **e71389e**).
+- Run 1 (35caba9): Chromium 900/900, axe 2,029 scans / 0 violations, C.2 videos 2/2, smoke 110/110, intermittents
+  10/10 and 20/20. Mutations: Vitest 34/35 (I01 equivalent), browser 3/3.
+- After run 1: Urdu word order fix + light-mode axe test (e71389e); targeted E.4 e2e + evidence 19/19 on its build.
+- Full Vitest 2,212/2,213 three times, each time a different known load-sensitive suite timing out under another
+  agent's browser run (finance.api, community), each passing alone.
+- Run 2 on e71389e waits for the shared lock (`TAG=final2 sh test-results-e4h/scratch/final-wait.sh`, logs
+  `test-results-e4h/final2-*`).
 
 ## Next
 
-1. When FINAL-DONE: read final-e2e.json / final-smoke.json (axe-count.cjs for axe), fill test-results.md.
-2. Browser mutants (`node test-results-e4h/mut/bmut.cjs test-results-e4h/mut/e4h-browser.json test-results-e4h/mut/e4h-browser.out.json`, 1 worker).
-3. A third full Vitest if the machine is quieter.
-4. Commit docs + screenshots (only gate-e4-holds); push without force; `git ls-remote origin feature/gate-e4-holds-reservations-claude`.
-5. Stop previews; hand-off; STOP.
+1. When run 2 is done: record it in test-results.md (RUN2), a 4th full Vitest on a quiet machine (FULL4).
+2. Commit the screenshots and docs; push (no force); ls-remote; stop previews; hand-off; STOP.
