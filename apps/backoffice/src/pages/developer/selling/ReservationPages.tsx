@@ -49,6 +49,7 @@ import {
   useProblemToast,
   useSellFormat,
   useSocietyFormat,
+  unbroken,
   useWho,
   WRAP,
 } from './skit';
@@ -267,10 +268,10 @@ function Workspace({ r }: { r: ReservationDetail }) {
       <SellingNav current="reservations" />
       <ul className="space-y-1 text-sm text-muted" data-testid="rsv-disabled-reasons">
         <li className="break-words">
-          {t('reservations:workspace.confirm')}: {t('reservations:workspace.confirmDisabled')}
+          {t('reservations:workspace.confirm')}: {unbroken(t('reservations:workspace.confirmDisabled'))}
         </li>
         <li className="break-words">
-          {t('reservations:workspace.book')}: {t('reservations:workspace.bookDisabled')}
+          {t('reservations:workspace.book')}: {unbroken(t('reservations:workspace.bookDisabled'))}
         </li>
       </ul>
       {r.blocked.tokenProof && r.blocked.tokenProof !== 'no_permission' && open && <BlockedNote text={dt(`reservations:workspace.blocked.${r.blocked.tokenProof}`)} testId="rsv-proof-blocked" />}
@@ -316,9 +317,9 @@ function Workspace({ r }: { r: ReservationDetail }) {
               <Countdown until={r.until} now={now} kind="deadline" testId="rsv-countdown" />
             </p>
           )}
-          <p className="break-words text-xs text-muted">{t('reservations:workspace.validity')}</p>
+          <p className="break-words text-xs text-muted">{unbroken(t('reservations:workspace.validity'))}</p>
           <p className="break-words text-xs text-muted" data-testid="rsv-quotation">
-            {t('reservations:workspace.quotation')}
+            {unbroken(t('reservations:workspace.quotation'))}
           </p>
           <p className="break-words text-xs text-muted" data-testid="rsv-made-by">
             {r.mine ? t('reservations:reservations.madeByYou') : r.createdByName ? t('reservations:reservations.madeBy', { name: r.createdByName }) : t('reservations:reservations.madeByColleague')}
@@ -385,7 +386,7 @@ function Workspace({ r }: { r: ReservationDetail }) {
             <p className="text-sm text-muted">{t('reservations:proof.none')}</p>
           )}
           <InlineAlert tone="warning" data-testid="rsv-not-payment">
-            {t('reservations:proof.notPayment')}
+            {unbroken(t('reservations:proof.notPayment'))}
           </InlineAlert>
         </section>
       </div>
@@ -580,7 +581,7 @@ function TokenProofDrawer({ r, onClose }: { r: ReservationDetail; onClose: () =>
           )}
         </div>
         {problem !== null && <ProblemAlert error={problem} />}
-        <InlineAlert tone="warning">{t('reservations:proof.notPayment')}</InlineAlert>
+        <InlineAlert tone="warning">{unbroken(t('reservations:proof.notPayment'))}</InlineAlert>
       </div>
     </Drawer>
   );

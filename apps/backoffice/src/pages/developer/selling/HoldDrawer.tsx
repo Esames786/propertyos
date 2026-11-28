@@ -15,6 +15,7 @@ import {
   useProblemToast,
   useSellFormat,
   useSocietyFormat,
+  unbroken,
   useWho,
   WRAP,
 } from './skit';
@@ -127,7 +128,7 @@ function Body({ d, onClose, presetLead }: { d: HoldUnitDetail; onClose: () => vo
           <li>
             <Link href={SELL.unit(d.unit.id)} className="inline-flex items-center gap-1.5" data-testid="hold-link-unit">
               <Building2 aria-hidden className="size-4 shrink-0" />
-              {t('reservations:drawer.openUnit')}
+              {unbroken(t('reservations:drawer.openUnit'))}
             </Link>
           </li>
           {c?.lead && (
@@ -241,7 +242,7 @@ function Actions({ d, onClose, presetLead }: { d: HoldUnitDetail; onClose: () =>
       </div>
       {c && (c.state === 'active' || c.state === 'converted') && (
         <p className="text-xs text-muted" data-testid="hold-extend-note">
-          {t('reservations:drawer.extend')}: {t('reservations:drawer.extendDisabled')}
+          {t('reservations:drawer.extend')}: {unbroken(t('reservations:drawer.extendDisabled'))}
         </p>
       )}
       {c?.state === 'active' && !d.actions.reserve && d.blocked.reserve && d.blocked.reserve !== 'no_permission' && <BlockedNote text={dt(`reservations:blocked.reserve.${d.blocked.reserve}`)} testId="hold-reserve-blocked" />}

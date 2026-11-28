@@ -3,6 +3,7 @@ import { Badge, cn, dynamicT, InlineAlert, Link, useSession, useT, type StatusTo
 import { Ban, BadgeCheck, CircleDashed, Clock3, FileClock, Hourglass, Lock, LockOpen, ShieldAlert, Sprout, TimerOff, XCircle, type LucideIcon } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { useCrmFormat } from '../../crm/format';
+import { unbroken } from '../../society/hr/hkit';
 import { RefSegments } from '../workspace/wkit';
 
 export { Loading, ProblemAlert, useSocietyFormat } from '../../society/kit';
@@ -82,7 +83,7 @@ export function ProvisionalNotice({ screen }: { screen: 'holds' | 'reservations'
   const { t } = useT();
   return (
     <InlineAlert tone="info" title={t('reservations:provisional.title')} data-testid="sell-provisional">
-      <p className="break-words">{t(`reservations:provisional.${screen}`)}</p>
+      <p className="break-words">{unbroken(t(`reservations:provisional.${screen}`))}</p>
       <p className="mt-1 text-xs break-words text-muted">{t('reservations:provisional.fictional')}</p>
     </InlineAlert>
   );
@@ -99,19 +100,19 @@ export function HoldPolicy({ hours }: { hours: number }) {
       <ul className="mt-1.5 grid grid-cols-1 gap-1 text-muted @2xl:grid-cols-2">
         <li className="flex min-w-0 items-start gap-1.5">
           <Clock3 aria-hidden className="mt-0.5 size-4 shrink-0" />
-          <span className="min-w-0 break-words">{t('reservations:policy.duration', { hours })}</span>
+          <span className="min-w-0 break-words">{unbroken(t('reservations:policy.duration', { hours }))}</span>
         </li>
         <li className="flex min-w-0 items-start gap-1.5">
           <Lock aria-hidden className="mt-0.5 size-4 shrink-0" />
-          <span className="min-w-0 break-words">{t('reservations:policy.one')}</span>
+          <span className="min-w-0 break-words">{unbroken(t('reservations:policy.one'))}</span>
         </li>
         <li className="flex min-w-0 items-start gap-1.5">
           <LockOpen aria-hidden className="mt-0.5 size-4 shrink-0" />
-          <span className="min-w-0 break-words">{t('reservations:policy.release')}</span>
+          <span className="min-w-0 break-words">{unbroken(t('reservations:policy.release'))}</span>
         </li>
         <li className="flex min-w-0 items-start gap-1.5" data-testid="sell-policy-extension">
           <Ban aria-hidden className="mt-0.5 size-4 shrink-0" />
-          <span className="min-w-0 break-words">{t('reservations:policy.extension')}</span>
+          <span className="min-w-0 break-words">{unbroken(t('reservations:policy.extension'))}</span>
         </li>
       </ul>
     </section>
@@ -128,7 +129,7 @@ export function EvidenceSteps({ state }: { state: ReservationState | null }) {
       <h2 id="sell-evidence-title" className="font-semibold">
         {t('reservations:evidence.title')}
       </h2>
-      <p className="mt-1 break-words text-muted">{t('reservations:evidence.body')}</p>
+      <p className="mt-1 break-words text-muted">{unbroken(t('reservations:evidence.body'))}</p>
       {state !== null && (
         <ol aria-label={t('reservations:evidence.stepsLabel')} className="mt-2 space-y-1">
           {steps.map((n) => {
@@ -138,7 +139,7 @@ export function EvidenceSteps({ state }: { state: ReservationState | null }) {
               <li key={n} className="flex min-w-0 items-start gap-2" data-testid={`sell-step-${n}`} data-current={current} data-available={!later}>
                 {later ? <CircleDashed aria-hidden className="mt-0.5 size-4 shrink-0 text-muted" /> : <BadgeCheck aria-hidden className={cn('mt-0.5 size-4 shrink-0', n <= reached ? 'text-success' : 'text-muted')} />}
                 <span className="min-w-0 break-words">
-                  {t(`reservations:evidence.step${n}`)}
+                  {unbroken(t(`reservations:evidence.step${n}`))}
                   {current && <span className="ms-1.5 font-semibold">({t('reservations:evidence.now')})</span>}
                 </span>
               </li>
@@ -232,7 +233,7 @@ export function Countdown({ until, now, testId = 'countdown', kind = 'expiresAt'
   return (
     <span className="inline-flex min-w-0 flex-wrap items-baseline gap-x-2 gap-y-0.5" data-testid={testId} data-until={until} data-lapsed={lapsed}>
       <span className="min-w-0 break-words">
-        {lapsed ? t('reservations:countdown.expiredAt', { when: '' }).trim() : t(`reservations:countdown.${kind}`, { when: '' }).trim()} <bdi className="whitespace-nowrap">{f.when(until)}</bdi>
+        {lapsed ? t('reservations:countdown.expiredAt', { when: '' }).trim() : t(`reservations:countdown.${kind}`, { when: '' }).trim()} <bdi>{f.when(until)}</bdi>
       </span>
       {!lapsed && (
         <span className="font-semibold whitespace-nowrap text-text" data-testid={`${testId}-left`}>
@@ -255,7 +256,7 @@ export function BlockedNote({ text, testId }: { text: string | undefined; testId
   return (
     <p className="flex items-start gap-1.5 text-sm text-muted" data-testid={testId}>
       <ShieldAlert aria-hidden className="mt-0.5 size-4 shrink-0" />
-      <span className="min-w-0 break-words">{text}</span>
+      <span className="min-w-0 break-words">{unbroken(text)}</span>
     </p>
   );
 }

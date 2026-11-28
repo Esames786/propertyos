@@ -158,7 +158,7 @@ function HoldRowCard({ r, now }: { r: HoldRow; now: number }) {
             <Countdown until={r.until} now={now} testId="hold-row-countdown" />
           ) : r.endedAt ? (
             <span className="text-muted">
-              {t('reservations:countdown.endedAt', { when: '' }).trim()} <bdi className="whitespace-nowrap">{f.when(r.endedAt)}</bdi>
+              {t('reservations:countdown.endedAt', { when: '' }).trim()} <bdi>{f.when(r.endedAt)}</bdi>
             </span>
           ) : (
             <span className="text-muted">{t('reservations:countdown.noExpiry')}</span>
