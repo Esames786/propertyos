@@ -3,6 +3,7 @@ import { notFound, requires, type Handler, type HandlerContext } from '../handle
 import { costCentreVisible, entityVisible, requireEntity, type ScopeNeed } from './scope';
 import { developerState } from './state';
 import { CRM_PIPELINE_HANDLERS } from './crm/handlers';
+import { QUOTATION_HANDLERS } from './quotations/handlers';
 import { DEV_INVENTORY_HANDLERS } from './inventory/handlers';
 import { LEDGER_HANDLERS } from './ledger/handlers';
 import { E13_HANDLERS } from './workspace/handlers';
@@ -108,6 +109,7 @@ export const DEVELOPER_CORE_HANDLERS: readonly Handler[] = [
  * their provisional entries in `handlers.ts` are gone. Later waves add theirs the same way.
  */
 export const DEVELOPER_AREA_HANDLERS: ReadonlyArray<readonly Handler[]> = [
+  QUOTATION_HANDLERS, // E.4 CRM-013: inert, scoped quotation preview (GPT isolated)
   CRM_PIPELINE_HANDLERS, // E.1: opportunities, lead assignment, the visit calendar and visit workspace
   DEV_INVENTORY_HANDLERS, // E.2: projects, project setup, the unit matrix, holds, availability and storage
   LEDGER_HANDLERS, // E.7: the ledger and the statement import
