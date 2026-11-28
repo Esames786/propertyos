@@ -124,6 +124,8 @@ export interface HoldEvent {
   actorName?: string;
   /** The reader did it. */
   mine: boolean;
+  /** The hold clock did it (an expiry), not a person. */
+  system?: true;
   lead?: HoldLeadRef;
   reason?: string;
   reservation?: { id: string; ref: string };

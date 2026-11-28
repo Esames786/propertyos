@@ -344,5 +344,8 @@
       "title": "That’s it",
       "body": "Replay this tour any time from Help → Tours, or from the Unit holds page."
     }
+  },
+  "links": {
+    "holdDetails": "Hold details, history and reservation"
   }
 }

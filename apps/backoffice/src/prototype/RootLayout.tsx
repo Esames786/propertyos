@@ -3,8 +3,12 @@ import { NavigationProvider } from '@repo/ui';
 import { useCallback } from 'react';
 import { Outlet, ScrollRestoration, useHref, useLocation, useNavigate } from 'react-router';
 import { TOUR_LINKS } from '../nav.config';
+// ---- Gate E.4 (candidate) ----
+import { HOLDS_TOUR } from '../pages/developer/selling/tour';
+// ---- end Gate E.4 ----
 
-const TOURS = [GLOBAL_TOUR, CRM_TOUR, LAB_TOUR, SOCIETY_TOUR];
+// Gate E.4 (candidate): HOLDS_TOUR, the hold and reservation screens' replayable tour (never offered on its own).
+const TOURS = [GLOBAL_TOUR, CRM_TOUR, LAB_TOUR, SOCIETY_TOUR, HOLDS_TOUR];
 
 /** A society's staff are welcomed with the building manager's tour (GUIDE-008); everyone else with the essentials. */
 const welcomeTourFor = (personaId: string) => (SOCIETY_TOUR.applicablePersonas.includes(personaId) ? SOCIETY_TOUR.id : GLOBAL_TOUR.id);

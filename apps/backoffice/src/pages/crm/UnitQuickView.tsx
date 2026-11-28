@@ -1,5 +1,5 @@
 import type { UnitDetail } from '@repo/contracts';
-import { AmountStrip, Badge, Button, Drawer, ErrorState, KeyValueList, Photo, SkeletonBlock, StatusLabel, useAnnounce, useApiMutation, useApiQuery, useSession, useT, useToast } from '@repo/ui';
+import { AmountStrip, Badge, Button, Drawer, ErrorState, KeyValueList, Link, Photo, SkeletonBlock, StatusLabel, useAnnounce, useApiMutation, useApiQuery, useSession, useT, useToast } from '@repo/ui';
 import { Clock3, Lock, LockOpen, Wallet } from 'lucide-react';
 import { useCrmFormat } from './format';
 
@@ -94,6 +94,13 @@ export function UnitQuickView({ unitId, lead, onClose }: { unitId: string | null
               </Badge>
             )}
           </div>
+          {/* ---- Gate E.4 (candidate): the unit's hold details, history and reservation (CRM-016 over CRM-015). ---- */}
+          {u.hold?.source === 'live' && (
+            <Link href={`/backoffice/crm/hold-list?record=${u.id}`} className="inline-flex text-sm" data-testid="unit-hold-details">
+              {t('reservations:links.holdDetails')}
+            </Link>
+          )}
+          {/* ---- end Gate E.4 ---- */}
           <KeyValueList
             className="@container"
             items={[

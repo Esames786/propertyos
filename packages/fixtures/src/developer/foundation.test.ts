@@ -21,7 +21,9 @@ const GATE_E = Object.keys(table.permissions);
 // Wave 1 integration (Issue #25): E.0's four plus the two module people kept as distinct least-privilege roles.
 const NEW_PERSONAS = ['lsp_sales_manager', 'lsp_project_manager', 'lsp_accounts', 'lsp_finance_controller', 'lsp_ledger_clerk', 'lsp_records_clerk',
   // Gate E.8 (integration candidate; E-06, provisional): the cost-centre-limited budget holder.
-  'lsp_budget_holder'];
+  'lsp_budget_holder',
+  // Gate E.4 (candidate; E-06, provisional): the reservation maker and the hold-override supervisor.
+  'lsp_sales_executive', 'lsp_sales_supervisor'];
 /** The records clerk keeps one project's records only (E.13's project-limited document reader); E.8's budget holder one site's. */
 const SCOPE_OF: Record<string, 'all' | string[]> = { lsp_records_clerk: ['prj_heights'], lsp_budget_holder: ['prj_heights'] };
 /** Gate E.8 (integration candidate; E-07, provisional): the payables maker-checker pairs, checked with E.0's own. */
@@ -82,6 +84,17 @@ describe('permissions and personas (E-06, E-07)', () => {
       if (gained.length) expect(p.permissions, p.id).toContain('lead.view');
     }
   });
+
+  // ---- Gate E.4 (candidate; E-06/E-07, provisional) ----
+  it('Gate E.4: only the two new people hold the new hold and reservation permissions; no existing person, role or starter set does', () => {
+    const E4 = ['unit.hold.override', 'reservation.manage'];
+    const holders = (perm: string) => ALL_PERSONAS.filter((p) => p.permissions.includes(perm as never)).map((p) => p.id);
+    expect(holders('unit.hold.override')).toEqual(['lsp_sales_supervisor']);
+    expect(holders('reservation.manage')).toEqual(['lsp_sales_executive']);
+    for (const r of rolesOf('tnt_test_dev', 'developer')) expect(r.permissions.some((x) => E4.includes(x)), r.id).toBe(false);
+    for (const r of LARKSPUR_ERP_ROLES.filter((x) => !['sales_executive', 'sales_supervisor'].includes(x.id))) expect(r.permissions.some((x) => E4.includes(x)), r.id).toBe(false);
+  });
+  // ---- end Gate E.4 ----
 
   it('every developer starter set is unchanged (Larkspur and Crescent Bay change their own roles only)', () => {
     for (const r of rolesOf('tnt_test_dev', 'developer')) expect(r.permissions.some((x) => GATE_E.includes(x)), r.id).toBe(false);

@@ -164,7 +164,8 @@ describe('Gate E.1: lead assignment (assignee must hold the lead’s project)', 
     const s = crmSession();
     const lead = heightsLead();
     const options = await s.get<{ items: AssigneeOption[] }>('/crm/assignees', { leads: lead.id });
-    expect(options.items.map((o) => o.principalId).sort()).toEqual([NADIA, BILAL, HAMZA].sort());
+    // Gate E.4 (candidate): Areeba Shaikh (usr_lsp_0050), a new salesperson who may work leads (lead.view and lead.manage), is offered too.
+    expect(options.items.map((o) => o.principalId).sort()).toEqual([NADIA, BILAL, HAMZA, 'usr_lsp_0050'].sort());
     const res = await s.post<{ assigned: number }>('/leads/assign', { leadIds: [lead.id], assigneeId: BILAL, reason: 'Bilal covers Tower B this month' });
     expect(res.assigned).toBe(1);
     const detail = await s.get<LeadDetail>(`/leads/${lead.id}`);

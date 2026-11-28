@@ -9,6 +9,9 @@ import { routes as pricingRoutes } from '../pages/developer/pricing/routes';
 // ---- Gate E.8 (integration candidate) ----
 import { routes as payablesRoutes } from '../pages/developer/payables/routes';
 // ---- end Gate E.8 ----
+// ---- Gate E.4 (candidate) ----
+import { routes as holdReservationRoutes } from '../pages/developer/selling/routes';
+// ---- end Gate E.4 ----
 
 /**
  * Gate E.0 deliverable 6: the one place Gate E areas register their screens (plan §7.4: "E.0 adds one
@@ -53,6 +56,11 @@ export const DEVELOPER_AREAS: readonly DeveloperArea[] = [
   // ---- Gate E.8 (integration candidate) ----
   { area: 'payables', routes: payablesRoutes }, // E.8: SUP-001…008, EXP-001…009 (DEV edition only)
   // ---- end Gate E.8 ----
+  // ---- Gate E.4 (candidate) ----
+  // E.4 holds and reservations: CRM-015…018 (DEV edition only). GPT's quotations (CRM-012…014) join this entry later:
+  // { area: 'selling', routes: [...holdReservationRoutes, ...quotationRoutes] }.
+  { area: 'selling', routes: holdReservationRoutes },
+  // ---- end Gate E.4 ----
 ];
 
 /** Every registered Gate E route, spread into the backoffice shell by `routes.tsx`. */

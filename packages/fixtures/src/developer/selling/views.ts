@@ -232,6 +232,7 @@ export function reservationDetail(ctx: HandlerContext, r: StoredReservation, now
 /** The hold stored on a unit (in force, converted, or lapsed and not yet replaced) as one row for this reader. */
 export function storedRow(ctx: HandlerContext, unit: Unit, hold: StoredHold, now: number): HoldRow {
   const id = currentHoldId(ctx, unit.id);
+  const until = hold.until;
   const inForce = holdActive(hold, now);
   // The canonical projection, only while in force (as E.0's and E.2's screens use it): holder name, releasable.
   const view = inForce ? holdViewFor(ctx, hold, now) : undefined;
@@ -243,9 +244,9 @@ export function storedRow(ctx: HandlerContext, unit: Unit, hold: StoredHold, now
     holdId: id,
     unit: unitRef(ctx, unit),
     state: state as HoldRow['state'],
-    until: hold.until,
-    placedAt: holdPlacedAt(hold.until),
-    ...(inForce ? {} : { endedAt: hold.until }),
+    until,
+    placedAt: holdPlacedAt(until),
+    ...(inForce ? {} : { endedAt: until }),
     ...(lead ? { lead } : {}),
     ...(view?.source === 'live' && view.holderName ? { holderName: view.holderName } : {}),
     mine: !!hold.principalId && hold.principalId === me(ctx),
@@ -300,7 +301,7 @@ export function eventsOfUnit(ctx: HandlerContext, unit: Unit, now: number): Hold
     const lead = leadFor(ctx, leadId);
     const reservation = extra.reservationId ? reservationLink(ctx, extra.reservationId) : undefined;
     const reasonShown = !!extra.reason && (!!lead || by.mine || (!!extra.holder && extra.holder === me(ctx)));
-    out.push({ seq: out.length, holdId, at, action, ...(by.name ? { actorName: by.name } : {}), mine: by.mine, ...(lead ? { lead } : {}), ...(reasonShown ? { reason: extra.reason } : {}), ...(reservation ? { reservation } : {}) });
+    out.push({ seq: out.length, holdId, at, action, ...(by.name ? { actorName: by.name } : {}), mine: by.mine, ...(who ? {} : { system: true as const }), ...(lead ? { lead } : {}), ...(reasonShown ? { reason: extra.reason } : {}), ...(reservation ? { reservation } : {}) });
   };
   const reservationOf = (id: string | undefined) => (id ? reservationsOf(ctx).find((r) => r.id === id) : undefined);
   const lifecycle = (holdId: string, h: StoredHold | EndedHold, ended?: EndedHold) => {
@@ -312,7 +313,7 @@ export function eventsOfUnit(ctx: HandlerContext, unit: Unit, now: number): Hold
       else if (ended.ended === 'expired') push(holdId, ended.endedAt, 'expired', undefined, h.leadId);
       else push(holdId, ended.endedAt, ended.ended, ended.endedBy, h.leadId, { reason: ended.reason, holder: h.principalId });
     } else {
-      const lapsed = !holdActive(h as StoredHold, now);
+      const lapsed = !holdActive({ ...h } as StoredHold, now);
       if (lapsed) push(holdId, h.until, h.convertedTo ? 'reservation_ended' : 'expired', undefined, h.leadId, { reservationId: h.convertedTo });
     }
   };
