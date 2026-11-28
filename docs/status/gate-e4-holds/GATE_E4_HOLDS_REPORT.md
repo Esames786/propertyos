@@ -75,6 +75,7 @@ No starter set, existing role or existing person gains anything (foundation test
 | `packages/fixtures/src/developer/registry.integration.test.ts` | handler pin extended |
 | `packages/fixtures/src/developer/crm/crm-pipeline.api.test.ts` | E.1's assignee pin extended with Areeba (she may work leads) |
 | `packages/fixtures/src/developer/workspace/workspace.api.test.ts` | Bilal's activity groups pin extended with `reservations` (empty) |
+| `packages/fixtures/src/developer/wave2-seams.test.ts` | DEVELOPER_AREAS pin extended with `selling`; the one-owner samples gain `rsv_` |
 | `packages/i18n/src/resources.ts` | `reservations` namespace |
 | `packages/i18n/locales/{en,ur}-PK/common.json` | persona and role labels; four lead-activity messages |
 | `packages/i18n/locales/{en,ur}-PK/workspace.json` | permission labels, record type, task kind, activity group, two relation labels, "a colleague" |
