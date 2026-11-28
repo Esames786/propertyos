@@ -150,9 +150,9 @@ function Editor({ options, start, existing }: { options: UpdateOptions; start: F
       )}
       <Panel headingLevel={2} title={t('construction:editor.whereTitle')}>
         <div className="grid grid-cols-1 gap-4 @2xl:grid-cols-2">
-          {existing ? (
-            <p className="text-sm">
-              <span className="text-muted">{t('construction:project.label')}:</span> <bdi className="font-semibold">{existing.project.name}</bdi>
+          {existing || options.projects.length === 1 ? (
+            <p className="text-sm" data-testid="con-editor-project-fixed">
+              <span className="text-muted">{t('construction:project.label')}:</span> <bdi className="font-semibold">{existing?.project.name ?? options.projects[0]!.name}</bdi>
             </p>
           ) : (
             <SearchSelect label={t('construction:project.label')} options={options.projects.map((p) => ({ id: p.id, label: p.name, hint: p.city }))} value={f.projectId} onChange={(id) => setF({ ...f, projectId: id, towerId: null, milestoneKey: null })} testId="con-editor-project" {...(show('projectId') ? { errorText: t(show('projectId') as 'forms:errors.required') } : {})} />
@@ -215,7 +215,8 @@ function Editor({ options, start, existing }: { options: UpdateOptions; start: F
             );
           })}
         </ul>
-        <div className="mt-4">
+        {/* okit's picker buttons do not wrap on their own: here they do (320 px with 200 % text). */}
+        <div className="mt-4 [&_button]:max-w-full [&_button]:text-center [&_button]:whitespace-normal">
           <PhotoPicker files={f.uploads} onChange={(files) => setF({ ...f, uploads: files.slice(0, Math.max(0, LIM.mediaMax - f.library.length)) })} label={t('construction:editor.uploads')} max={Math.max(0, LIM.mediaMax - f.library.length)} testId="con-editor-uploads" />
           <p className="mt-1 text-xs break-words text-muted">{t('construction:editor.uploadsNote')}</p>
         </div>

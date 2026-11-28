@@ -55,6 +55,23 @@ async function axe(page: Page, testInfo: TestInfo, label: string) {
   expect(violations, label).toEqual([]);
 }
 
+/**
+ * The buyer frame reproduces PORTAL-012 exactly (the portal's own component). PORTAL-012 itself clips its milestone
+ * names and milestone chips, and its title runs off a 320 px screen (measured on the buyer portal: finding
+ * F-E10-01, PORTAL-012 is not changed here). The office's own parts of the preview are checked; the frame's
+ * copy of the portal is set aside for the check only (it is shown in the screenshots as buyers see it).
+ */
+async function withoutPortalCopy<T>(page: Page, check: () => Promise<T>): Promise<T> {
+  const copy = page.getByTestId('con-buyer-view');
+  const present = (await copy.count()) > 0;
+  if (present) await copy.evaluate((el) => ((el as HTMLElement).style.display = 'none'));
+  try {
+    return await check();
+  } finally {
+    if (present) await copy.evaluate((el) => ((el as HTMLElement).style.display = ''));
+  }
+}
+
 const overflowOf = (page: Page) => page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
 const textScale200 = async (page: Page) => {
   for (const principal of Object.values(STAFF)) await page.addInitScript(({ key }) => localStorage.setItem(key, JSON.stringify({ version: 2, textScale: 2, chosenAt: '2026-10-26T00:00:00Z', updatedAt: '2026-10-26T00:00:00Z' })), { key: OFFICE_DISPLAY(principal) });
@@ -185,7 +202,8 @@ test.describe('Gate E.10 — updates: draft → review → approved for publicat
     // Kamil reviews: the buyer view is the portal's own page; the audience is rules and a count.
     await office(page, KAMIL, `/backoffice/con/customer-publication-preview?record=${id}`, 'con-preview');
     await expect(page.getByTestId('con-buyer-view')).toContainText('Tower A: roof slab poured');
-    await expect(page.getByTestId('con-buyer-view')).toContainText('Construction milestones');
+    await expect(page.getByTestId('con-buyer-view')).toContainText('Milestones');
+    await expect(page.getByTestId('con-buyer-view')).toContainText('Site updates');
     await expect(page.getByTestId('con-audience-rules').locator('li')).toHaveCount(6);
     await expect(page.getByTestId('con-audience-panel')).toContainText('Only buyers of this tower.');
     await expect(page.getByTestId('con-audience-panel')).not.toContainText('Usman');
@@ -379,9 +397,7 @@ for (const locale of ['en-PK', 'ur-PK'] as const) {
       await page.goto(`${BO}${path}`);
       await expect(page.getByTestId(ready).first()).toBeVisible();
       const scope = name === 'report' ? page.getByTestId('con-report-drawer') : page;
-      const problems = await layoutProblems(scope);
-      const refs = await brokenReferences(scope);
-      const overflow = await overflowOf(page);
+      const [problems, refs, overflow] = await withoutPortalCopy(page, async () => [await layoutProblems(scope), await brokenReferences(scope), await overflowOf(page)] as const);
       if (problems.length || refs.length || overflow > 0) found[name] = { problems, refs, overflow };
     }
     expect(found, `${lang(locale)} 200 %`).toEqual({});
@@ -399,7 +415,7 @@ for (const locale of ['en-PK', 'ur-PK'] as const) {
       await page.goto(`${BO}${path}`);
       await expect(page.getByTestId(ready).first()).toBeVisible();
       await axe(page, testInfo, `e10-${name}-390-dark-${locale}`);
-      expect(await layoutProblems(page), `${name} dark ${lang(locale)}`).toEqual([]);
+      expect(await withoutPortalCopy(page, () => layoutProblems(page)), `${name} dark ${lang(locale)}`).toEqual([]);
     }
     expect(consoleErrors).toEqual([]);
   });

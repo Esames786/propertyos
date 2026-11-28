@@ -152,6 +152,12 @@ describe('certification: evidence, maker ≠ checker, order of checks, nothing c
     const never = await refusedUnchanged(w, () => w.post(`/construction/reports/${LAND_DRAFT}/evidence`, { documentId: 'doc_never_e10' }));
     expect(other.text).toBe(never.text);
     expect(other.errors).toEqual({ evidenceDocumentId: [{ code: 'construction:errors.unknownDocument' }] });
+    // A maker who may open Larkspur Gardens' documents still cannot use one as evidence for a Heights report.
+    w.as(BOTH_HATS.id);
+    const own = await w.post<ReportView>('/construction/milestones/cms_lh_structure/reports', { progress: 30 });
+    const gardensDoc = await refusedUnchanged(w, () => w.post(`/construction/reports/${own.id}/evidence`, { documentId: 'doc_lsp_0004' }));
+    expect(gardensDoc.text).toBe((await refusedUnchanged(w, () => w.post(`/construction/reports/${own.id}/evidence`, { documentId: 'doc_never_e10' }))).text);
+    expect(await refusedUnchanged(w, () => w.post('/construction/milestones/cms_lh_facade/reports', { progress: 10, evidenceDocumentId: 'doc_lsp_0004' }))).toMatchObject({ errors: { evidenceDocumentId: [{ code: 'construction:errors.unknownDocument' }] } });
   });
 
   it('the maker cannot certify (no permission); a person holding both sides is still refused on their own report', async () => {
@@ -371,6 +377,10 @@ describe('nested-history projection: a construction reader against the people wh
     const s = await w.post<ReportView>('/construction/milestones/cms_lh_structure/reports', { progress: 64, note: 'Cores of towers A and B topped out (demo)', evidenceDocumentId: await uploadEvidence(w, 'prj_heights', 'Evidence — Structure slabs (Demo)') });
     await w.post(`/construction/reports/${s.id}/submit`);
     await w.as(KAMIL).post(`/construction/updates/${IN_REVIEW}/approve`, { note: 'Approved wording (demo).' });
+    // The facade revision is approved (its reason stays with the people who work the plan); a third is proposed.
+    await w.as(RABIA).post('/construction/projects/prj_heights/plan/2/approve');
+    const now = (await w.as(ADEEL).get<MilestonesView>('/construction/projects/prj_heights/milestones')).milestones;
+    await w.post('/construction/projects/prj_heights/plan', { lines: now.map((m) => ({ milestoneId: m.id, weight: m.weight, plannedDate: m.key === 'facade' ? '2027-10-15' : m.plannedDate })), reason: 'Scaffold permit pending (demo)' });
     // An answer, or the refusal's status (a narrow reader is refused records it may not open).
     const safe = (p: Promise<unknown>) => p.catch((e: { problem?: { status: number } }) => ({ refused: e.problem?.status }));
     const read = async (who: string) => {
@@ -381,6 +391,7 @@ describe('nested-history projection: a construction reader against the people wh
         dashboard: await w.get('/construction/dashboard'),
         milestones: await w.get('/construction/projects/prj_heights/milestones'),
         land: await w.get('/construction/milestones/cms_lh_land'),
+        facade: await w.get('/construction/milestones/cms_lh_facade'),
         landReport: await w.get(`/construction/reports/${LAND_DRAFT}`),
         updates: await w.get('/construction/updates'),
         approved: await w.get(`/construction/updates/${IN_REVIEW}`),
@@ -391,7 +402,7 @@ describe('nested-history projection: a construction reader against the people wh
         overview: who === 'lsp_project_manager' ? await w.get('/construction/overview/prj_heights') : null,
       };
     };
-    const construction = ['Please remove the contractor', 'Ravi Builders', 'Facade panel delivery moved', '0.64', 'Cores of towers A and B', 'Registry extract checked', 'Approved wording'];
+    const construction = ['Please remove the contractor', 'Ravi Builders', 'Tower C: sixth-floor columns', 'Facade panel delivery moved', 'Scaffold permit pending', '2027-10-15', '0.64', 'Cores of towers A and B', 'Registry extract checked', 'Approved wording'];
     const evidence = ['Evidence — Land', doc, 'Evidence — Structure'];
     const full = { rabia: await read(RABIA), kamil: await read(KAMIL) };
     // Nadia holds no document.view: the evidence is named to her nowhere. Mehwish holds it (E.13 lets her open

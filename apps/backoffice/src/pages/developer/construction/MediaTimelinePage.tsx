@@ -1,7 +1,7 @@
 import { ApiError, type ConstructionProjects, type MediaItem, type MediaTimeline, type MediaTombstone } from '@repo/contracts';
 import { ErrorState, FilterPills, Link, NotFoundState, PageHeader, Photo, useApiQuery, useQueryParam, useQueryParams, useT } from '@repo/ui';
 import { EyeOff, ImagePlus } from 'lucide-react';
-import { AudienceText, CON, ConNav, KEEP, LinkButton, Loading, PolicyBand, ProjectPicker, ProvisionalNotice, Ref, useConFormat, useMilestoneName } from './ckit';
+import { AudienceText, CON, ConNav, KEEP, LinkButton, Loading, PolicyBand, ProjectPicker, ProvisionalNotice, Ref, unbroken, useConFormat, useMilestoneName } from './ckit';
 
 /**
  * CON-006 Media timeline: every photo of an update a second person approved for publication (none is published,
@@ -118,7 +118,7 @@ function MediaCard({ i }: { i: MediaItem }) {
         </p>
         <p className="font-semibold break-words">
           <Link href={i.href}>
-            <bdi>{i.title}</bdi>
+            <bdi>{unbroken(i.title)}</bdi>
           </Link>
         </p>
         <p className="text-xs break-words text-muted">

@@ -318,7 +318,7 @@ function ReviseDrawer({ d, onClose }: { d: MilestonesView; onClose: () => void }
       <div className="space-y-4">
         <p className="text-sm break-words text-muted">{t('construction:plan.reviseIntro')}</p>
         {lines.map((l, i) => (
-          <fieldset key={l.milestoneId} className="grid grid-cols-1 gap-2 rounded-tile border border-border p-3 @md:grid-cols-2" data-testid="con-plan-line">
+          <fieldset key={l.milestoneId} className="grid min-w-0 grid-cols-1 gap-2 rounded-tile border border-border p-3 @md:grid-cols-2" data-testid="con-plan-line">
             <legend className="px-1 text-sm font-semibold">{name(l.key)}</legend>
             <PlainTextField label={t('construction:plan.weight')} inputMode="numeric" dir="ltr" value={l.weight} onChange={(v) => setLines(lines.map((x, j) => (j === i ? { ...x, weight: v } : x)))} errorKey={fieldKey(a.error, `lines.${i}.weight`) ?? (tried && !/^\d+$/.test(l.weight) ? 'construction:errors.weight' : undefined)} testId={`con-plan-weight-${i}`} />
             <div className="space-y-1">
@@ -527,7 +527,7 @@ function EvidencePicker({ projectId, value, onChange, errorKey, optional = false
     }
   };
   return (
-    <fieldset className="space-y-2 rounded-tile border border-border p-3" data-testid="con-evidence">
+    <fieldset className="min-w-0 space-y-2 rounded-tile border border-border p-3" data-testid="con-evidence">
       <legend className="px-1 text-sm font-semibold">
         {t('construction:evidence.label')} {optional && <span className="font-normal text-muted">{t('construction:evidence.optionalForDraft')}</span>}
       </legend>

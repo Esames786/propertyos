@@ -74,7 +74,7 @@
     "media": "Only photos a second person approved for publication appear here; a withdrawal leaves a tombstone."
   },
   "dashboard": {
-    "title": "Construction dashboard",
+    "title": "Con­struction dash­board",
     "description": "Certified progress, milestones and construction updates of one project at a time.",
     "newUpdate": "New update",
     "allProjects": "Show my projects",
@@ -122,8 +122,8 @@
     "row": "{{project}}: {{percent}} certified; {{complete}} of {{total}} milestones complete"
   },
   "overview": {
-    "title": "Project construction overview",
-    "heading": "Construction — {{project}}",
+    "title": "Project con­struction overview",
+    "heading": "Con­struction — {{project}}",
     "crumb": "Construction",
     "projects": "Projects",
     "choose": "Choose a project to see its construction.",
@@ -282,7 +282,7 @@
     "none": "None attached yet."
   },
   "updates": {
-    "title": "Construction updates",
+    "title": "Con­struction updates",
     "description": "Drafts, updates in review, approved for publication, returned and withdrawn, each shown apart.",
     "allProjects": "All projects",
     "search": "Search reference or title",
@@ -318,8 +318,8 @@
     "media_other": "{{count}} photos"
   },
   "editor": {
-    "title": "New construction update",
-    "editTitle": "Edit construction update",
+    "title": "New con­struction update",
+    "editTitle": "Edit con­struction update",
     "description": "Write what buyers would read. A second person reviews it; nothing is published to buyers (E-21).",
     "notMaker": "Only site engineers draft construction updates. You can read approved updates in the list.",
     "noProjects": "You have no project you may draft updates for.",
@@ -380,7 +380,7 @@
     "transferred_excluded": "Buyers who transferred their unit out never count."
   },
   "preview": {
-    "title": "Customer publication preview",
+    "title": "Customer pub­lication preview",
     "description": "What verified buyers would see, the audience and the review.",
     "choose": "Choose an update from the list to preview it.",
     "openList": "Open the update list",

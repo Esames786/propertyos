@@ -2,7 +2,7 @@ import { ApiError, UPDATE_STATES, type UpdatesList, type UpdateState, type Updat
 import { ErrorState, FilterPills, Link, NotFoundState, PageHeader, PlainTextField, useApiQuery, useQueryParam, useQueryParams, useT } from '@repo/ui';
 import { PlusCircle } from 'lucide-react';
 import { useEffect, useState } from 'react';
-import { AudienceText, CON, ConNav, KEEP, LinkButton, Loading, PolicyBand, ProjectPicker, ProvisionalNotice, Ref, UpdateBadge, useConFormat, useMilestoneName } from './ckit';
+import { AudienceText, CON, ConNav, KEEP, LinkButton, Loading, PolicyBand, ProjectPicker, ProvisionalNotice, Ref, unbroken, UpdateBadge, useConFormat, useMilestoneName } from './ckit';
 
 /**
  * CON-003 Construction update list: drafts, updates in review, approved for publication (never published,
@@ -73,7 +73,7 @@ export default function UpdatesPage() {
             onChange={(s) => set({ state: s === 'all' ? null : s })}
             testId="con-updates-filter"
           />
-          {!d.full && <p className="text-sm break-words text-muted" data-testid="con-updates-narrow">{t('construction:updates.narrow')}</p>}
+          {!d.full && <p className="text-sm break-words text-muted" data-testid="con-updates-narrow">{unbroken(t('construction:updates.narrow'))}</p>}
           {UPDATE_STATES.filter((s) => states.includes(s) && (selected === 'all' || selected === s)).map((s) => (
             <Group key={s} state={s} items={d.groups[s] ?? []} />
           ))}
@@ -95,7 +95,7 @@ function Group({ state, items }: { state: UpdateState; items: UpdateSummary[] })
       <h2 id={id} className="mb-1 flex flex-wrap items-center gap-2 text-lg font-bold text-text">
         {t(`construction:updates.groups.${state}`)} <span className="text-sm font-normal text-muted">({fmt.count(items.length)})</span>
       </h2>
-      <p className="mb-2 text-xs break-words text-muted">{t(`construction:updates.groupHint.${state}`)}</p>
+      <p className="mb-2 text-xs break-words text-muted">{unbroken(t(`construction:updates.groupHint.${state}`))}</p>
       {!items.length ? (
         <p className="text-sm text-muted">{t('construction:updates.empty')}</p>
       ) : (
@@ -105,7 +105,7 @@ function Group({ state, items }: { state: UpdateState; items: UpdateSummary[] })
               <div className="min-w-0 flex-1 basis-56 space-y-0.5 text-sm">
                 <p className="font-semibold break-words text-text">
                   <Link href={u.href} data-testid="con-update-open">
-                    {u.title === null ? t('construction:updates.tombstone') : <bdi>{u.title}</bdi>}
+                    {u.title === null ? t('construction:updates.tombstone') : <bdi>{unbroken(u.title)}</bdi>}
                   </Link>
                 </p>
                 <p className="text-xs break-words text-muted">

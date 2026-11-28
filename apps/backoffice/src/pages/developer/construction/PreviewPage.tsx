@@ -2,7 +2,7 @@ import { ApiError, type PublicationPreview, type UpdateView } from '@repo/contra
 import { Button, ErrorState, InlineAlert, Link, NotFoundState, PageHeader, Panel, PlainTextArea, PortalConstructionView, useApiQuery, useQueryParam, useT } from '@repo/ui';
 import { BadgeCheck, Ban, Globe2, PencilLine, Send, Undo2, Users } from 'lucide-react';
 import { useState } from 'react';
-import { AudienceText, BlockedNote, CON, ConNav, fieldKey, History, LinkButton, Loading, PolicyBand, ProblemAlert, ProvisionalNotice, Ref, UpdateBadge, useAction, useConFormat, useMilestoneName, WRAP } from './ckit';
+import { AudienceText, BlockedNote, CON, ConNav, fieldKey, History, LinkButton, Loading, PolicyBand, ProblemAlert, ProvisionalNotice, Ref, unbroken, UpdateBadge, useAction, useConFormat, useMilestoneName, WRAP } from './ckit';
 
 /**
  * CON-005 Customer publication preview, the update's record page (`?record=<update>`): exactly what verified
@@ -48,7 +48,7 @@ export default function PreviewPage() {
   const u = p.update;
   return (
     <div className="@container space-y-5" data-testid="con-preview" data-update={u.id} data-state={u.state}>
-      {header(u.title ?? t('construction:updates.tombstone'), <UpdateBadge state={u.state} />, u.ref)}
+      {header(unbroken(u.title ?? t('construction:updates.tombstone')), <UpdateBadge state={u.state} />, u.ref)}
       <ConNav current={null} project={u.project.id} />
       <Review p={p} onDone={() => void q.refetch()} />
       <div className="grid grid-cols-1 gap-5 @5xl:grid-cols-12">
@@ -83,7 +83,7 @@ function Review({ p, onDone }: { p: PublicationPreview; onDone: () => void }) {
   return (
     <Panel headingLevel={2} title={t('construction:preview.reviewTitle')}>
       <div className="space-y-3 text-sm" data-testid="con-review">
-        <p className="break-words text-text">{t(`construction:preview.stateLine.${u.state}`)}</p>
+        <p className="break-words text-text">{unbroken(t(`construction:preview.stateLine.${u.state}`))}</p>
         <BlockedNote reason={u.blocked} />
         {decides && <PlainTextArea label={t('construction:preview.noteLabel')} description={t('construction:preview.noteHint')} value={note} onChange={setNote} optional errorKey={fieldKey(a.error, 'note')} testId="con-review-note" />}
         <div className="flex flex-wrap gap-2">
@@ -118,9 +118,9 @@ function Review({ p, onDone }: { p: PublicationPreview; onDone: () => void }) {
             {t('construction:preview.publish')}
           </Button>
           <p id="con-publish-why" className="text-sm font-medium break-words text-text">
-            {t('construction:preview.publishWithheld')}
+            {unbroken(t('construction:preview.publishWithheld'))}
           </p>
-          <p className="text-xs break-words text-muted">{t('construction:preview.publishWithheldDetail')}</p>
+          <p className="text-xs break-words text-muted">{unbroken(t('construction:preview.publishWithheldDetail'))}</p>
         </div>
         {a.error ? <ProblemAlert error={a.error} /> : null}
       </div>
@@ -138,7 +138,7 @@ function BuyerFrame({ p }: { p: PublicationPreview }) {
       <h2 id="con-buyer-title" className="text-sm font-semibold tracking-wide text-muted uppercase">
         {t('construction:preview.frameTitle')}
       </h2>
-      <p className="mb-4 text-xs break-words text-muted">{t('construction:preview.frameNote')}</p>
+      <p className="mb-4 text-xs break-words text-muted">{unbroken(t('construction:preview.frameNote'))}</p>
       {b.updates.length ? (
         <PortalConstructionView
           testId="con-buyer-view"
@@ -150,7 +150,7 @@ function BuyerFrame({ p }: { p: PublicationPreview }) {
               <p className="text-sm text-muted md:text-base">{t('portal:construction.description', { project: b.projectName, date: fmt.monthYear(b.completion) })}</p>
             </div>
           }
-          data={{ projectName: b.projectName, progress: b.progress, milestones: b.milestones, updates: b.updates.map((x) => ({ ...x, title: <bdi>{x.title}</bdi>, body: <bdi>{x.body}</bdi> })) }}
+          data={{ projectName: b.projectName, progress: b.progress, milestones: b.milestones, updates: b.updates.map((x) => ({ ...x, title: <bdi>{unbroken(x.title)}</bdi>, body: <bdi>{unbroken(x.body)}</bdi> })) }}
         />
       ) : (
         <p className="text-sm break-words text-muted" data-testid="con-buyer-none">
@@ -159,7 +159,7 @@ function BuyerFrame({ p }: { p: PublicationPreview }) {
       )}
       {(p.notShown.libraryPhotos > 0 || p.notShown.uploads > 0) && (
         <InlineAlert tone="info" className="mt-4" data-testid="con-not-shown">
-          {t('construction:preview.notShown', { photos: p.notShown.libraryPhotos, uploads: p.notShown.uploads })}
+          {unbroken(t('construction:preview.notShown', { photos: p.notShown.libraryPhotos, uploads: p.notShown.uploads }))}
         </InlineAlert>
       )}
     </section>
@@ -185,7 +185,7 @@ function Audience({ p }: { p: PublicationPreview }) {
             </li>
           ))}
         </ul>
-        <p className="text-xs break-words text-muted">{t('construction:preview.audienceSource')}</p>
+        <p className="text-xs break-words text-muted">{unbroken(t('construction:preview.audienceSource'))}</p>
         <p className="text-xs break-words text-muted">{t('construction:preview.noList')}</p>
       </div>
     </Panel>

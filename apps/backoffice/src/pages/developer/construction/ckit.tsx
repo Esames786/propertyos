@@ -124,10 +124,10 @@ export function PolicyBand({ policy, compact = false }: { policy: ConstructionPo
       </h2>
       <ul className="mt-1.5 space-y-1 ps-0">
         <li data-testid="con-policy-publication" data-decision={policy.publication.decision} data-enabled={String(policy.publication.enabled)}>
-          {compact ? t('construction:policy.publicationShort') : t('construction:policy.publication')}
+          {unbroken(compact ? t('construction:policy.publicationShort') : t('construction:policy.publication'))}
         </li>
         <li data-testid="con-policy-instalments" data-decision={policy.instalments.decision} data-enabled={String(policy.instalments.enabled)}>
-          {compact ? t('construction:policy.instalmentsShort') : t('construction:policy.instalments')}
+          {unbroken(compact ? t('construction:policy.instalmentsShort') : t('construction:policy.instalments'))}
         </li>
       </ul>
     </section>
@@ -140,7 +140,7 @@ export function NoInstalmentNote() {
   return (
     <p className="flex items-start gap-1.5 rounded-tile border border-border bg-sunken/50 p-2.5 text-sm text-text" data-testid="con-no-instalment">
       <ShieldCheck aria-hidden className="mt-0.5 size-4 shrink-0 text-muted" />
-      <span className="min-w-0 break-words">{t('construction:policy.certifyNoInstalment')}</span>
+      <span className="min-w-0 break-words">{unbroken(t('construction:policy.certifyNoInstalment'))}</span>
     </p>
   );
 }
@@ -153,8 +153,8 @@ export function ProvisionalNotice({ screen }: { screen: ProvisionalScreen }) {
   const dt = dynamicT(t);
   return (
     <InlineAlert tone="info" title={t('construction:provisional.title')} data-testid="con-provisional">
-      <p className="break-words">{dt(`construction:provisional.${screen}`)}</p>
-      <p className="mt-1 text-xs break-words text-muted">{t('construction:provisional.fictional')}</p>
+      <p className="break-words">{unbroken(dt(`construction:provisional.${screen}`))}</p>
+      <p className="mt-1 text-xs break-words text-muted">{unbroken(t('construction:provisional.fictional'))}</p>
     </InlineAlert>
   );
 }
@@ -284,7 +284,7 @@ export function BlockedNote({ reason, testId = 'con-blocked' }: { reason: string
   return (
     <p className="flex items-start gap-1.5 text-sm text-muted" data-testid={testId} data-reason={reason}>
       <ShieldCheck aria-hidden className="mt-0.5 size-4 shrink-0" />
-      <span className="min-w-0 break-words">{dt(`construction:blocked.${reason}`)}</span>
+      <span className="min-w-0 break-words">{unbroken(dt(`construction:blocked.${reason}`))}</span>
     </p>
   );
 }

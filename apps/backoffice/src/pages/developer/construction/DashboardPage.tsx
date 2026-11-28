@@ -3,7 +3,7 @@ import { Button, ChartCard, EmptyState, ErrorState, Link, NotFoundState, PageHea
 import { useGuidedTour } from '@repo/ui/onboarding';
 import { Compass, PlusCircle } from 'lucide-react';
 import { Figure } from '../../society/operations/okit';
-import { AudienceText, CON, ConNav, KEEP, LinkButton, Loading, MilestoneBadge, Pct, PolicyBand, ProjectPicker, ProvisionalNotice, Ref, UpdateBadge, useConFormat, useMilestoneName, useProjectParam, WRAP } from './ckit';
+import { AudienceText, CON, ConNav, KEEP, LinkButton, Loading, MilestoneBadge, Pct, PolicyBand, ProjectPicker, ProvisionalNotice, Ref, unbroken, UpdateBadge, useConFormat, useMilestoneName, useProjectParam, WRAP } from './ckit';
 
 /**
  * CON-001 Construction dashboard: one project at a time (`?project=`, else the reader's first), every figure
@@ -81,7 +81,7 @@ function Kpis({ d }: { d: ConstructionDashboard }) {
         {d.kpis.map((k) => (
           <li key={k.id} className="min-w-0">
             <Figure label={t(`construction:kpi.${k.id}`)} value={k.id === 'complete' ? t('construction:kpi.ofTotal', { n: fmt.count(k.value), total: fmt.count(total) }) : fmt.count(k.value)} href={k.href} tone={k.id === 'awaiting' || k.id === 'plan_revision' || k.id === 'in_review' ? (k.value ? 'warning' : 'default') : 'default'} testId={`con-kpi-${k.id}`}>
-              <span className="mt-1 block text-xs text-muted">{t(`construction:kpi.${k.id}Hint`)}</span>
+              <span className="mt-1 block text-xs text-muted">{unbroken(t(`construction:kpi.${k.id}Hint`))}</span>
             </Figure>
           </li>
         ))}
@@ -164,13 +164,13 @@ function Latest({ p, className }: { p: ConDashboardProject; className?: string }
             </div>
             <p className="font-semibold break-words text-text">
               <Link href={u.href}>
-                <bdi>{u.title}</bdi>
+                <bdi>{unbroken(u.title ?? '')}</bdi>
               </Link>
             </p>
             <p className="break-words text-muted">
               {name(u.milestoneKey)} · <AudienceText audience={u.audience} /> · {fmt.instant(u.at)}
             </p>
-            <p className="text-xs break-words text-muted">{t('construction:dashboard.latestNotPublished')}</p>
+            <p className="text-xs break-words text-muted">{unbroken(t('construction:dashboard.latestNotPublished'))}</p>
           </div>
         ) : (
           <p className="text-sm break-words text-muted">{t('construction:dashboard.latestNone')}</p>
@@ -193,7 +193,8 @@ function Portfolio({ d }: { d: ConstructionDashboard }) {
   const fmt = useConFormat();
   const series: StackSeries[] = [
     { id: 'certified', label: t('construction:chart.certified'), color: 'var(--color-data-1)', ink: 'light' },
-    { id: 'remaining', label: t('construction:chart.remaining'), color: 'var(--color-ever-1)', ink: 'dark' },
+    // The track flips with the theme (its label is the theme's text colour on it).
+    { id: 'remaining', label: t('construction:chart.remaining'), color: 'var(--color-primary-soft)', ink: 'dark' },
   ];
   const pct = (r: number) => Math.round(r * 100);
   const top = [...d.portfolio].sort((a, b) => b.progress - a.progress)[0];
@@ -215,6 +216,22 @@ function Portfolio({ d }: { d: ConstructionDashboard }) {
       }}
     >
       {() => (
+        <>
+        {/* A list on a narrow card (320 px with 200 % text): the bars' label column would clip project names. */}
+        <ol className="space-y-3 @lg:hidden" data-testid="con-portfolio-list">
+          {d.portfolio.map((p) => (
+            <li key={p.project.id} className="min-w-0 text-sm">
+              <Link href={CON.dashboard({ project: p.project.id })} className="font-medium break-words">
+                <bdi>{p.project.name}</bdi>
+              </Link>
+              <div aria-hidden className="mt-1 h-2 overflow-hidden rounded-pill bg-primary-soft">
+                <div className="h-full rounded-pill bg-[var(--color-data-1)]" style={{ width: `${pct(p.progress)}%` }} />
+              </div>
+              <p className="mt-0.5 text-xs break-words text-muted">{t('construction:chart.row', { project: p.project.name, percent: fmt.percent(p.progress), complete: fmt.count(p.complete), total: fmt.count(p.total) })}</p>
+            </li>
+          ))}
+        </ol>
+        <div className="hidden @lg:block">
         <StackedBarList
           rows={d.portfolio.map((p) => ({ id: p.project.id, label: p.project.name, href: CON.dashboard({ project: p.project.id }), values: { certified: pct(p.progress), remaining: 100 - pct(p.progress) } }))}
           series={series}
@@ -225,6 +242,8 @@ function Portfolio({ d }: { d: ConstructionDashboard }) {
             return t('construction:chart.row', { project: p.project.name, percent: fmt.percent(p.progress), complete: fmt.count(p.complete), total: fmt.count(p.total) });
           }}
         />
+        </div>
+        </>
       )}
     </ChartCard>
   );
