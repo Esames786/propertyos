@@ -3,7 +3,7 @@
  * resolves `./prototype/build-personas` to this module, which adds the unlisted test-only pricing principals.
  * No other build imports it, so a normal build (its files and its sourcemaps) holds no trace of them.
  */
-// Gate E.9 (candidate): E.9's test-only procurement principals join E.3's (was `export { E3QA_TEST_PRINCIPALS as BUILD_PERSONAS } …`).
-import type { Persona } from '@repo/contracts';
-import { E3QA_TEST_PRINCIPALS, E9QA_TEST_PRINCIPALS } from '@repo/fixtures/testing';
-export const BUILD_PERSONAS: readonly Persona[] = [...E3QA_TEST_PRINCIPALS, ...E9QA_TEST_PRINCIPALS];
+export { E3QA_TEST_PRINCIPALS as BUILD_PERSONAS } from '@repo/fixtures/testing';
+// ---- Gate E.9 (candidate): E.9's test-only procurement principals, beside E.3's (main.tsx adds both lists) ----
+export { E9QA_TEST_PRINCIPALS as BUILD_PERSONAS_E9 } from '@repo/fixtures/testing';
+// ---- end Gate E.9 ----

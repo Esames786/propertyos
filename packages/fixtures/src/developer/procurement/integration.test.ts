@@ -46,6 +46,18 @@ describe('Gate E.9 seams', () => {
     }
   });
 
+  it('they reach only Playwright’s build, beside E.3’s (E.3’s swap kept as it was); the shipped sources never name them', () => {
+    const main = source('apps/backoffice/src/main.tsx');
+    const shippedList = source('apps/backoffice/src/prototype/build-personas.ts');
+    const e2eList = source('apps/backoffice/src/prototype/build-personas.e2e.ts');
+    for (const shipped of [main, shippedList]) expect(shipped).not.toMatch(/E9QA|e9qa|fixtures\/testing/);
+    expect(shippedList).toContain('export const BUILD_PERSONAS_E9: readonly Persona[] = [];');
+    expect(e2eList).toContain("export { E3QA_TEST_PRINCIPALS as BUILD_PERSONAS } from '@repo/fixtures/testing';");
+    expect(e2eList).toContain("export { E9QA_TEST_PRINCIPALS as BUILD_PERSONAS_E9 } from '@repo/fixtures/testing';");
+    expect(main).toContain("import { BUILD_PERSONAS_E9 } from './prototype/build-personas';");
+    expect(main).toContain('[...ALL_PERSONAS, ...BUILD_PERSONAS, ...BUILD_PERSONAS_E9]');
+  });
+
   it('procurement is DEV only and registered once in DEVELOPER_AREAS', () => {
     const routes = source('apps/backoffice/src/pages/developer/procurement/routes.tsx');
     expect(routes).toContain('<DevScreen');
