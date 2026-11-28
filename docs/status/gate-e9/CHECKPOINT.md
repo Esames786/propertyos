@@ -10,8 +10,8 @@ Agent 2 of Wave 3 (owner directive 19 Nov 2026). Worktree `D:\laragon2\www\prope
 |---|---|---|
 | 1 | committed locally `4a779bf` (targeted tests only) | Contracts, permissions, roles and personas, mock API (43 endpoints), seed, golden vectors, API tests, E.13 registry, E.8 server connections |
 | 2 | committed locally `c1da612` (typecheck + lint) | UI: the 8 screens, E.8 UI connections, i18n, register 139/108/115, e2e/smoke/evidence specs written |
-| 3 | in progress | test-only principals (E.3's build swap) for BVA commitments and a both-hats holder; principal scan ignores sourcemap `mappings` (VLQ false positives); targeted e2e; mutation checks |
-| 4 | after | complete runs on AC under the lock; docs; push; hand-off |
+| 3 | committed locally `3fce25b`, `cef045b`, `7e4f3d0` | test-only principals (E.3's build swap) for BVA commitments and a both-hats holder; principal scan ignores sourcemap `mappings` (VLQ false positives); targeted e2e + smoke 29/29 and evidence 6/6 under the lock; six defects fixed (E9-D1…D6); Vitest mutants 31/35 single (the 4 left are redundant guards, pairs caught) |
+| 4 | in progress (28–29 Nov) | browser mutants B1–B4 **4/4 caught**; pre-final (typecheck, lint, full Vitest, builds, principal scan); complete Chromium + FF/WK smoke under the lock on AC (waiting for agent-3's lock); test-results.md, report; push; hand-off |
 
 ## Milestone 1 (targeted checks)
 
