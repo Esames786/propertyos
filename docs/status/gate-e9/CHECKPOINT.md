@@ -11,7 +11,7 @@ Agent 2 of Wave 3 (owner directive 19 Nov 2026). Worktree `D:\laragon2\www\prope
 | 1 | committed locally `4a779bf` (targeted tests only) | Contracts, permissions, roles and personas, mock API (43 endpoints), seed, golden vectors, API tests, E.13 registry, E.8 server connections |
 | 2 | committed locally `c1da612` (typecheck + lint) | UI: the 8 screens, E.8 UI connections, i18n, register 139/108/115, e2e/smoke/evidence specs written |
 | 3 | committed locally `3fce25b`, `cef045b`, `7e4f3d0` | test-only principals (E.3's build swap) for BVA commitments and a both-hats holder; principal scan ignores sourcemap `mappings` (VLQ false positives); targeted e2e + smoke 29/29 and evidence 6/6 under the lock; six defects fixed (E9-D1…D6); Vitest mutants 31/35 single (the 4 left are redundant guards, pairs caught) |
-| 4 | in progress (28–29 Nov) | browser mutants B1–B4 **4/4 caught**; pre-final (typecheck, lint, full Vitest, builds, principal scan); complete Chromium + FF/WK smoke under the lock on AC (waiting for agent-3's lock); test-results.md, report; push; hand-off |
+| 4 | in progress (28–29 Nov) | browser mutants B1–B4 **4/4 caught**; pre-final at `2137ab8` done: typecheck 0, lint 0, Vitest 2,226/2,227 (the known finance 5 s timeout; passes alone), normal build 0 principal hits, test build holds them; two regressions found and fixed on the way (E9-D7 E.3's swap line, `4944bde`; E9-D8 a comment in the shipped sourcemap, `2137ab8`); test-principal e2e 3/3 (1 worker). Next: complete Chromium + FF/WK smoke under the lock on AC (agent-3 holds it), report, push, hand-off |
 
 ## Milestone 1 (targeted checks)
 

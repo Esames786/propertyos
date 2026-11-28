@@ -26,6 +26,8 @@ Defects found by these runs and fixed (all in E.9's own code):
 | E9-D4 | 320 px / 200 % | The EN overview title "Procurement" was 11 px wider than the column | A soft hyphen in the EN title (Procure-ment at 200 %) |
 | E9-D5 | 320 px / 200 % | The seed's "street-light" broke at its hyphen | Seed text "street lighting" |
 | E9-D6 | request drawer | With no project chosen the server answers 404 (a project the reader cannot use is never named), which the drawer showed as a toast | The drawer says "Choose a project from your list." at the field before sending |
+| E9-D7 | full Vitest (pre-final run 1) | E.9 had **replaced** E.3's re-export line in `build-personas.e2e.ts`, so E.3's pin in `e3qa-flows.api.test.ts` failed (a regression in another gate's test, not a flake) | E.3's line restored verbatim; E.9's principals are a second export `BUILD_PERSONAS_E9` (empty in the shipped `build-personas.ts`), added in `main.tsx`; a seam test in `integration.test.ts` pins E.9's side (`4944bde`) |
+| E9-D8 | principal scan of the normal build (pre-final run 2) | The fix's own comment in the shipped `build-personas.ts` named the test-build module (`build-personas.e2e`), which the normal build's sourcemap carried: 1 hit, scan FAIL | Comment reworded; the seam test now checks the shipped sources for every scan needle, comments included (`2137ab8`) |
 
 ## Unit and API (Vitest)
 

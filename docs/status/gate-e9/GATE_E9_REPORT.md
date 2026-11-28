@@ -27,7 +27,58 @@ actual) additively, and to E.13 (search, related records, favourites, recents, t
 
 ## 3. Changed files
 
-*(see the hand-off; summarised at the push)*
+**Gate E.9's own files**
+- `packages/contracts/src/procurement.ts`
+- `packages/fixtures/src/developer/procurement/`: `rules.ts`, `state.ts`, `views.ts`, `validate.ts`, `handlers.ts`,
+  `bridge.ts`, `records.ts`, `test-principals.ts`, `proc-test-kit.ts`, `procurement.vectors.json`,
+  `procurement.test.ts`, `procurement.api.test.ts`, `integration.test.ts`
+- `apps/backoffice/src/pages/developer/procurement/`: `pkit.tsx`, `routes.tsx`, `OverviewPage.tsx`,
+  `RequestPages.tsx`, `RfqPages.tsx`, `OrderPages.tsx`, `ReceiptPage.tsx`, `connect.tsx`, `tour.ts`
+- `packages/i18n/locales/{en-PK,ur-PK}/procurement.json`
+- `tests/e2e/e9-procurement.spec.ts`, `tests/smoke/e9.smoke.spec.ts`, `tests/evidence/gatee9.evidence.spec.ts`
+- `docs/status/gate-e9/`: `CHECKPOINT.md`, `FUNCTION_MATRIX.md`, `SECURITY_FINDINGS.md`, `MANUAL_VERIFICATION.md`,
+  `test-results.md`, `GATE_E9_REPORT.md`, `screenshots/`
+
+**Shared files.** Every hunk is additive and delimited "Gate E.9 (candidate)".
+
+| File | Hunk |
+|---|---|
+| `contracts/src/index.ts` | `export * from './procurement'` |
+| `contracts/src/permissions.ts` | One block of 6 permissions (section 13, E-07) |
+| `contracts/src/access.ts` | All six map to `procurement` |
+| `contracts/src/persona.ts`, `tests/support/fixtures.ts` | The 4 persona ids |
+| `contracts/src/productivity.ts` | 5 workspace record types; 4 task kinds appended to `TASK_KINDS`; `procurement` appended to `ACTIVITY_GROUPS` |
+| `fixtures/src/role-templates.ts` | 4 `larkspurRole` entries: `procurement_officer`, `procurement_approver`, `storekeeper`, `invoice_matcher` |
+| `fixtures/src/people.ts` | 4 fictional people (section 13, E-06) |
+| `fixtures/src/testing.ts` | Re-exports E.9's two test-only principals |
+| `fixtures/src/developer/handlers.ts` | `PROCUREMENT_HANDLERS` in `DEVELOPER_AREA_HANDLERS` |
+| `fixtures/src/developer/workspace/registry.ts` | `PROCUREMENT_RECORD_PROVIDERS` in `PROVIDERS`; 5 types in `TYPE_ORDER` |
+| `fixtures/src/developer/workspace/tasks.ts` | `procurementTaskProviders` |
+| `fixtures/src/developer/workspace/activity.ts` | `PROCUREMENT_ACTIVITY_SOURCE` |
+| `apps/backoffice/.../workspace/wkit.tsx` | 5 record-type icons |
+| `apps/backoffice/src/prototype/RootLayout.tsx` | `PROC_TOUR` in `TOURS` |
+| `apps/backoffice/src/prototype/routes.developer.tsx` | The `procurement` area in `DEVELOPER_AREAS` |
+| `apps/backoffice/src/prototype/build-personas.e2e.ts` | E.3's line unchanged; a second line `export { E9QA_TEST_PRINCIPALS as BUILD_PERSONAS_E9 } from '@repo/fixtures/testing';` (test build only) |
+| `apps/backoffice/src/prototype/build-personas.ts` | `export const BUILD_PERSONAS_E9: readonly Persona[] = [];` (the shipped build adds none) |
+| `apps/backoffice/src/main.tsx` | A second import of `BUILD_PERSONAS_E9`; the personas line adds it (`[...ALL_PERSONAS, ...BUILD_PERSONAS, ...BUILD_PERSONAS_E9]`) |
+| `scripts/check-test-principals.mjs` | Also checks E.9's principals; skips only a sourcemap's VLQ `mappings` field |
+| `i18n/src/resources.ts` | The `procurement` namespace |
+| `workspace.json` (EN + UR) | Permission labels, record types, task kinds, activity group, related-record label |
+| `common.json` (EN + UR) | 4 role names and 4 welcome lines |
+| `docs/ui/screen-register.csv`, `register.generated.ts` | PROC-001…008 PLANNED → PARTIAL (139 / 108 / 115) |
+| Tests extended, never loosened | `role-templates.test.ts` (pinned roster), `foundation.test.ts` (new personas, scopes, pairs), `registry.integration.test.ts` (`PROCUREMENT_HANDLERS` pinned), `wave2-seams.test.ts` (`procurement` area pin) |
+
+**E.8 files changed** (each hunk delimited; every E.8 test kept green)
+
+| File | Change |
+|---|---|
+| `contracts/src/payables.ts` | Optional `BillView.procurementHold`; `BvaRow.committed`; `BvaBudget.commitmentsIncluded` / `committedTotal`; `BudgetVsActual.commitments: 'planned' \| 'included'` (was `'planned'`); `entityCommitted` |
+| `fixtures/.../payables/views.ts` | `held` = submitted and held by its match; the approve action gets `&& !held`; `procurementHold` set |
+| `fixtures/.../payables/handlers.ts` | Bill approve refused 409 `match_exception_required` while held; budget vs actual wrapped in `withCommitments` |
+| `pages/developer/payables/SupplierPages.tsx` | The "Purchase orders" tab renders `SupplierProcurementPanel`; the planned notice stays for contracts only |
+| `pages/developer/payables/BillPages.tsx` | Hold notice (`pay-bill-procurement-hold`) and `BillMatchPanel` |
+| `pages/developer/payables/BudgetPages.tsx` | `BvaCommitments` when `commitmentsIncluded` |
+| `payables.json` (EN + UR) | 7 strings that said "arrives with E.9" now describe what E.9 does |
 
 ## 4. Screen status: 0 BUILT, 8 PARTIAL, 0 PLANNED
 
@@ -169,6 +220,8 @@ afterwards.
 | E9-D4 | 320 px / 200 % | The EN overview title was 11 px wider than the column | A soft hyphen in the EN title |
 | E9-D5 | 320 px / 200 % | The seed's "street-light" broke at its hyphen | Seed text "street lighting" |
 | E9-D6 | request drawer | With no project chosen the server's 404 (no oracle) showed as a toast | The drawer says "Choose a project from your list." at the field before sending |
+| E9-D7 | full Vitest | E.9 had replaced E.3's re-export line in `build-personas.e2e.ts`, failing E.3's pin in `e3qa-flows.api.test.ts` | E.3's line restored verbatim; E.9's list is a second export `BUILD_PERSONAS_E9` that `main.tsx` adds; a seam test pins it (`4944bde`) |
+| E9-D8 | principal scan (normal build) | That fix's comment in the shipped `build-personas.ts` named the test-build module; the sourcemap carried it (1 hit) | Comment reworded; the seam test checks the shipped sources for every scan needle (`2137ab8`) |
 
 Test-side: two mutation gaps closed with new API tests (M16, M32); the principal scan's sourcemap false positives
 (section 12).
