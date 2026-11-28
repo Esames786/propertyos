@@ -47,10 +47,17 @@ output: `test-results-e4h/` (git-ignored).
 - Scripts: test-results-e4h/scratch (env, build, preview, serve-check, stop-previews, power, lock-power, final).
 - Mutations: test-results-e4h/mut/e4h.json (35 Vitest mutants) + mutate.cjs.
 
+## State (28 Nov, ~19:40Z)
+
+- Candidate code head **35caba9** (typecheck, lint clean; normal build 0 test-principal hits).
+- Vitest mutations 34/35 caught (I01 equivalent). Full Vitest 2,212/2,213 under load (finance.api timeout; alone 17/17).
+- Final complete run started 19:32Z under the lock (`test-results-e4h/final-run.log`, `final-e2e.log`; 900 Chromium
+  tests), then the C.2 videos, the evidence restore, Firefox + WebKit smoke, the two intermittents.
+
 ## Next
 
-1. Finish the mutation run; read survivors.
-2. Rebuild; rerun the evidence spec; inspect every PNG (widths with png-widths.cjs).
-3. Full Vitest (quiet), lint, typecheck; normal build + check-test-principals (0 hits).
-4. Complete browser run under the lock on AC: `sh test-results-e4h/scratch/final.sh final` (background; poll).
-5. test-results.md with numbers and power records; final commit; push; ls-remote; hand-off; STOP.
+1. When FINAL-DONE: read final-e2e.json / final-smoke.json (axe-count.cjs for axe), fill test-results.md.
+2. Browser mutants (`node test-results-e4h/mut/bmut.cjs test-results-e4h/mut/e4h-browser.json test-results-e4h/mut/e4h-browser.out.json`, 1 worker).
+3. A third full Vitest if the machine is quieter.
+4. Commit docs + screenshots (only gate-e4-holds); push without force; `git ls-remote origin feature/gate-e4-holds-reservations-claude`.
+5. Stop previews; hand-off; STOP.
