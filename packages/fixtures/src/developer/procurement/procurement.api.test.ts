@@ -357,6 +357,18 @@ describe('purchase orders: maker ≠ approver; immutable once approved; amendmen
 });
 
 describe('receipts: never above the order, never on a closed or cancelled order', () => {
+  it('a receipt needs its delivery note, a date not after today and not before the order, and lines of the order only', async () => {
+    const w = procWorld();
+    const po = await issuedPo(w);
+    const r = await refusedUnchanged(w, () => w.as(STORE).post(`/purchase-orders/${po.id}/receipts`, { receivedOn: '2026-10-27', lines: [{ poLineId: 'pco_other_l1', quantity: '1' }] }));
+    expect(r.code).toBe('validation_failed');
+    expect(r.errors.evidence![0]!.code).toBe('procurement:errors.deliveryNoteRequired');
+    expect(r.errors.receivedOn![0]!.code).toBe('procurement:errors.futureDate');
+    expect(r.errors['lines.0.poLineId']![0]!.code).toBe('procurement:errors.unknownLine');
+    const before = await refusedUnchanged(w, () => w.post(`/purchase-orders/${po.id}/receipts`, { receivedOn: '2026-10-01', lines: [{ poLineId: po.lines[0]!.id, quantity: '1' }], evidence: SAMPLE_NOTE }));
+    expect(before.errors.receivedOn![0]!.code).toBe('procurement:errors.beforeOrder');
+  });
+
   it('the storekeeper receives part of the order; over-receipt is refused per line and nothing changes', async () => {
     const w = procWorld();
     const po = await issuedPo(w);
@@ -452,6 +464,18 @@ describe('the three-way match: zero tolerance (E-31); the exception by a second 
     expect((await w.get<PoView>(`/purchase-orders/${po.id}`)).matches[0]!.exception!.blocked).toBe('own_exception');
     expect((await refusedUnchanged(w, () => w.post(`/match-exceptions/${id}/approve`))).code).toBe('separation_of_duties');
     expect((await w.as(APPROVER).post<PoView>(`/match-exceptions/${id}/reject`, { reason: 'Not agreed in writing' })).matches[0]!.status).toBe('exception_required');
+  });
+
+  it('a bill of another legal entity is never matched: cross_entity_forbidden, nothing changes', async () => {
+    const w = procWorld();
+    const po = await issuedPo(w);
+    await received(w, po, ['1500', '10']);
+    // The second entity's accounts officer records a supplier and a bill there (E.8); the matcher sees both entities.
+    const lrd = await w.as(ACCOUNTS_TWO.id).post<Supplier360>('/suppliers', { legalEntityId: 'le_lsp_two_demo', name: 'Riverside Cement (Demo)', category: 'materials', contactName: 'Accounts desk', phone: '+92 300 2220002', projectIds: [RIVERSIDE.id] });
+    const bill = await w.post<BillView>('/supplier-bills', { legalEntityId: 'le_lsp_two_demo', supplierId: lrd.supplier.id, kind: 'standard', supplierInvoiceNo: 'RVC-1', invoiceDate: '2026-10-26', dueDate: '2026-11-25', lines: [{ description: 'Cement', category: 'materials', costCentreId: 'cc_lrd_hq', amount: '1852500.00' }], evidence: SAMPLE_INVOICE });
+    const r = await refusedUnchanged(w, () => w.as(MATCHER).post(`/purchase-orders/${po.id}/matches`, matchBody(po, bill.id, [['1500', '1852500.00']])));
+    expect(r.code).toBe('cross_entity_forbidden');
+    expect(r.errors.billId![0]!.code).toBe('procurement:errors.crossEntity');
   });
 
   it('billing more than was received is a difference; the bill must be the same supplier, entity and cost centre and add up exactly', async () => {

@@ -115,8 +115,15 @@ for (const locale of ['en-PK', 'ur-PK'] as Locale[]) {
       await open(page, persona, path, ready);
       await shot(page, `e9-${name}-1440-${l}`);
     }
+    await open(page, 'lsp_procurement_officer', `/backoffice/proc/supplier-quotation-comparison?record=${made.rfq.id}`, 'proc-compare-table');
+    await page.getByTestId('proc-compare-table').evaluate((e) => e.scrollIntoView({ block: 'start' }));
+    await page.evaluate(() => window.scrollBy(0, -96));
+    await shot(page, `e9-05c-comparison-table-1440-${l}`);
     await open(page, 'lsp_procurement_approver', `/backoffice/proc/purchase-order-workspace?record=${made.po.id}&tab=match`, 'proc-matches');
     await shot(page, `e9-07b-order-match-1440-${l}`);
+    await page.getByTestId('proc-match-lines').first().evaluate((e) => e.scrollIntoView({ block: 'start' }));
+    await page.evaluate(() => window.scrollBy(0, -96));
+    await shot(page, `e9-07d-order-match-lines-1440-${l}`);
     await open(page, 'lsp_procurement_officer', `/backoffice/proc/purchase-order-workspace?record=${made.po.id}&tab=budget`, 'proc-order-budget');
     await shot(page, `e9-07c-order-budget-1440-${l}`);
     await open(page, 'lsp_storekeeper', `/backoffice/proc/goods-service-receipt?order=${made.po.id}`, 'proc-receipt-form');
