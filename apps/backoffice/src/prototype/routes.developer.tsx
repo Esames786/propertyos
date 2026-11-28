@@ -58,7 +58,7 @@ export const DEVELOPER_AREAS: readonly DeveloperArea[] = [
   // ---- end Gate E.8 ----
   // ---- Gate E.4 (candidate) ----
   // E.4 holds and reservations: CRM-015…018 (DEV edition only). GPT's quotations (CRM-012…014) join this entry later:
-  // { area: 'selling', routes: [...holdReservationRoutes, ...quotationRoutes] }.
+  // area 'selling' with routes [...holdReservationRoutes, ...quotationRoutes].
   { area: 'selling', routes: holdReservationRoutes },
   // ---- end Gate E.4 ----
 ];

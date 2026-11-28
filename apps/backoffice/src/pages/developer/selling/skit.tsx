@@ -137,7 +137,7 @@ export function EvidenceSteps({ state }: { state: ReservationState | null }) {
             const current = n === reached;
             return (
               <li key={n} className="flex min-w-0 items-start gap-2" data-testid={`sell-step-${n}`} data-current={current} data-available={!later}>
-                {later ? <CircleDashed aria-hidden className="mt-0.5 size-4 shrink-0 text-muted" /> : <BadgeCheck aria-hidden className={cn('mt-0.5 size-4 shrink-0', n <= reached ? 'text-success' : 'text-muted')} />}
+                {later || n > reached ? <CircleDashed aria-hidden className="mt-0.5 size-4 shrink-0 text-muted" /> : <BadgeCheck aria-hidden className="mt-0.5 size-4 shrink-0 text-success" />}
                 <span className="min-w-0 break-words">
                   {unbroken(t(`reservations:evidence.step${n}`))}
                   {current && <span className="ms-1.5 font-semibold">({t('reservations:evidence.now')})</span>}
