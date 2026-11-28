@@ -39,3 +39,5 @@ export * from './pricing';
 // ---- Gate E.8 (integration candidate) ----
 export * from './payables'; // E.8: suppliers, payables and expenses
 // ---- end Gate E.8 ----
+
+export * from './quotation-draft';
