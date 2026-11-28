@@ -5,7 +5,7 @@ import { CalendarClock, Compass, Hourglass, Lock, TimerOff, UserRound } from 'lu
 import { useEffect, useRef } from 'react';
 import { HoldDrawer } from './HoldDrawer';
 import { HOLDS_TOUR } from './tour';
-import { Countdown, HoldBadge, HoldPolicy, KEEP, LinkButton, Loading, ProvisionalNotice, Ref, SearchSelect, SELL, SellingNav, unitOfRecord, useNow, useSellFormat, WRAP } from './skit';
+import { Countdown, HoldBadge, HoldPolicy, KEEP, LinkButton, Loading, ProvisionalNotice, Ref, SearchSelect, SELL, SellingNav, unitOfRecord, useNow, useSellFormat, useSlot, WRAP } from './skit';
 
 /**
  * CRM-015 Hold list (PARTIAL), and the address of CRM-016 (the hold unit drawer opens over it). Every hold the reader
@@ -112,6 +112,7 @@ export default function HoldListPage({ drawerRoute = false }: { drawerRoute?: bo
 function HoldRowCard({ r, now }: { r: HoldRow; now: number }) {
   const { t } = useT();
   const f = useSellFormat();
+  const endedParts = useSlot()('reservations:countdown.endedAt', 'when');
   const ended = r.endedAt && r.state !== 'active';
   return (
     <li className="min-w-0 rounded-tile border border-border/70 bg-panel p-3 shadow-card" data-testid="hold-row" data-state={r.state} data-unit={r.unit.id} data-mine={r.mine}>
@@ -158,7 +159,9 @@ function HoldRowCard({ r, now }: { r: HoldRow; now: number }) {
             <Countdown until={r.until} now={now} testId="hold-row-countdown" />
           ) : r.endedAt ? (
             <span className="text-muted">
-              {t('reservations:countdown.endedAt', { when: '' }).trim()} <bdi>{f.when(r.endedAt)}</bdi>
+              {endedParts[0]}
+              <bdi>{f.when(r.endedAt)}</bdi>
+              {endedParts[1]}
             </span>
           ) : (
             <span className="text-muted">{t('reservations:countdown.noExpiry')}</span>

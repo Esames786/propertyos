@@ -16,6 +16,7 @@ import {
   useSellFormat,
   useSocietyFormat,
   unbroken,
+  useSlot,
   useWho,
   WRAP,
 } from './skit';
@@ -33,13 +34,14 @@ export function HoldDrawer({ unitId, onClose, onUnitChange, presetLead }: { unit
   const detail = useApiQuery<HoldUnitDetail>(unitId ? { method: 'GET', path: `/holds/units/${unitId}` } : null, { retry: false });
   const options = useApiQuery<HoldUnitOption[]>(!unitId && can('unit.hold') ? { method: 'GET', path: '/holds/unit-options' } : null);
   const d = detail.data;
+  const heading = useSlot()('reservations:drawer.titleUnit', 'ref');
   const title = d ? t('reservations:drawer.titleUnit', { ref: d.unit.ref }) : t('reservations:drawer.title');
   return (
     <Drawer
       isOpen
       onOpenChange={(open) => !open && onClose()}
       title={title}
-      heading={d ? <span>{t('reservations:drawer.titleUnit', { ref: '' }).trim()} <Ref value={d.unit.ref} /></span> : undefined}
+      heading={d ? <span>{heading[0]}<Ref value={d.unit.ref} />{heading[1]}</span> : undefined}
       subtitle={d ? <span className="break-words">{d.unit.projectName}</span> : undefined}
       size="lg"
       testId="hold-drawer"
@@ -100,6 +102,7 @@ function Body({ d, onClose, presetLead }: { d: HoldUnitDetail; onClose: () => vo
   const fmt = useSocietyFormat();
   const now = useNow();
   const c = d.current;
+  const openRes = useSlot()('reservations:drawer.openReservation', 'ref');
   return (
     <div className="space-y-5" data-testid="hold-drawer-body" data-unit={d.unit.id} data-state={c?.state ?? 'free'}>
       <dl className="grid grid-cols-1 gap-3 @md:grid-cols-3">
@@ -144,7 +147,9 @@ function Body({ d, onClose, presetLead }: { d: HoldUnitDetail; onClose: () => vo
               <Link href={SELL.reservation(c.reservation.id)} className="inline-flex items-center gap-1.5" data-testid="hold-link-reservation">
                 <ExternalLink aria-hidden className="size-4 shrink-0" />
                 <span>
-                  {t('reservations:drawer.openReservation', { ref: '' }).trim()} <Ref value={c.reservation.ref} />
+                  {openRes[0]}
+                  <Ref value={c.reservation.ref} />
+                  {openRes[1]}
                 </span>
               </Link>
             </li>

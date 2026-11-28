@@ -352,6 +352,29 @@ for (const locale of ['en-PK', 'ur-PK'] as const) {
       }
       expect(consoleErrors).toEqual([]);
     });
+
+    test(`light mode (${lang(locale)}, 1440 px and 390 px): the E.4 screens and the drawer pass axe`, async ({ page, consoleErrors }, testInfo) => {
+      test.setTimeout(180_000);
+      await start(page, 'lsp_sales_manager', locale);
+      const { lead, unit } = await areebasLeadAndUnit(page);
+      await holdVia(page, unit, lead);
+      const id = (await api<{ id: string }>(page, `/holds/units/${unit.id}/reserve`, 'POST', { holdId: (await api<{ current: { holdId: string } }>(page, `/holds/units/${unit.id}`)).current.holdId })).id;
+      for (const width of [1440, 390]) {
+        await page.setViewportSize({ width, height: 900 });
+        for (const [name, path, ready] of [
+          ['list', `${HOLDS}?state=all`, 'hold-list'],
+          ['drawer', `${HOLDS}?record=${unit.id}`, 'hold-drawer-body'],
+          ['unit-drawer', DRAWER, 'hold-drawer-choose'],
+          ['reservations', `${RESERVATIONS}?state=all`, 'reservation-list'],
+          ['workspace', `/backoffice/crm/reservation-workspace?record=${id}`, 'rsv-workspace'],
+        ] as const) {
+          await page.goto(`${BO}${path}`);
+          await expect(page.getByTestId(ready)).toBeVisible();
+          await axe(page, testInfo, `e4h-${name}-${width}-light-${locale}`);
+        }
+      }
+      expect(consoleErrors).toEqual([]);
+    });
   });
 }
 

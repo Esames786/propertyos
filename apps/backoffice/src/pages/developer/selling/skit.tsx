@@ -231,13 +231,16 @@ export function useSellFormat() {
  * not a live region (a screen reader reads it when it reaches it, nothing is announced on its own).
  */
 export function Countdown({ until, now, testId = 'countdown', kind = 'expiresAt' }: { until: string; now: number; testId?: string; kind?: 'expiresAt' | 'deadline' }) {
-  const { t } = useT();
   const f = useSellFormat();
+  const slot = useSlot();
   const lapsed = Date.parse(until) <= now;
+  const [before, after] = slot(`reservations:countdown.${lapsed ? 'expiredAt' : kind}`, 'when');
   return (
     <span className="inline-flex min-w-0 flex-wrap items-baseline gap-x-2 gap-y-0.5" data-testid={testId} data-until={until} data-lapsed={lapsed}>
       <span className="min-w-0 break-words">
-        {lapsed ? t('reservations:countdown.expiredAt', { when: '' }).trim() : t(`reservations:countdown.${kind}`, { when: '' }).trim()} <bdi>{f.when(until)}</bdi>
+        {before}
+        <bdi>{f.when(until)}</bdi>
+        {after}
       </span>
       {!lapsed && (
         <span className="font-semibold whitespace-nowrap text-text" data-testid={`${testId}-left`}>
@@ -246,6 +249,22 @@ export function Countdown({ until, now, testId = 'countdown', kind = 'expiresAt'
       )}
     </span>
   );
+}
+
+const SLOT = '@@SLOT@@';
+
+/**
+ * A sentence and the value it names, in the sentence's own word order ("Expires {{when}}" in English, "{{when}} کو ختم
+ * ہوگا" in Urdu): the value is rendered by the caller (a reference or a time, bidi-isolated) between the two parts.
+ */
+export function useSlot() {
+  const { t } = useT();
+  const dt = dynamicT(t);
+  return (key: string, name: string, opts: Record<string, unknown> = {}): [string, string] => {
+    const s = dt(key, { ...opts, [name]: SLOT });
+    const i = s.indexOf(SLOT);
+    return i < 0 ? [s, ''] : [s.slice(0, i), s.slice(i + SLOT.length)];
+  };
 }
 
 /** Who did something, per D-INT-05: a name the server gave, "you", or "a colleague". */

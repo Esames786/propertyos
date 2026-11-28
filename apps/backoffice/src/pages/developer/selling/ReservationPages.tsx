@@ -50,6 +50,7 @@ import {
   useSellFormat,
   useSocietyFormat,
   unbroken,
+  useSlot,
   useWho,
   WRAP,
 } from './skit';
@@ -210,6 +211,7 @@ function Workspace({ r }: { r: ReservationDetail }) {
   const announce = useAnnounce();
   const problemToast = useProblemToast();
   const favourites = useFavourites();
+  const slot = useSlot();
   const cancel = useApiMutation<ReservationDetail>();
   const [dialog, setDialog] = useState<'cancel' | 'proof' | null>(null);
   const [problem, setProblem] = useState<unknown>(null);
@@ -229,6 +231,7 @@ function Workspace({ r }: { r: ReservationDetail }) {
     }
   };
   const record = { id: r.id, title: `${r.lead.name} · ${r.ref}`, favouritable: true };
+  const openDoc = slot('reservations:proof.openDocument', 'ref');
   return (
     <div className="@container space-y-5" data-testid="rsv-workspace" data-id={r.id} data-state={r.state}>
       <WorkspaceHeader
@@ -364,7 +367,9 @@ function Workspace({ r }: { r: ReservationDetail }) {
                       <Link href={r.proof.document.href} className="inline-flex items-center gap-1.5">
                         <FileText aria-hidden className="size-4 shrink-0" />
                         <span>
-                          {t('reservations:proof.openDocument', { ref: '' }).trim()} <Ref value={r.proof.document.ref} />
+                          {openDoc[0]}
+                          <Ref value={r.proof.document.ref} />
+                          {openDoc[1]}
                         </span>
                       </Link>
                     ) : (
