@@ -1,4 +1,4 @@
-import type { InstalmentItem, InstalmentStatus, PaymentMethod, PortalReceipt, ProjectMilestone } from '@repo/contracts';
+import type { InstalmentItem, InstalmentStatus, PaymentMethod, PortalReceipt } from '@repo/contracts';
 import {
   formatArea,
   formatCalendarDate,
@@ -25,7 +25,7 @@ import {
   ScrollText,
   type LucideIcon,
 } from 'lucide-react';
-import { useMemo, type ReactNode } from 'react';
+import { useMemo } from 'react';
 import { PORTAL } from '../../nav.config';
 
 export { PORTAL };

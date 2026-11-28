@@ -1,4 +1,4 @@
-import { PERMISSION_MODULE, PERMISSIONS, type ConstructionDashboard, type ConstructionProjects, type MediaTimeline, type MilestonesView, type MilestoneView, type Permission, type ProjectConstructionOverview, type PublicationPreview, type ReportView, type UpdatesList, type UpdateView } from '@repo/contracts';
+import { PERMISSION_MODULE, PERMISSIONS, type ConstructionDashboard, type ConstructionProjects, type MediaTimeline, type MilestonesView, type Permission, type ProjectConstructionOverview, type PublicationPreview, type ReportView, type UpdatesList, type UpdateView } from '@repo/contracts';
 import { describe, expect, it } from 'vitest';
 import { datasetFor } from '../../datasets';
 import { ALL_PERSONAS, findPersona } from '../../people';

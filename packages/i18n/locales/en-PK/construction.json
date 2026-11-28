@@ -1,0 +1,554 @@
+{
+  "nav": {
+    "label": "Construction screens",
+    "compact": "Construction: {{screen}}",
+    "dashboard": "Dashboard",
+    "milestones": "Milestones",
+    "updates": "Updates",
+    "newUpdate": "New update",
+    "media": "Media timeline"
+  },
+  "common": {
+    "cancel": "Cancel"
+  },
+  "project": {
+    "label": "Project",
+    "all": "All projects"
+  },
+  "milestone": {
+    "land": "Land",
+    "foundation": "Foundation",
+    "structure": "Structure",
+    "facade": "Facade",
+    "interiors": "Interiors",
+    "handover": "Handover",
+    "roads": "Roads",
+    "utilities": "Utilities",
+    "landscaping": "Landscaping",
+    "possession": "Possession"
+  },
+  "milestoneState": {
+    "not_started": "Not started",
+    "in_progress": "In progress",
+    "complete": "Complete (certified)"
+  },
+  "reportState": {
+    "draft": "Draft",
+    "submitted": "Awaiting certification",
+    "certified": "Certified",
+    "returned": "Returned for changes",
+    "withdrawn": "Withdrawn"
+  },
+  "updateState": {
+    "draft": "Draft",
+    "in_review": "In review",
+    "approved": "Approved for publication — not published",
+    "returned": "Returned for changes",
+    "withdrawn": "Withdrawn"
+  },
+  "planState": {
+    "baseline": "Baseline (demo seed)",
+    "submitted": "Awaiting approval",
+    "approved": "Approved",
+    "rejected": "Rejected",
+    "withdrawn": "Withdrawn",
+    "superseded": "Superseded"
+  },
+  "policy": {
+    "title": "Owner decisions still pending: these stay off",
+    "publication": "Publishing to buyers is not enabled (owner decision E-21 pending). An update can be approved for publication by a second person, but nothing reaches the buyer portal.",
+    "publicationShort": "Publishing to buyers: not enabled — owner decision E-21 pending.",
+    "instalments": "Construction-linked instalments are not enabled (owner decision E-20 pending). Certifying a milestone creates or changes no instalment, demand, invoice or due date.",
+    "instalmentsShort": "Construction-linked instalments: not enabled — owner decision E-20 pending.",
+    "certifyNoInstalment": "Certifying changes the milestone's certified progress only. It creates or changes no instalment, demand, invoice or due date (owner decision E-20 pending)."
+  },
+  "provisional": {
+    "title": "Provisional screen (Gate E.10, partial)",
+    "fictional": "Fictional demo data. Publication to buyers and construction-linked instalments wait on owner decisions E-21 and E-20.",
+    "overview": "The project's construction overview reads certified progress only. The construction tab of Project 360 is completed in a later slice.",
+    "dashboard": "Figures count only what you may see and open their records. Progress comes from certified milestones only.",
+    "milestones": "Plan revisions and certifications need a second person. Evidence documents are demo uploads kept in this browser.",
+    "updates": "Updates can be approved for publication by a second person; publishing to buyers is not enabled (E-21).",
+    "newUpdate": "Library photos are fictional illustrations. Demo uploads keep only their name, size and description.",
+    "preview": "The preview uses the buyer portal's own page. The audience is counted from verified buyer-portal links until bookings arrive (E.5).",
+    "media": "Only photos a second person approved for publication appear here; a withdrawal leaves a tombstone."
+  },
+  "dashboard": {
+    "title": "Construction dashboard",
+    "description": "Certified progress, milestones and construction updates of one project at a time.",
+    "newUpdate": "New update",
+    "allProjects": "Show my projects",
+    "noneTitle": "No construction project to show",
+    "noneBody": "None of your projects has construction in your organisation's plan, or your role does not include it.",
+    "kpisTitle": "Figures of this project",
+    "progressTitle": "Certified progress — {{project}}",
+    "progressLabel": "{{project}}: {{percent}} certified",
+    "certified": "certified",
+    "progressExplain": "Only certified milestones count: a reported figure counts for nothing until a second person certifies it with an evidence document.",
+    "completion": "Planned completion: {{date}}",
+    "openMilestones": "Open the milestones",
+    "latestTitle": "Latest update approved for publication",
+    "latestNone": "No update of this project has been approved for publication yet.",
+    "latestNotPublished": "Approved for publication, not published: publishing to buyers is not enabled (E-21).",
+    "openUpdates": "All updates",
+    "openMedia": "Media timeline"
+  },
+  "kpi": {
+    "complete": "Milestones complete",
+    "completeHint": "Certified at 100 %",
+    "awaiting": "Reports awaiting certification",
+    "awaitingHint": "Submitted with evidence",
+    "plan_revision": "Plan revision awaiting approval",
+    "plan_revisionHint": "Needs a second person",
+    "in_review": "Updates in review",
+    "in_reviewHint": "Waiting for a reviewer",
+    "approved": "Approved for publication",
+    "approvedHint": "Not published (E-21)",
+    "withdrawn": "Withdrawn updates",
+    "withdrawnHint": "Tombstones kept",
+    "ofTotal": "{{n}} of {{total}}"
+  },
+  "chart": {
+    "title": "Certified progress by project",
+    "summary": "{{project}} is furthest along at {{percent}} certified, of {{count}} projects you can see.",
+    "none": "No project to compare.",
+    "caption": "Certified progress by project",
+    "project": "Project",
+    "certified": "Certified",
+    "remaining": "Not yet certified",
+    "complete": "Milestones complete",
+    "completion": "Planned completion",
+    "totalNote": "Each bar is 100 % of a project.",
+    "row": "{{project}}: {{percent}} certified; {{complete}} of {{total}} milestones complete"
+  },
+  "overview": {
+    "title": "Project construction overview",
+    "heading": "Construction — {{project}}",
+    "crumb": "Construction",
+    "projects": "Projects",
+    "choose": "Choose a project to see its construction.",
+    "back": "Back to projects",
+    "openProject360": "Project 360",
+    "openDashboard": "Construction dashboard",
+    "fromProject360": "Construction overview of this project",
+    "linksTitle": "Construction records of this project",
+    "links": {
+      "milestones": "Milestones and the plan",
+      "approved_one": "{{count}} update approved for publication",
+      "approved_other": "{{count}} updates approved for publication",
+      "inReview_one": "{{count}} update in review",
+      "inReview_other": "{{count}} updates in review",
+      "awaiting_one": "{{count}} report awaiting certification",
+      "awaiting_other": "{{count}} reports awaiting certification",
+      "media": "Media timeline",
+      "latest": "Latest approved update"
+    },
+    "outcome": {
+      "not_in_planTitle": "Not in your plan",
+      "not_in_plan": "Construction is not in your organisation's plan for {{site}}.",
+      "no_permissionTitle": "Not part of your role",
+      "no_permission": "Your role does not include construction. Ask an administrator if you need it.",
+      "no_planTitle": "No construction plan yet",
+      "no_plan": "This project has no milestone plan in this demo."
+    }
+  },
+  "milestones": {
+    "title": "Milestones",
+    "description": "The project's milestone plan and progress: certified figures count, reported ones wait for a second person.",
+    "back": "Back to milestones",
+    "summary": "{{project}}: {{percent}} certified · plan version {{version}} · planned completion {{date}}",
+    "tabsLabel": "Milestones, plan and reports",
+    "tabs": {
+      "milestones": "Milestones",
+      "plan": "Plan",
+      "reports": "Progress reports"
+    },
+    "filterLabel": "Show milestones",
+    "filter": {
+      "all": "All",
+      "complete": "Complete",
+      "in_progress": "In progress",
+      "not_started": "Not started",
+      "awaiting": "Awaiting certification"
+    },
+    "listLabel": "Milestones",
+    "noneFiltered": "No milestone matches this filter.",
+    "certified": "Certified",
+    "certifiedBy": "by {{name}}, {{date}}",
+    "certifiedShort": "{{percent}} certified",
+    "planned": "Planned",
+    "plannedShort": "planned {{date}}",
+    "weightShort": "{{weight}} % of the project",
+    "open": {
+      "draft": "Draft report: {{percent}} (not submitted)",
+      "submitted": "Reported {{percent}}, awaiting certification",
+      "returned": "Reported {{percent}}, returned for changes"
+    },
+    "drawerTitle": "Milestone",
+    "drawerPlan": "{{weight}} % of the project · planned {{date}}",
+    "reportsTitle": "Progress reports",
+    "noReports": "No progress report you can see.",
+    "planTitle": "In each plan version"
+  },
+  "plan": {
+    "currentTitle": "Plan in force (version {{version}})",
+    "weightsNote": "Each milestone's weight is its share of the project; the weights add up to 100 %. Progress is the weighted sum of certified figures.",
+    "revise": "Propose a plan revision",
+    "versionsTitle": "Plan versions",
+    "version": "Version {{n}}",
+    "seedLine": "Baseline from the project schedule (demo seed), {{date}}",
+    "byLine": "Proposed by {{name}}, {{date}}",
+    "decidedLine": "decided by {{name}}, {{date}}",
+    "reasonHidden": "Reason shown to the people who work this project's milestones.",
+    "openTitle": "Revision {{n}} awaiting approval",
+    "was": "was {{weight}} %, {{date}}",
+    "noteLabel": "Note to the maker",
+    "noteHint": "Required to reject; optional to approve.",
+    "approve": "Approve revision",
+    "reject": "Reject revision",
+    "withdraw": "Withdraw my revision",
+    "waiting": "Waiting for a certifying engineer.",
+    "reviseTitle": "Propose a plan revision",
+    "reviseIntro": "Change weights or planned dates. Someone else approves the revision before it applies.",
+    "weight": "Weight (%)",
+    "plannedDate": "Planned date",
+    "sum": "Weights add up to {{sum}} % (must be 100 %)",
+    "reason": "Reason",
+    "reasonHint": "What changed and why (5 to 300 characters).",
+    "submit": "Submit for approval",
+    "done": {
+      "submitted": "Plan revision submitted for approval.",
+      "approve": "Revision {{n}} approved: it is the plan in force.",
+      "reject": "Revision {{n}} rejected.",
+      "withdraw": "Revision {{n}} withdrawn."
+    }
+  },
+  "report": {
+    "new": "Report progress",
+    "newTitle": "Report progress — {{milestone}}",
+    "intro": "Certified so far: {{percent}}. Your figure counts only after a second person certifies it.",
+    "progress": "Progress (%)",
+    "progressHint": "A whole number above the certified figure, up to 100.",
+    "note": "Note",
+    "saveDraft": "Save draft",
+    "title": "Progress report — {{milestone}}",
+    "titlePlain": "Progress report",
+    "figures": "Reported {{reported}} · certified before {{previous}}",
+    "notCounted": "Not counted in progress until certified.",
+    "maker": "Reported by",
+    "certifiedBy": "Certified by",
+    "returnedBy": "Returned by",
+    "decisionNote": "Reviewer's note",
+    "attach": "Attach this document",
+    "decisionLabel": "Note",
+    "decisionHint": "Required to return or to withdraw a submitted report; optional to certify.",
+    "submit": "Submit for certification",
+    "needEvidence": "Attach an evidence document before submitting.",
+    "certify": "Certify progress",
+    "return": "Return for changes",
+    "withdraw": "Withdraw",
+    "openMilestone": "Open {{milestone}}",
+    "noneFull": "No progress report has been submitted for this project yet.",
+    "noneNarrow": "No progress report of this project has been certified yet.",
+    "rowTitle": "{{milestone}} — {{percent}}",
+    "makerLine": "{{name}}, {{date}}",
+    "decidedLine": "decided by {{name}}",
+    "done": {
+      "drafted": "Progress report saved as a draft.",
+      "evidence": "Evidence document attached.",
+      "submit": "Report submitted for certification.",
+      "withdraw": "Report withdrawn.",
+      "certify": "Progress certified.",
+      "return": "Report returned for changes."
+    }
+  },
+  "evidence": {
+    "label": "Evidence document",
+    "optionalForDraft": "(needed before submitting)",
+    "hint": "A document of this project (inspection report, photos). It is stored with the project's documents.",
+    "choose": "Choose a document of this project",
+    "uploadTitle": "Or upload a demo file",
+    "docTitle": "Document title",
+    "pick": "Choose file",
+    "upload": "Upload to the project",
+    "picked": "Chosen: {{name}}",
+    "demoOnly": "Demo files only: PDF, image or text, up to 1 MB, kept in this browser.",
+    "fileType": "Choose a PDF, PNG, JPEG, WebP or text file.",
+    "fileSize": "The file is larger than 1 MB.",
+    "titleNeeded": "Give the document a title of at least 3 characters and choose a file.",
+    "uploaded": "Document uploaded to the project.",
+    "noDocuments": "Your role cannot open documents, so you cannot attach or check evidence.",
+    "attachedHidden": "Attached (you cannot open this document).",
+    "none": "None attached yet."
+  },
+  "updates": {
+    "title": "Construction updates",
+    "description": "Drafts, updates in review, approved for publication, returned and withdrawn, each shown apart.",
+    "allProjects": "All projects",
+    "search": "Search reference or title",
+    "stateLabel": "Show updates",
+    "state": {
+      "all": "All"
+    },
+    "narrow": "You see updates approved for publication and the tombstones of withdrawn ones. Drafts and reviews are for the people who write and review updates.",
+    "groups": {
+      "draft": "Drafts",
+      "in_review": "In review",
+      "approved": "Approved for publication",
+      "returned": "Returned for changes",
+      "withdrawn": "Withdrawn"
+    },
+    "groupHint": {
+      "draft": "Only you see your drafts.",
+      "in_review": "Waiting for a communications reviewer (never the author).",
+      "approved": "Approved by a second person. Not published: publishing to buyers is not enabled (E-21).",
+      "returned": "Back with the author, with the reviewer's note.",
+      "withdrawn": "Withdrawn updates leave a tombstone."
+    },
+    "empty": "None.",
+    "tombstone": "Withdrawn update",
+    "when": {
+      "draft": "Draft by {{name}}, edited {{date}}",
+      "in_review": "Submitted by {{name}}, {{date}}",
+      "approved": "Approved {{date}} · author {{name}}",
+      "returned": "Returned {{date}} · author {{name}}",
+      "withdrawn": "Withdrawn {{date}} · author {{name}}"
+    },
+    "media_one": "{{count}} photo",
+    "media_other": "{{count}} photos"
+  },
+  "editor": {
+    "title": "New construction update",
+    "editTitle": "Edit construction update",
+    "description": "Write what buyers would read. A second person reviews it; nothing is published to buyers (E-21).",
+    "notMaker": "Only site engineers draft construction updates. You can read approved updates in the list.",
+    "noProjects": "You have no project you may draft updates for.",
+    "notEditableTitle": "This update cannot be edited",
+    "notEditable": "Only its author edits a draft or an update returned for changes.",
+    "openPreview": "Open its preview",
+    "returnedTitle": "Returned by {{name}}",
+    "whereTitle": "Project, milestone and audience",
+    "milestone": "Milestone",
+    "milestoneHint": "The milestone buyers see the update under.",
+    "audience": "Who would receive it",
+    "audienceHint": "Verified buyers in force of the whole project, or of one tower only.",
+    "audienceOption": {
+      "project": "All buyers of the project",
+      "tower": "Buyers of one tower"
+    },
+    "tower": "Tower",
+    "textTitle": "Title and message",
+    "titleLabel": "Title",
+    "titleHint": "{{count}} of {{max}} characters (at least 5).",
+    "bodyLabel": "Message",
+    "bodyHint": "{{count}} of {{max}} characters (at least 20).",
+    "textNote": "Write it as buyers will read it, in plain words. Do not name contractors or amounts.",
+    "mediaTitle": "Photos",
+    "mediaHint": "Up to {{max}} photos. Library photos are fictional illustrations with no people and no real places.",
+    "alt": "What the photo shows",
+    "altHint": "For screen readers (5 to 120 characters).",
+    "uploads": "Demo photos from this device",
+    "uploadsNote": "The demo keeps only the name, size and description of an uploaded photo; buyers would not see it.",
+    "saveDraft": "Save draft",
+    "saveChanges": "Save changes",
+    "saveSubmit": "Save and submit for review",
+    "done": {
+      "drafted": "Update saved as a draft.",
+      "edited": "Changes saved.",
+      "submitted": "Update submitted for review."
+    }
+  },
+  "images": {
+    "construction-cranes": "Tower cranes above a building frame (illustrative)",
+    "heights-dusk": "Finished towers at dusk (illustrative)",
+    "gardens-residences": "Low-rise residences with trees (illustrative)",
+    "interior-living-bright": "A bright living room (illustrative)",
+    "interior-living-city": "A white living room (illustrative)",
+    "interior-kitchen": "A white kitchen (illustrative)"
+  },
+  "audience": {
+    "project": "All buyers of the project",
+    "tower": "Buyers of tower {{tower}}",
+    "towerName": "Tower {{tower}}"
+  },
+  "audienceRule": {
+    "verified_buyers": "Verified buyers only (an unverified claim never counts).",
+    "booking_in_force": "Their booking is in force today.",
+    "tower_only": "Only buyers of this tower.",
+    "co_buyers_included": "Every buyer of a booking counts, co-buyers included.",
+    "cancelled_excluded": "Cancelled bookings never count.",
+    "transferred_excluded": "Buyers who transferred their unit out never count."
+  },
+  "preview": {
+    "title": "Customer publication preview",
+    "description": "What verified buyers would see, the audience and the review.",
+    "choose": "Choose an update from the list to preview it.",
+    "openList": "Open the update list",
+    "reviewTitle": "Review",
+    "stateLine": {
+      "draft": "Draft: only you see it. Submit it for review when it is ready.",
+      "in_review": "In review: a communications reviewer (not the author) approves it for publication or returns it.",
+      "approved": "Approved for publication by a second person. It is not published: buyers do not see it.",
+      "returned": "Returned for changes: the author edits and submits it again.",
+      "withdrawn": "Withdrawn: a tombstone stays in the media timeline."
+    },
+    "noteLabel": "Note",
+    "noteHint": "Required to return or to withdraw (it leaves a tombstone); optional to approve.",
+    "edit": "Edit",
+    "submit": "Submit for review",
+    "approve": "Approve for publication",
+    "return": "Return for changes",
+    "withdraw": "Withdraw",
+    "publish": "Publish to buyers",
+    "publishWithheld": "Not enabled — owner decision E-21 pending.",
+    "publishWithheldDetail": "The server refuses publication and nothing reaches the buyer portal until the owner approves a publication policy.",
+    "frameTitle": "Buyer portal preview (PORTAL-012)",
+    "frameNote": "Exactly what a verified buyer would see if this update were published. Progress and milestones are certified figures only.",
+    "nothingShown": "Buyers would see nothing: this update was withdrawn.",
+    "notShown": "Not shown to buyers: {{photos}} more library photo(s) (the portal shows one per update) and {{uploads}} demo upload(s) (the demo keeps no file).",
+    "audienceTitle": "Who would receive it",
+    "audienceCount_one": "{{n}} verified buyer would receive it",
+    "audienceCount_other": "{{n}} verified buyers would receive it",
+    "audienceSource": "Counted from the buyer portal's verified links in force (bookings arrive with E.5).",
+    "noList": "A count and rules only: no buyer is listed or named.",
+    "detailsTitle": "Update details",
+    "author": "Author",
+    "approvedBy": "Approved for publication by",
+    "returnedBy": "Returned by",
+    "withdrawnBy": "Withdrawn by",
+    "openMedia": "Media timeline",
+    "versionsTitle": "Versions",
+    "versionReason": {
+      "first_draft": "first draft",
+      "edited": "edited"
+    },
+    "done": {
+      "submit": "Update submitted for review.",
+      "approve": "Approved for publication (not published).",
+      "return": "Update returned for changes.",
+      "withdraw": "Update withdrawn; a tombstone stays."
+    }
+  },
+  "media": {
+    "title": "Media timeline",
+    "description": "Photos of updates approved for publication, newest first; withdrawals leave tombstones.",
+    "showLabel": "Show",
+    "show": {
+      "all": "All",
+      "media": "Photos",
+      "tombstones": "Tombstones"
+    },
+    "none": "Nothing yet: photos appear here once a second person approves an update for publication.",
+    "upload": "Demo upload (file not kept)",
+    "approved": "Approved for publication by {{name}}, {{date}} · not published",
+    "tombstoneTitle": "Update withdrawn",
+    "withdrawn_one": "withdrawn by {{name}}, {{date}} · {{count}} photo no longer shown",
+    "withdrawn_other": "withdrawn by {{name}}, {{date}} · {{count}} photos no longer shown"
+  },
+  "history": {
+    "title": "History",
+    "none": "No history yet.",
+    "seed": "Demo seed",
+    "baseline_recorded": "recorded baseline plan version {{n}}",
+    "revision_submitted": "proposed plan revision {{n}}",
+    "revision_approved": "approved plan revision {{n}}",
+    "revision_rejected": "rejected plan revision {{n}}",
+    "revision_withdrawn": "withdrew plan revision {{n}}",
+    "report_drafted": "drafted a progress report",
+    "evidence_attached": "attached an evidence document",
+    "report_submitted": "submitted the report for certification",
+    "report_withdrawn": "withdrew the report",
+    "report_returned": "returned the report for changes",
+    "report_certified": "certified the report",
+    "progress_certified": "certified progress ({{ref}})",
+    "update_drafted": "drafted the update",
+    "update_edited": "edited the update (version {{n}})",
+    "update_submitted": "submitted the update for review",
+    "update_approved": "approved the update for publication",
+    "update_returned": "returned the update for changes",
+    "update_withdrawn": "withdrew the update"
+  },
+  "blocked": {
+    "own_report": "You made or submitted this report: someone else certifies it.",
+    "evidence_missing": "No evidence document is attached, so it cannot be certified.",
+    "evidence_not_visible": "You cannot open its evidence document, so you cannot certify it.",
+    "own_update": "You wrote or submitted this update: someone else reviews it.",
+    "own_revision": "You proposed this revision: someone else approves it."
+  },
+  "problems": {
+    "stateConflict": "This record has changed state; reload it and try again.",
+    "notOwn": "Only its maker can do this.",
+    "trainingNotSupported": "Practice mode has no construction records.",
+    "publicationNotEnabled": "Publishing to buyers is not enabled (owner decision E-21 pending). Nothing was changed.",
+    "ownReport": "You cannot certify or return your own progress report.",
+    "ownRevision": "You cannot decide your own plan revision.",
+    "ownUpdate": "You cannot review your own update.",
+    "milestoneComplete": "This milestone is already certified complete.",
+    "progressStale": "The milestone's certified progress has changed; the reported figure is no longer above it.",
+    "reportOpen": "You already have an open report on this milestone.",
+    "reportPending": "Another report on this milestone is awaiting certification.",
+    "revisionOpen": "A plan revision is already awaiting approval.",
+    "noChange": "Nothing has changed."
+  },
+  "errors": {
+    "titleLength": "Use 5 to 90 characters.",
+    "bodyLength": "Use 20 to 600 characters.",
+    "altLength": "Describe the photo in 5 to 120 characters.",
+    "noteLength": "Use up to 300 characters.",
+    "reasonLength": "Use 5 to 300 characters.",
+    "percent": "Enter a whole percent from 1 to 100.",
+    "progressNotAbove": "Report more than the milestone's certified progress.",
+    "evidenceRequired": "Attach an evidence document of this project.",
+    "evidenceNotVisible": "You cannot open the evidence document, so you cannot certify this report.",
+    "unknownDocument": "Choose a document of this project.",
+    "unknownMilestone": "Choose a milestone of this project.",
+    "unknownTower": "Choose a tower of this project.",
+    "audience": "Choose who would receive it.",
+    "weight": "Enter a whole percent from 1 to 100.",
+    "weightsSum": "The weights must add up to exactly 100 %.",
+    "everyMilestone": "Include every milestone of the plan once.",
+    "date": "Enter a valid date.",
+    "noChange": "Change at least one weight or date.",
+    "mediaMax": "Add at most 4 photos.",
+    "mediaKind": "Choose a library photo or a demo upload.",
+    "image": "Choose one of the library photos.",
+    "uploadType": "Choose a JPEG, PNG or WebP photo.",
+    "uploadSize": "The photo is larger than 3 MB."
+  },
+  "tasks": {
+    "planTitle": "{{project}}: plan revision {{version}}"
+  },
+  "tour": {
+    "name": "Construction",
+    "summary": "Certified progress, milestones, updates and what stays off until the owner decides.",
+    "start": "Take the tour",
+    "intro": {
+      "title": "Construction",
+      "body": "Follow a project's construction: milestones certified by a second person, and updates buyers would read."
+    },
+    "project": {
+      "title": "One project at a time",
+      "body": "Choose the project here. Everything on the page is about it."
+    },
+    "kpis": {
+      "title": "Figures that open records",
+      "body": "Each figure counts only what you may see and opens the matching milestones or updates."
+    },
+    "progress": {
+      "title": "Certified progress only",
+      "body": "Progress is the plan's weighted sum of certified milestones. A reported figure counts once someone else certifies it with evidence."
+    },
+    "navigation": {
+      "title": "Every construction screen",
+      "body": "Milestones and the plan, updates, the editor and the media timeline are one step away."
+    },
+    "policy": {
+      "title": "What stays off",
+      "body": "Publishing to buyers (E-21) and construction-linked instalments (E-20) wait for the owner's decision."
+    },
+    "done": {
+      "title": "That's the construction area",
+      "body": "Replay this tour any time from Help."
+    }
+  }
+}
