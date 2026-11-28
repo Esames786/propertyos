@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { HANDLERS } from '../handlers';
 import { CRM_PIPELINE_HANDLERS } from './crm/handlers';
+import { QUOTATION_HANDLERS } from './quotations/handlers';
 import { DEVELOPER_AREA_HANDLERS, DEVELOPER_CORE_HANDLERS, DEVELOPER_HANDLERS } from './handlers';
 import { DEV_INVENTORY_HANDLERS } from './inventory/handlers';
 import { LEDGER_HANDLERS } from './ledger/handlers';
@@ -30,6 +31,7 @@ describe('Wave 1 handler registry', () => {
       // ---- Gate E.8 (integration candidate) ----
       PAYABLES_HANDLERS,
       // ---- end Gate E.8 ----
+      QUOTATION_HANDLERS, // E.4: preview-only, never issues a quotation
     ]);
     expect(DEVELOPER_HANDLERS).toEqual([...DEVELOPER_CORE_HANDLERS, ...DEVELOPER_AREA_HANDLERS.flat()]);
     for (const h of DEVELOPER_HANDLERS) expect(HANDLERS.filter((x) => x === h), key(h)).toHaveLength(1);
