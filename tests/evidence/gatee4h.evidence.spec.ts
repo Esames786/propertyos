@@ -57,8 +57,11 @@ interface World {
 /** The states the screens show, made by the people allowed to, in this browser session. */
 async function prepare(page: Page): Promise<World> {
   await become(page, 'lsp_sales_manager');
-  const leads = await call<{ items: Array<{ id: string; status: string; projectId: string; owner: { principalId: string } }> }>(page, 'GET', '/crm/assignments', {}, { project: 'prj_heights' });
-  const open = leads.items.filter((l) => ['new', 'assigned', 'contacted', 'qualified'].includes(l.status) && l.owner.principalId !== 'usr_lsp_0002');
+  type Row = { id: string; status: string; projectId: string; owner: { principalId: string } };
+  const isOpen = (l: Row) => ['new', 'assigned', 'contacted', 'qualified'].includes(l.status);
+  const leads = await call<{ items: Row[] }>(page, 'GET', '/crm/assignments', {}, { project: 'prj_heights', owner: 'usr_lsp_0001' });
+  const bilals = await call<{ items: Row[] }>(page, 'GET', '/crm/assignments', {}, { project: 'prj_heights', owner: 'usr_lsp_0002' });
+  const open = leads.items.filter(isOpen);
   const mine = open.slice(0, 2).map((l) => l.id);
   await call(page, 'POST', '/leads/assign', { leadIds: mine, assigneeId: 'usr_lsp_0050', reason: 'Areeba takes the Tower A enquiries' });
   await become(page, 'lsp_sales_executive');
@@ -82,7 +85,7 @@ async function prepare(page: Page): Promise<World> {
   await become(page, 'lsp_sales_supervisor');
   await call(page, 'POST', `/holds/units/${u4!.id}/override-release`, { reason: 'Customer withdrew in writing; unit back on the launch list' });
   await become(page, 'sales');
-  const bilalLead = leads.items.find((l) => l.owner.principalId === 'usr_lsp_0002' && ['new', 'assigned', 'contacted', 'qualified'].includes(l.status))!;
+  const bilalLead = bilals.items.find(isOpen)!;
   const bilalUnit = units[6]!.id;
   await call(page, 'POST', `/inventory/units/${bilalUnit}/hold`, { leadId: bilalLead.id });
   await page.clock.setFixedTime(new Date(T0));

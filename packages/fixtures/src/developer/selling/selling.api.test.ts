@@ -109,6 +109,30 @@ describe('E.4 positive journey: hold → reservation → token proof → cancell
   });
 });
 
+describe('E.4 the one hold store keeps its history (ids, lapsed holds, release)', () => {
+  it('a hold keeps its id from placement to the history; a lapsed hold replaced by a new one is kept as expired; ids never repeat', async () => {
+    const w = sellWorld().assign(LEAD.id, 'lsp_sales_executive');
+    await w.as('lsp_sales_executive').hold(UNIT.id, LEAD.id);
+    const first = (await w.get<HoldUnitDetail>(`/holds/units/${UNIT.id}`)).current!.holdId;
+    expect(first).toBe(`hld_${UNIT.id.slice(4)}_1`);
+    vi.setSystemTime(T0 + 48 * 3_600_000);
+    await w.hold(UNIT.id, LEAD.id);
+    expect(w.history().map((h) => [h.id, h.ended, h.endedAt])).toEqual([[first, 'expired', new Date(T0 + 48 * 3_600_000).toISOString()]]);
+    const second = (await w.get<HoldUnitDetail>(`/holds/units/${UNIT.id}`)).current!.holdId;
+    expect(second).toBe(`hld_${UNIT.id.slice(4)}_2`);
+    await w.release(UNIT.id);
+    expect(w.history().map((h) => [h.id, h.ended, h.endedBy])).toEqual([
+      [first, 'expired', undefined],
+      [second, 'released', 'usr_lsp_0050'],
+    ]);
+    const d = await w.get<HoldUnitDetail>(`/holds/units/${UNIT.id}`);
+    expect(d.past.map((r) => [r.holdId, r.state])).toEqual([
+      [second, 'released'],
+      [first, 'expired'],
+    ]);
+  });
+});
+
 describe('E.4 override release (E-11): Danish, with a reason', () => {
   it('releases a colleague’s active hold with a reason; the holder sees the reason, a colleague does not', async () => {
     const w = sellWorld().assign(LEAD.id, 'lsp_sales_executive');
@@ -350,6 +374,10 @@ describe('E.4 in E.13: search, related records, favourites, recents, tasks and a
     expect((await w.get<{ items: Array<{ id: string }> }>('/workspace/recents')).items.map((f) => f.id)).toEqual([id]);
     const tasks = await w.get<TasksResponse>('/workspace/tasks');
     expect(tasks.items.filter((t) => t.kind === 'token_proof').map((t) => [t.record?.id, t.owner])).toEqual([[id, { name: 'Areeba Shaikh', mine: true }]]);
+    // Hamza (lead.assign) may see it: it is in his team queue, never in his own tasks.
+    expect((await w.as('lsp_sales_manager').get<TasksResponse>('/workspace/tasks')).items.filter((t) => t.kind === 'token_proof')).toEqual([]);
+    expect((await w.get<TasksResponse>('/workspace/queue')).items.filter((t) => t.kind === 'token_proof').map((t) => [t.record?.id, t.owner?.mine])).toEqual([[id, false]]);
+    w.as('lsp_sales_executive');
     const act = await w.get<ActivityResponse>('/workspace/activity', { range: '30d', group: 'reservations' });
     expect(act.items.map((i) => i.messageKey)).toEqual(['reservations:history.proof_received', 'reservations:history.reserved']);
     // Bilal: none of it.

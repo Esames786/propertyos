@@ -175,7 +175,12 @@ function unitDetail(ctx: HandlerContext, unitId: string | undefined): HoldUnitDe
   const unit = scopedUnit(ctx, unitId);
   const rows = rowsOfUnit(ctx, unit, now);
   const current = rows.find((r) => r.state === 'seed' || ((r.state === 'active' || r.state === 'converted') && !r.endedAt)) ?? null;
-  const past = rows.filter((r) => r !== current).sort((a, b) => (b.endedAt ?? b.until ?? '').localeCompare(a.endedAt ?? a.until ?? ''));
+  // Newest first; holds that ended at the same instant, the later one first (the store's own order).
+  const past = rows
+    .filter((r) => r !== current)
+    .map((r, i) => ({ r, i }))
+    .sort((a, b) => (b.r.endedAt ?? b.r.until ?? '').localeCompare(a.r.endedAt ?? a.r.until ?? '') || b.i - a.i)
+    .map(({ r }) => r);
   const open = openHold(ctx, unit.id, now);
   const available = unit.status === 'available' && !activeHolds(ctx.demo.holds(), now)[unit.id];
   const mineOpen = !!open && holderIsMe(ctx, open);

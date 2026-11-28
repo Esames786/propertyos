@@ -256,24 +256,17 @@ function Workspace({ r }: { r: ReservationDetail }) {
                 {t('reservations:workspace.cancel')}
               </Button>
             )}
-            <Button className={WRAP} variant="quiet" icon={BadgeCheck} isDisabled disabledReason={t('reservations:workspace.confirmDisabled')} data-testid="rsv-confirm">
+            <Button className={WRAP} variant="quiet" icon={BadgeCheck} isDisabled disabledReason={unbroken(t('reservations:workspace.confirmDisabled'))} data-testid="rsv-confirm">
               {t('reservations:workspace.confirm')}
             </Button>
-            <Button className={WRAP} variant="quiet" icon={FileText} isDisabled disabledReason={t('reservations:workspace.bookDisabled')} data-testid="rsv-book">
+            <Button className={WRAP} variant="quiet" icon={FileText} isDisabled disabledReason={unbroken(t('reservations:workspace.bookDisabled'))} data-testid="rsv-book">
               {t('reservations:workspace.book')}
             </Button>
           </div>
         }
       />
       <SellingNav current="reservations" />
-      <ul className="space-y-1 text-sm text-muted" data-testid="rsv-disabled-reasons">
-        <li className="break-words">
-          {t('reservations:workspace.confirm')}: {unbroken(t('reservations:workspace.confirmDisabled'))}
-        </li>
-        <li className="break-words">
-          {t('reservations:workspace.book')}: {unbroken(t('reservations:workspace.bookDisabled'))}
-        </li>
-      </ul>
+      <ProvisionalNotice screen="reservations" />
       {r.blocked.tokenProof && r.blocked.tokenProof !== 'no_permission' && open && <BlockedNote text={dt(`reservations:workspace.blocked.${r.blocked.tokenProof}`)} testId="rsv-proof-blocked" />}
       {r.blocked.cancel === 'no_permission' && <BlockedNote text={t('reservations:workspace.blocked.no_permission')} testId="rsv-manage-blocked" />}
       {problem !== null && dialog === null ? <ProblemAlert error={problem} /> : null}

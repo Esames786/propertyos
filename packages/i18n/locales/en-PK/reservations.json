@@ -175,7 +175,7 @@
     "reasonLabel": "Reason"
   },
   "reservations": {
-    "title": "Reservations",
+    "title": "Reserved units",
     "intro": "Units reserved from a hold for one of your leads. None is confirmed here: a token proof waits for bank evidence verified by staff.",
     "filterLabel": "Show reservations",
     "filter": {
@@ -212,7 +212,7 @@
     "open": "Open {{ref}}"
   },
   "workspace": {
-    "chooseTitle": "Reservation",
+    "chooseTitle": "Reserved unit",
     "chooseBody": "Choose a reservation from the list to see it here.",
     "back": "Back to reservations",
     "entity": "Reservation",

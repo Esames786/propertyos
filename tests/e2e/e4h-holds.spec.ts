@@ -121,7 +121,7 @@ test.describe('Gate E.4 — the journey: hold → reservation → token proof �
     await expect(drawer.getByTestId('hold-countdown-left')).toHaveText('48 h 0 min left');
     await expect(drawer.getByTestId('hold-holder')).toContainText('You placed this hold');
     await expect(drawer.getByTestId('hold-extend')).toBeDisabled();
-    await expect(drawer.getByTestId('hold-extend-note')).toContainText(/Not enabled — owner decision E-\u2060?11 pending/);
+    await expect(drawer.getByText(/Not enabled — owner decision E-.?11 pending/)).toBeVisible();
     await axe(page, testInfo, 'e4h-drawer-held');
 
     // Make it a reservation: confirm what it means, land on CRM-018.
@@ -133,7 +133,7 @@ test.describe('Gate E.4 — the journey: hold → reservation → token proof �
     await expect(page.getByTestId('reservation-state').first()).toHaveText('Reserved — token not verified');
     await expect(page.getByTestId('rsv-confirm')).toBeDisabled();
     await expect(page.getByTestId('rsv-book')).toBeDisabled();
-    await expect(page.getByTestId('rsv-disabled-reasons')).toContainText('staff must first verify bank evidence');
+    await expect(page.getByText(/staff must first verify bank evidence/)).toBeVisible();
     await expect(page.getByTestId('sell-provisional')).toContainText(/owner decision E-\u2060?12 pending/);
     await expect(page.getByTestId('sell-step-1')).toHaveAttribute('data-current', 'true');
     await expect(page.getByTestId('sell-step-3')).toHaveAttribute('data-available', 'false');

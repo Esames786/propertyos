@@ -235,16 +235,11 @@ function Actions({ d, onClose, presetLead }: { d: HoldUnitDetail; onClose: () =>
           </Button>
         )}
         {c && (c.state === 'active' || c.state === 'converted') && (
-          <Button className={WRAP} variant="quiet" icon={CalendarPlus} isDisabled disabledReason={t('reservations:drawer.extendDisabled')} data-testid="hold-extend">
+          <Button className={WRAP} variant="quiet" icon={CalendarPlus} isDisabled disabledReason={unbroken(t('reservations:drawer.extendDisabled'))} data-testid="hold-extend">
             {t('reservations:drawer.extend')}
           </Button>
         )}
       </div>
-      {c && (c.state === 'active' || c.state === 'converted') && (
-        <p className="text-xs text-muted" data-testid="hold-extend-note">
-          {t('reservations:drawer.extend')}: {unbroken(t('reservations:drawer.extendDisabled'))}
-        </p>
-      )}
       {c?.state === 'active' && !d.actions.reserve && d.blocked.reserve && d.blocked.reserve !== 'no_permission' && <BlockedNote text={dt(`reservations:blocked.reserve.${d.blocked.reserve}`)} testId="hold-reserve-blocked" />}
       {c?.state === 'active' && !d.actions.reserve && d.blocked.reserve === 'no_permission' && c.mine && <BlockedNote text={t('reservations:blocked.reserve.no_permission')} testId="hold-reserve-blocked" />}
       {c && c.state !== 'seed' && can('unit.hold.override') && !d.actions.override && d.blocked.override && <BlockedNote text={dt(`reservations:blocked.override.${d.blocked.override}`)} testId="hold-override-blocked" />}
@@ -342,7 +337,7 @@ function HoldForm({ d, presetLead }: { d: HoldUnitDetail; presetLead: string | n
       )}
       {problem !== null && <ProblemAlert error={problem} />}
       <Button className={WRAP} variant="primary" icon={Lock} onPress={() => void submit()} isPending={hold.isPending} isDisabled={options.length === 0} data-testid="hold-submit">
-        {t('reservations:drawer.hold', { hours: f.count(48) })}
+        {t('reservations:drawer.hold', { hours: f.count(d.durationHours) })}
       </Button>
     </div>
   );
