@@ -37,6 +37,8 @@ import {
   SearchSelect,
   SUP_TARGET,
   useAction,
+  useOnce,
+  unbroken,
   useEntityParam,
   useFieldError,
   useProblemToast,
@@ -194,7 +196,7 @@ export function OrderWorkspacePage({ id }: { id: string }) {
   return (
     <div className="@container space-y-5" data-testid="proc-order-workspace" data-id={o.id} data-state={o.state}>
       <WorkspaceHeader
-        breadcrumbs={[{ label: t('procurement:orders.title'), href: PROC.orders() }, { label: o.ref }]}
+        breadcrumbs={[{ label: t('procurement:orders.title'), href: PROC.orders() }, { label: unbroken(o.ref) }]}
         entityLabel={t('procurement:order.entity')}
         title={o.supplier.name}
         reference={o.ref}
@@ -809,13 +811,16 @@ function AmendDrawer({ order, onClose }: { order: PoView; onClose: () => void })
   const [deliverBy, setDeliverBy] = useState(order.deliverBy);
   const [lines, setLines] = useState(order.lines.map((l) => ({ lineId: l.id, quantity: l.quantity.replace(/\.?0+$/, ''), unitPrice: l.unitPrice.amount })));
   const total = order.lines.reduce((s, l, i) => s + lineValueOf(lines[i]!.quantity, lines[i]!.unitPrice), 0n);
+  const once = useOnce();
   const save = async () => {
     setError(null);
+    if (!once.start()) return;
     try {
       await create.send({ method: 'POST', path: `/purchase-orders/${order.id}/amendments`, body: { reason, deliverBy, lines } });
       toast.success(t('procurement:order.amendmentSubmitted'));
       onClose();
     } catch (e) {
+      once.fail();
       setError(e);
       if (!(e instanceof ApiError) || !Object.keys(e.problem.errors ?? {}).length) problem(e);
     }
@@ -884,14 +889,17 @@ function MatchDrawer({ order, onClose }: { order: PoView; onClose: () => void })
   const [lines, setLines] = useState(order.lines.map((l) => ({ poLineId: l.id, quantity: '', amount: '' })));
   const bill = o.data?.bills.find((b) => b.id === billId);
   const allocated = lines.reduce((s, l) => s + paisaOf(l.amount), 0n);
+  const once = useOnce();
   const save = async () => {
     setError(null);
+    if (!once.start()) return;
     try {
       const r = await create.send({ method: 'POST', path: `/purchase-orders/${order.id}/matches`, body: { billId: billId ?? '', lines: lines.filter((l) => l.quantity || l.amount) } });
       const m = r.matches[r.matches.length - 1];
       toast.success(t(m?.status === 'matched' ? 'procurement:match.matched' : 'procurement:match.differs'));
       onClose();
     } catch (e) {
+      once.fail();
       setError(e);
       if (!(e instanceof ApiError) || !Object.keys(e.problem.errors ?? {}).length) problem(e);
     }

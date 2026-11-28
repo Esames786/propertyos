@@ -1,7 +1,7 @@
 import type { AccessTarget, AmendmentState, MatchExceptionState, MatchStatus, PoState, PrState, ProcEvent, ProcScope, RfqState, SupplierQuoteState, UnitOfMeasure } from '@repo/contracts';
 import { Badge, cn, DateTime, dynamicT, InlineAlert, Link, useQueryParam, useSession, useT, type StatusTone } from '@repo/ui';
 import { Ban, BadgeCheck, CircleDashed, ClipboardCheck, FileClock, Hourglass, PackageCheck, PencilLine, Scale, Send, ShieldAlert, ShieldCheck, ShoppingCart, Undo2, XCircle, type LucideIcon } from 'lucide-react';
-import { type ReactNode } from 'react';
+import { useRef, type ReactNode } from 'react';
 import { RadioGroup, Radio, Label } from 'react-aria-components';
 import { EXP_TARGET, PAY, SUP_TARGET, useSocietyFormat } from '../payables/apkit';
 
@@ -210,6 +210,25 @@ export function ProcHistory({ events, testId = 'proc-history' }: { events: ProcE
       ))}
     </ol>
   );
+}
+
+/**
+ * One logical create per press. A second press while the first is in flight, or after it succeeded (the screen is
+ * moving on and the create key has been renewed), does nothing; a refusal releases it. Without it a fast double
+ * press could make two records (two requests, or worse, two receipts that look like two deliveries).
+ */
+export function useOnce() {
+  const busy = useRef(false);
+  return {
+    start: () => {
+      if (busy.current) return false;
+      busy.current = true;
+      return true;
+    },
+    fail: () => {
+      busy.current = false;
+    },
+  };
 }
 
 /** The project a list is for: every project the reader may see, or one (`?project=`). */

@@ -321,9 +321,9 @@ export function seedProcurement(tenantId: string, dev: DeveloperState | null): P
     { description: 'OPC cement, 50 kg bags', category: 'materials', uom: 'bag', quantity: '2400.000', estimatedUnitPrice: '1240.00' },
     { description: 'Deformed steel bars, grade 60', category: 'materials', uom: 'tonne', quantity: '18.500', estimatedUnitPrice: '265000.00' },
   ], 'submitted', '2026-10-21T05:30:00Z');
-  request('prq_lsp_0002', 'prj_gardens', 'Street-light poles, Block C phase 2', '2026-12-05', 'Phase 2 of the Block C street lighting (demo programme).', [
-    { description: 'Galvanised street-light poles, 9 m', category: 'materials', uom: 'piece', quantity: '40.000', estimatedUnitPrice: '38500.00' },
-    { description: 'LED street-light fittings, 120 W', category: 'materials', uom: 'piece', quantity: '40.000', estimatedUnitPrice: '14200.00' },
+  request('prq_lsp_0002', 'prj_gardens', 'Street lighting poles, Block C phase 2', '2026-12-05', 'Phase 2 of the Block C street lighting (demo programme).', [
+    { description: 'Galvanised street lighting poles, 9 m', category: 'materials', uom: 'piece', quantity: '40.000', estimatedUnitPrice: '38500.00' },
+    { description: 'LED street lighting fittings, 120 W', category: 'materials', uom: 'piece', quantity: '40.000', estimatedUnitPrice: '14200.00' },
   ], 'submitted', '2026-10-22T07:10:00Z');
   request('prq_lsp_0003', 'prj_heights', 'Tower crane service, November', '2026-11-10', 'Monthly service visit for the Tower C crane (demo).', [
     { description: 'Tower crane monthly service visit', category: 'contractors', uom: 'lot', quantity: '1.000', estimatedUnitPrice: '185000.00' },

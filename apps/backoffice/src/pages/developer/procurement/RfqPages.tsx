@@ -31,6 +31,8 @@ import {
   SearchSelect,
   SUP_TARGET,
   useAction,
+  useOnce,
+  unbroken,
   useEntityParam,
   useFieldError,
   useProblemToast,
@@ -168,7 +170,7 @@ export function ComparisonPage({ id }: { id: string }) {
   return (
     <div className="@container space-y-5" data-testid="proc-comparison" data-id={r.id} data-state={r.state}>
       <WorkspaceHeader
-        breadcrumbs={[{ label: t('procurement:rfqs.title'), href: PROC.rfqs() }, { label: r.ref }]}
+        breadcrumbs={[{ label: t('procurement:rfqs.title'), href: PROC.rfqs() }, { label: unbroken(r.ref) }]}
         entityLabel={t('procurement:comparison.entity')}
         title={r.title}
         reference={r.ref}
@@ -539,13 +541,16 @@ function RecordQuoteDrawer({ rfq, onClose }: { rfq: RfqView; onClose: () => void
   const [prices, setPrices] = useState<string[]>(rfq.lines.map(() => ''));
   const [evidence, setEvidence] = useState<PayablesEvidence | undefined>(undefined);
   const total = rfq.lines.reduce((s, l, i) => s + lineValueOf(l.quantity, prices[i] ?? ''), 0n);
+  const once = useOnce();
   const save = async () => {
     setError(null);
+    if (!once.start()) return;
     try {
       await create.send({ method: 'POST', path: `/rfqs/${rfq.id}/quotes`, body: { ...f, lines: rfq.lines.map((l, i) => ({ rfqLineId: l.id, unitPrice: prices[i] })), ...(evidence ? { evidence } : {}) } });
       toast.success(t('procurement:comparison.quoteRecorded'));
       onClose();
     } catch (e) {
+      once.fail();
       setError(e);
       if (!(e instanceof ApiError) || !Object.keys(e.problem.errors ?? {}).length) problem(e);
     }
@@ -616,13 +621,16 @@ function CreatePoDrawer({ rfq, onClose }: { rfq: RfqView; onClose: () => void })
   const fe = useFieldError(error);
   const [deliverBy, setDeliverBy] = useState('');
   const [terms, setTerms] = useState('');
+  const once = useOnce();
   const save = async () => {
     setError(null);
+    if (!once.start()) return;
     try {
       const po = await create.send({ method: 'POST', path: '/purchase-orders', body: { rfqId: rfq.id, deliverBy, terms } });
       toast.success(t('procurement:orders.created', { ref: po.ref }));
       navigate(PROC.order(po.id));
     } catch (e) {
+      once.fail();
       setError(e);
       if (!(e instanceof ApiError) || !Object.keys(e.problem.errors ?? {}).length) problem(e);
     }

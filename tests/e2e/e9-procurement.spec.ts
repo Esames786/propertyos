@@ -111,7 +111,7 @@ test.describe('Gate E.9 — R3: request → RFQ → quotes → selection with a 
     await page.getByTestId('proc-request-raise-rfq').click();
     await expect(page.getByTestId('proc-rfq-drawer')).toBeVisible();
     await page.getByTestId('proc-rfq-save').click();
-    await expect(page.getByTestId('proc-rfq-drawer').getByText('Invite at least one supplier.')).toBeVisible();
+    await expect(page.getByTestId('proc-rfq-suppliers').getByText('Invite at least one supplier.')).toBeVisible();
     await page.getByTestId('proc-rfq-supplier-sup_lsp_ravi').click();
     await page.getByTestId('proc-rfq-supplier-sup_lsp_margalla').click();
     await page.getByTestId('proc-rfq-due').fill('2026-11-02');
@@ -147,7 +147,7 @@ test.describe('Gate E.9 — R3: request → RFQ → quotes → selection with a 
     await page.getByTestId('proc-select-save').click();
     await expect(page.getByTestId('proc-select').getByText('Choose the quote to select. Nothing is chosen for you.')).toBeVisible();
     await page.getByTestId('proc-select-quote').getByText('Ravi Cement Traders (Demo)').click();
-    await page.getByTestId('proc-select-reason').locator('textarea').fill('Ravi delivers both items from one depot, a week earlier.');
+    await page.getByTestId('proc-select-reason').fill('Ravi delivers both items from one depot, a week earlier.');
     await page.getByTestId('proc-select-save').click();
     await expect(page.getByTestId('proc-selection')).toHaveAttribute('data-lowest', 'false');
 
@@ -238,12 +238,13 @@ test.describe('Gate E.9 — R3: request → RFQ → quotes → selection with a 
     await start(page);
     await page.goto(`${BO}/backoffice/proc/purchase-request-list?drawer=new`);
     await expect(page.getByTestId('proc-request-drawer')).toBeVisible();
+    // No project chosen: said at the field before anything is sent (a project the reader cannot use is a 404 on the server).
     await page.getByTestId('proc-request-save').click();
-    await expect(page.getByTestId('problem-fields')).toBeVisible();
+    await expect(page.getByTestId('proc-request-drawer').getByText('Choose a project from your list.')).toBeVisible();
     await pick(page, 'proc-request-project-select', 'Gardens', /Larkspur Gardens/);
     await page.getByTestId('proc-request-title').fill('Double press check, Block D');
     await page.getByTestId('proc-request-needed').fill('2026-12-01');
-    await page.getByTestId('proc-request-justification').locator('textarea').fill('Checking one key per create.');
+    await page.getByTestId('proc-request-justification').fill('Checking one key per create.');
     await page.getByTestId('proc-line-0-description').fill('Kerb stones');
     await page.getByTestId('proc-line-0-category').locator('button').first().click();
     await page.getByRole('option', { name: /^Materials$/ }).click();
@@ -258,6 +259,22 @@ test.describe('Gate E.9 — R3: request → RFQ → quotes → selection with a 
     await expect(page.getByTestId('proc-request')).toHaveCount(1);
     expect(consoleErrors).toEqual([]);
   });
+});
+
+test('a double press of "Record the receipt" records one receipt, not two deliveries', async ({ page, consoleErrors }) => {
+  test.setTimeout(240_000);
+  await start(page);
+  const { po } = await issuedOrder(page, { receipt: false });
+  await office(page, 'lsp_storekeeper', `/backoffice/proc/goods-service-receipt?order=${po.id}`, 'proc-receipt-form');
+  await page.getByTestId('proc-receipt-qty-0').fill('600');
+  await page.getByTestId('proc-receipt-on').fill('2026-10-26');
+  await page.getByTestId('proc-receipt-evidence-sample').click();
+  await page.getByTestId('proc-receipt-save').dblclick();
+  await expect(page.getByTestId('proc-order-workspace')).toBeVisible();
+  await page.goto(`${BO}/backoffice/proc/goods-service-receipt`);
+  await expect(page.getByTestId('proc-receipt-list')).toBeVisible();
+  await expect(page.getByTestId('proc-receipt')).toHaveCount(1);
+  expect(consoleErrors).toEqual([]);
 });
 
 test.describe('Gate E.9 — maker ≠ checker, scope and no oracle on screen; figures open their records', () => {
@@ -304,6 +321,7 @@ test.describe('Gate E.9 — maker ≠ checker, scope and no oracle on screen; fi
     const label = (await tile.getAttribute('aria-label')) ?? (await tile.innerText());
     await tile.click();
     await expect(page).toHaveURL(/purchase-request-list\?.*state=submitted/);
+    await expect(page.getByTestId('proc-request-list')).toBeVisible();
     const states = await page.getByTestId('proc-request').evaluateAll((els) => els.map((e) => e.getAttribute('data-state')));
     expect(states.every((s) => s === 'submitted')).toBe(true);
     expect(label).toContain(String(states.length));
@@ -374,11 +392,11 @@ test.describe('Gate E.9 — amendments, the tour, E.13 connections', () => {
     await page.getByTestId('proc-order-amend').click();
     await expect(page.getByTestId('proc-amend-drawer')).toBeVisible();
     await page.getByTestId('proc-amend-qty-0').fill('1000');
-    await page.getByTestId('proc-amend-reason').locator('textarea').fill('Less cement needed');
+    await page.getByTestId('proc-amend-reason').fill('Less cement needed');
     await page.getByTestId('proc-amend-save').click();
-    await expect(page.getByTestId('proc-amend-drawer').getByText('Not below 1500.000 (already received or billed).')).toBeVisible();
+    await expect(page.getByTestId('proc-amend-line-0').getByText('Not below 1500.000 (already received or billed).')).toBeVisible();
     await page.getByTestId('proc-amend-qty-0').fill('2600');
-    await page.getByTestId('proc-amend-reason').locator('textarea').fill('Slab 6 redesign adds 200 bags');
+    await page.getByTestId('proc-amend-reason').fill('Slab 6 redesign adds 200 bags');
     await page.getByTestId('proc-amend-save').click();
     await expect(page.getByTestId('proc-order-pending')).toBeVisible();
     await expect(page.getByTestId('proc-amendment-approve')).toHaveCount(0);
@@ -410,7 +428,7 @@ test.describe('Gate E.9 — amendments, the tour, E.13 connections', () => {
 
   test('records reach E.13: search, favourite, related records and the approver’s tasks', async ({ page, consoleErrors }, testInfo) => {
     await start(page, 'lsp_procurement_approver');
-    await page.goto(`${BO}/backoffice/global/unified-search-results?q=Street-light`);
+    await page.goto(`${BO}/backoffice/global/unified-search-results?q=Street%20lighting`);
     const hit = page.locator('[data-testid="hub-search-group"][data-type="purchase_request"] a').first();
     await expect(hit).toBeVisible();
     await axe(page, testInfo, 'e9-search');

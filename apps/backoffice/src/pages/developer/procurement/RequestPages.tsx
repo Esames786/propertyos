@@ -30,6 +30,8 @@ import {
   ScopeLine,
   SearchSelect,
   useAction,
+  useOnce,
+  unbroken,
   useEntityParam,
   useFieldError,
   useProblemToast,
@@ -170,13 +172,19 @@ function NewRequestDrawer({ entity, onClose }: { entity: string; onClose: () => 
   const [f, setF] = useState({ projectId: '', title: '', neededBy: '', justification: '' });
   const [lines, setLines] = useState<LineDraft[]>([blank()]);
   const total = lines.reduce((s, l) => s + lineValueOf(l.quantity, l.estimatedUnitPrice), 0n);
+  const [projectMissing, setProjectMissing] = useState(false);
+  const once = useOnce();
   const save = async () => {
     setError(null);
+    // A project the reader cannot use answers 404 on the server (no oracle), so an unchosen one is said here.
+    setProjectMissing(!f.projectId);
+    if (!f.projectId || !once.start()) return;
     try {
       const r = await create.send({ method: 'POST', path: '/purchase-requests', body: { ...f, lines } });
       toast.success(t('procurement:requests.created', { ref: r.ref }));
       navigate(PROC.request(r.id));
     } catch (e) {
+      once.fail();
       setError(e);
       if (!(e instanceof ApiError) || !Object.keys(e.problem.errors ?? {}).length) problem(e);
     }
@@ -207,7 +215,7 @@ function NewRequestDrawer({ entity, onClose }: { entity: string; onClose: () => 
       ) : (
         <div className="space-y-4">
           <InlineAlert tone="info">{t('procurement:requests.newHint')}</InlineAlert>
-          <SearchSelect label={t('procurement:requests.project')} description={t('procurement:requests.projectHint')} value={f.projectId || null} onChange={(v) => setF({ ...f, projectId: v })} options={o.data.projects.map((p) => ({ id: p.id, label: p.name }))} errorText={fe('projectId')} testId="proc-request-project-select" />
+          <SearchSelect label={t('procurement:requests.project')} description={t('procurement:requests.projectHint')} value={f.projectId || null} onChange={(v) => { setF({ ...f, projectId: v }); setProjectMissing(false); }} options={o.data.projects.map((p) => ({ id: p.id, label: p.name }))} errorText={projectMissing ? t('procurement:errors.chooseProject') : fe('projectId')} testId="proc-request-project-select" />
           <PlainTextField label={t('procurement:requests.titleLabel')} value={f.title} onChange={(v) => setF({ ...f, title: v })} errorKey={fieldErrorKey(error, 'title')} testId="proc-request-title" />
           {fe('title') && <p className="text-xs font-medium text-error">{fe('title')}</p>}
           <DateInput id="proc-request-needed" label={t('procurement:requests.neededByLabel')} value={f.neededBy} min={o.data.today} onChange={(v) => setF({ ...f, neededBy: v })} testId="proc-request-needed" />
@@ -267,7 +275,7 @@ export function RequestWorkspacePage({ id }: { id: string }) {
   return (
     <div className="@container space-y-5" data-testid="proc-request-workspace" data-id={r.id} data-state={r.state}>
       <WorkspaceHeader
-        breadcrumbs={[{ label: t('procurement:requests.title'), href: PROC.requests() }, { label: r.ref }]}
+        breadcrumbs={[{ label: t('procurement:requests.title'), href: PROC.requests() }, { label: unbroken(r.ref) }]}
         entityLabel={t('procurement:request.entity')}
         title={r.title}
         reference={r.ref}
@@ -416,13 +424,16 @@ export function RaiseRfqDrawer({ pr, onClose }: { pr: { id: string; ref: string;
   const fe = useFieldError(error);
   const [chosen, setChosen] = useState<string[]>([]);
   const [due, setDue] = useState('');
+  const once = useOnce();
   const save = async () => {
     setError(null);
+    if (!once.start()) return;
     try {
       const r = await create.send({ method: 'POST', path: '/rfqs', body: { prId: pr.id, supplierIds: chosen, responseDue: due } });
       toast.success(t('procurement:rfqs.created', { ref: r.ref }));
       navigate(PROC.rfq(r.id));
     } catch (e) {
+      once.fail();
       setError(e);
       if (!(e instanceof ApiError) || !Object.keys(e.problem.errors ?? {}).length) problem(e);
     }

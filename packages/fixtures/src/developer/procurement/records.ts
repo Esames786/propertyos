@@ -53,7 +53,7 @@ function poRef(q: Qx, o: StoredPo): RecordRef {
 }
 function receiptRef(q: Qx, r: StoredReceipt): RecordRef {
   const po = q.st.orders.find((o) => o.id === r.poId);
-  return { type: 'goods_receipt', id: r.id, ref: r.ref, title: po ? supplierName(q, po.supplierId) : '', subtitle: po?.ref ?? '', href: PROC_HREF.receipt(r.id), module: 'procurement', ...project(q, r.projectId), favouritable: true };
+  return { type: 'goods_receipt', id: r.id, ref: r.ref, title: po ? supplierName(q, po.supplierId) : '', subtitle: projectRef(q, r.projectId).name, href: PROC_HREF.receipt(r.id), module: 'procurement', ...project(q, r.projectId), favouritable: true };
 }
 function exceptionRef(q: Qx, e: StoredException): RecordRef {
   const po = q.st.orders.find((o) => o.id === e.poId);
@@ -160,7 +160,7 @@ export const PROCUREMENT_RECORD_PROVIDERS: readonly RecordProvider[] = [
   provider('purchase_request', (q) => newest(q.st.requests.filter((r) => inScope(q, r))).map((r) => prRef(q, r)), (q, r) => [r.ref, r.title, ...find(q.st.requests, r.id).lines.map((l) => l.description)]),
   provider('rfq', (q) => newest(q.st.rfqs.filter((r) => inScope(q, r))).map((r) => rfqRef(q, r)), (q, r) => [r.ref, r.title, ...find(q.st.rfqs, r.id).supplierIds.map((s) => supplierName(q, s))]),
   provider('purchase_order', (q) => newest(q.st.orders.filter((o) => inScope(q, o))).map((o) => poRef(q, o)), (q, r) => [r.ref, r.title, ...find(q.st.orders, r.id).lines.map((l) => l.description)]),
-  provider('goods_receipt', (q) => newest(q.st.receipts.filter((x) => inScope(q, x))).map((x) => receiptRef(q, x)), (_q, r) => [r.ref, r.title, r.subtitle]),
+  provider('goods_receipt', (q) => newest(q.st.receipts.filter((x) => inScope(q, x))).map((x) => receiptRef(q, x)), (q, r) => [r.ref, r.title, q.st.orders.find((o) => o.id === find(q.st.receipts, r.id).poId)?.ref]),
   provider('match_exception', (q) => newest(q.st.exceptions.filter((x) => exceptionOpen(q, x))).map((x) => exceptionRef(q, x)), (_q, r) => [r.ref, r.title]),
 ];
 

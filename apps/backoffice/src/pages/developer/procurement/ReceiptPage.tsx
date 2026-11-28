@@ -23,8 +23,10 @@ import {
   ReceiptBadge,
   Ref,
   ScopeLine,
+  unbroken,
   useEntityParam,
   useFieldError,
+  useOnce,
   useProblemToast,
   useSocietyFormat,
   WRAP,
@@ -140,17 +142,20 @@ function ReceiptForm({ orderId }: { orderId: string }) {
   const [qty, setQty] = useState<Record<string, string>>({});
   const [note, setNote] = useState('');
   const [evidence, setEvidence] = useState<PayablesEvidence | undefined>(undefined);
+  const once = useOnce();
   if (q.isError) return q.error instanceof ApiError && q.error.problem.status === 404 ? <Missing /> : <ErrorState error={q.error} onRetry={() => void q.refetch()} />;
   if (!q.data) return <Loading lines={8} />;
   const o = q.data;
   const lines = o.lines.map((l) => ({ poLineId: l.id, quantity: qty[l.id] ?? '' })).filter((l) => l.quantity.trim() !== '');
   const save = async () => {
     setError(null);
+    if (!once.start()) return;
     try {
       await create.send({ method: 'POST', path: `/purchase-orders/${o.id}/receipts`, body: { receivedOn, lines, note, ...(evidence ? { evidence } : {}) } });
       toast.success(t('procurement:receipts.recorded', { ref: o.ref }));
       navigate(PROC.order(o.id, 'receipts'));
     } catch (e) {
+      once.fail();
       setError(e);
       if (!(e instanceof ApiError) || !Object.keys(e.problem.errors ?? {}).length) problem(e);
     }
@@ -162,7 +167,7 @@ function ReceiptForm({ orderId }: { orderId: string }) {
   };
   return (
     <div className="@container space-y-5" data-testid="proc-receipt-form" data-order={o.id}>
-      <PageHeader title={t('procurement:receipts.formTitle')} description={t('procurement:receipts.formIntro')} breadcrumbs={[{ label: t('procurement:receipts.title'), href: PROC.receipts() }, { label: o.ref, href: PROC.order(o.id) }]} />
+      <PageHeader title={t('procurement:receipts.formTitle')} description={t('procurement:receipts.formIntro')} breadcrumbs={[{ label: t('procurement:receipts.title'), href: PROC.receipts() }, { label: unbroken(o.ref), href: PROC.order(o.id) }]} />
       <ProcNav current="receipts" />
       <ProvisionalNotice screen="receipts" />
       <Panel title={t('procurement:receipts.order')}>
@@ -237,7 +242,7 @@ function ReceiptRecord({ id }: { id: string }) {
       <PageHeader
         title={t('procurement:receipts.recordTitle', { ref: r.ref })}
         description={t('procurement:receipts.recordIntro')}
-        breadcrumbs={[{ label: t('procurement:receipts.title'), href: PROC.receipts() }, { label: r.ref }]}
+        breadcrumbs={[{ label: t('procurement:receipts.title'), href: PROC.receipts() }, { label: unbroken(r.ref) }]}
         actions={<FavouriteStar id={r.id} title={`${r.supplierName} · ${r.ref}`} />}
       />
       <ProcNav current="receipts" />

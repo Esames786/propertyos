@@ -568,7 +568,7 @@ describe('E.13: search, records, related records, tasks for the checker (never t
     const hits = (r: UnifiedSearchResponse) => r.groups.flatMap((g) => g.items);
     const s = await w.as(OFFICER).get<UnifiedSearchResponse>('/workspace/search', { q: 'LSP-' });
     expect(hits(s).map((h) => h.type)).toEqual(expect.arrayContaining(['purchase_request', 'rfq', 'purchase_order']));
-    const st = await w.as(STORE).get<UnifiedSearchResponse>('/workspace/search', { q: 'Street-light' });
+    const st = await w.as(STORE).get<UnifiedSearchResponse>('/workspace/search', { q: 'Street lighting' });
     expect(hits(st).filter((h) => h.type === 'purchase_request')).toEqual([]);
     expect((await w.as(OFFICER).get<RecordRef>('/workspace/resolve', { id: po.id })).type).toBe('purchase_order');
     const hidden = await refusal(w.as(STORE).get('/workspace/resolve', { id: 'prq_lsp_0002' }));

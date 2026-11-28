@@ -57,7 +57,8 @@
     "noMatchLines": "Enter the billed quantity and amount on at least one line.",
     "matchTotal": "The lines add up to Rs {{allocated}}; the bill is Rs {{total}}. They must be equal.",
     "belowReceived": "Not below {{received}} (already received or billed).",
-    "noChange": "Change at least one quantity, price or the delivery date."
+    "noChange": "Change at least one quantity, price or the delivery date.",
+    "chooseProject": "Choose a project from your list."
   },
   "prState": {
     "draft": "Draft",
@@ -243,7 +244,7 @@
     "lineTotal": "Line total"
   },
   "overview": {
-    "title": "Procurement",
+    "title": "Procure­ment",
     "intro": "Purchase requests, RFQs and supplier quotes, purchase orders and receipts for your projects, with the work waiting for you.",
     "tour": "Take the tour",
     "pipeline": "Where things stand",
