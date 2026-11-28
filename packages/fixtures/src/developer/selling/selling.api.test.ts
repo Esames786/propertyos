@@ -197,6 +197,22 @@ describe('E.4 conversion: only the holder, only their own visible open lead, onl
     expect(snap).not.toBe('');
   });
 
+  it('a hold someone else placed for her own lead is not hers to convert: the answer of a unit with no hold', async () => {
+    // Hamza (lead.assign) may hold a unit for a lead he sees, including one assigned to Areeba.
+    const w = sellWorld().assign(LEAD.id, 'lsp_sales_executive');
+    await w.as('lsp_sales_manager').hold(UNIT.id, LEAD.id);
+    const holdId = (await w.get<HoldUnitDetail>(`/holds/units/${UNIT.id}`)).current!.holdId;
+    const seen = await w.as('lsp_sales_executive').get<HoldUnitDetail>(`/holds/units/${UNIT.id}`);
+    expect(seen.current!.lead?.id).toBe(LEAD.id);
+    expect(seen.actions.reserve).toBe(false);
+    expect(seen.blocked.reserve).toBe('not_holder');
+    const before = w.snapshot();
+    const r = await refusal(w.post(`/holds/units/${UNIT.id}/reserve`, { holdId }));
+    expect(r.text).toBe((await refusal(w.post(`/holds/units/${UNIT2.id}/reserve`, { holdId }))).text);
+    expect(r.status).toBe(404);
+    expect(w.snapshot()).toBe(before);
+  });
+
   it('cross-project: a Gardens-only maker reaches no Heights unit (the 404 of an id never issued)', async () => {
     const w = sellWorld();
     const a = await NEVER(w.as(GARDENS_EXEC.id), 'POST', `/holds/units/${UNIT.id}/reserve`, { holdId: 'hld_x' });
@@ -250,6 +266,21 @@ describe('E.4 privacy: assigned leads, D-INT-05 names, narrow and full readers (
     w.assign(LEAD.id, 'manager');
     const nadia = await w.as('manager').get<ReservationDetail>(`/reservations/${id}`);
     expect(nadia.proof).toMatchObject({ state: 'awaiting_bank_evidence', document: null });
+  });
+
+  it('staff names on a reservation follow holdViewFor (D-INT-05): named while its hold is in force, "a colleague" once it ended', async () => {
+    const { w, id } = await reserved();
+    expect((await w.as('lsp_sales_manager').get<ReservationDetail>(`/reservations/${id}`)).createdByName).toBe('Areeba Shaikh');
+    await w.as('lsp_sales_executive').post(`/reservations/${id}/cancel`, { reason: 'Buyer chose another tower; nothing forfeited' });
+    const after = await w.as('lsp_sales_manager').get<ReservationDetail>(`/reservations/${id}`);
+    expect(after.createdByName).toBeUndefined();
+    expect(after.cancellation).toMatchObject({ byMe: false, reason: 'Buyer chose another tower; nothing forfeited' });
+    expect(after.cancellation!.byName).toBeUndefined();
+    expect(after.history.every((e) => e.byName === undefined && !e.mine)).toBe(true);
+    expect(JSON.stringify(after)).not.toContain('Areeba Shaikh');
+    // She still sees her own actions as hers.
+    const hers = await w.as('lsp_sales_executive').get<ReservationDetail>(`/reservations/${id}`);
+    expect(hers).toMatchObject({ mine: true, cancellation: { byMe: true } });
   });
 
   it('reassignment and revocation apply on the very next request', async () => {

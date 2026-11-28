@@ -204,11 +204,15 @@ export function useNow(intervalMs = 60_000): number {
   return now;
 }
 
+const NBSP = String.fromCharCode(0xa0);
+
 export function useSellFormat() {
   const f = useCrmFormat();
   const { t } = useT();
   return {
     ...f,
+    /** A date and time; the time stays whole with its AM/PM (Urdu uses Latin AM/PM; the S.2a lesson), the date may wrap. */
+    when: (iso: string) => f.when(iso).replace(/\s+(AM|PM|am|pm)$/, `${NBSP}$1`),
     /** "47 h 12 min left" (whole minutes; under a minute reads "0 min"). */
     left: (until: string, now: number) => {
       const ms = Date.parse(until) - now;

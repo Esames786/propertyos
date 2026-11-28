@@ -82,7 +82,7 @@
     "kpi": {
       "label": "Holds at a glance",
       "active": "Active holds",
-      "expiring": "Expiring within {{hours}} h",
+      "expiring": "Expiring within {{hours}} hours",
       "mine": "My active holds",
       "converted": "Converted to reservations",
       "expired": "Expired holds",
@@ -194,7 +194,7 @@
       "label": "Reservations at a glance",
       "open": "Open reservations",
       "awaitingEvidence": "Proofs awaiting bank evidence",
-      "expiring": "Deadline within {{hours}} h",
+      "expiring": "Deadline within {{hours}} hours",
       "expired": "Expired",
       "cancelled": "Cancelled",
       "show": "Show these reservations"

@@ -35,36 +35,22 @@ output: `test-results-e4h/` (git-ignored).
   `POST /reservations/:id/{token-proof,cancel,confirm}`. Placing a hold and releasing one's own reuse E.2's
   `POST /inventory/units/:id/{hold,release}` and `GET …/hold-leads`.
 
-## Done (WIP commit 1, 28 Nov: work-in-progress, labelled)
+## Done (local commits f359cef, 42298dd, d1bcafe, cf11f69 and later; all labelled WIP until the final checkpoint)
 
-- Contracts `packages/contracts/src/reservations.ts`; shared blocks in contracts index, permissions, access, persona,
-  productivity (record type, task kind `token_proof`, activity group `reservations`).
-- Hold-store extension (demo-store.ts, crm-holds.ts); E.13 `documents/handlers.ts` export of its file checks;
-  `workspace/records.ts` `resolveCore`; registry PROVIDERS and TYPE_ORDER; tasks; activity; wkit icon;
-  RecentActivityPage "a colleague" for a withheld name.
-- Fixtures `developer/selling/{state,views,handlers,records}.ts`, test kit, `holds.vectors.json`,
-  `reservations.vectors.json`, `holds.vectors.test.ts`, `selling.api.test.ts`: **38/38 pass**.
-- Personas, roles, roster pin, PersonaId, maker-checker pairs; shared i18n keys (common, workspace) EN/UR;
-  `reservations` namespace EN/UR registered in resources.ts.
-- Frontend: `pages/developer/selling/skit.tsx` only (pages not written yet).
-- Typecheck was clean before skit.tsx (not re-run since).
-
-## Known failing (to fix next; found by the fixtures/contracts run, 1,390/1,395)
-
-1. `foundation.test.ts` "no existing person gains a Gate E permission": extend its allowed list with the two new
-   Gate E.4 permissions only for the two new people (never loosen it for anyone else).
-2. `registry.integration.test.ts` pinned handler registry: add SELLING_HANDLERS after E.8 (extend the pin).
-3. `crm-pipeline.api.test.ts` lead assignment: the assignee picker now includes Areeba (lead.view + lead.manage);
-   check what it pins and extend it, do not loosen it.
-4. `workspace.api.test.ts` HOME-005 groups: the activity group list now includes `reservations` for lead readers.
-5. `rentals.integration.test.ts` "nothing outside tests writes RentalsState.settled": a source scan; check whether
-   it matched new text (likely a timeout under load: rerun alone).
+- Backend: contracts, the hold-store extension, the selling API, E.13 provider/task/activity, personas and roles.
+- Frontend: hold list (CRM-015), hold unit drawer (CRM-016), reservation list (CRM-017) and workspace (CRM-018),
+  token-proof form, tour HOLDS-TOUR-001, UnitQuickView link, `selling` area registered.
+- Register 139 / 103 / 120.
+- Tests: selling Vitest 39/39; existing pins extended (never loosened); e2e e4h-holds 12/12 (1 worker);
+  evidence gatee4h (1 worker); smoke e4h (FF + WK, 1 worker).
+- Docs: QUOTATION_INTERFACE, SECURITY_FINDINGS, FUNCTION_MATRIX, MANUAL_VERIFICATION, GATE_E4_HOLDS_REPORT (draft).
+- Scripts: test-results-e4h/scratch (env, build, preview, serve-check, stop-previews, power, lock-power, final).
+- Mutations: test-results-e4h/mut/e4h.json (35 Vitest mutants) + mutate.cjs.
 
 ## Next
 
-1. Fix the five above; typecheck; commit "Gate E.4 (WIP 2): backend green".
-2. Frontend pages: routes.tsx (selling area), HoldListPage (CRM-015 + CRM-016 route), HoldDrawer, ReservationPages
-   (CRM-017/018 + token-proof form), tour.ts (HOLDS-TOUR-001, registered in RootLayout), DEVELOPER_AREAS entry,
-   UnitQuickView link to the hold drawer.
-3. Register rows (139 / 103 / 120) + `register:sync`.
-4. e2e, evidence, smoke specs; mutation checks; full runs on AC under the lock; docs; push; hand-off; STOP.
+1. Finish the mutation run; read survivors.
+2. Rebuild; rerun the evidence spec; inspect every PNG (widths with png-widths.cjs).
+3. Full Vitest (quiet), lint, typecheck; normal build + check-test-principals (0 hits).
+4. Complete browser run under the lock on AC: `sh test-results-e4h/scratch/final.sh final` (background; poll).
+5. test-results.md with numbers and power records; final commit; push; ls-remote; hand-off; STOP.

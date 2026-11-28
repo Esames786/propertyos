@@ -153,7 +153,7 @@ for (const locale of ['en-PK', 'ur-PK'] as const) {
     await open(page, 'lsp_sales_executive', '/backoffice/crm/hold-list?state=all', 'hold-list');
     await check('hold list');
     await shot(page, `e4h-11-hold-list-200pct-320-${l}`);
-    await page.getByTestId('hold-rows').scrollIntoViewIfNeeded();
+    await page.getByTestId('hold-row').first().scrollIntoViewIfNeeded();
     await shot(page, `e4h-11b-hold-list-rows-200pct-320-${l}`);
     await open(page, 'lsp_sales_executive', `/backoffice/crm/hold-list?record=${world.activeUnit}`, 'hold-drawer-body');
     await check('hold drawer', page.getByTestId('hold-drawer'));
@@ -182,9 +182,9 @@ test('E.4 at 390 px and in dark mode', async ({ browser }) => {
   for (const locale of ['en-PK', 'ur-PK'] as const) {
     const dark = await session(browser, { locale, width: 1440, dark: true });
     await open(dark.page, 'lsp_sales_executive', '/backoffice/crm/hold-list?state=all', 'hold-list');
-    await shot(dark.page, `e4h-16-hold-list-1440-dark-${lang(locale)}`);
+    await shot(dark.page, `e4h-16-hold-list-dark-1440-${lang(locale)}`);
     await open(dark.page, 'lsp_sales_executive', `/backoffice/crm/reservation-workspace?record=${dark.world.withProof}`, 'rsv-workspace');
-    await shot(dark.page, `e4h-17-reservation-workspace-1440-dark-${lang(locale)}`);
+    await shot(dark.page, `e4h-17-reservation-workspace-dark-1440-${lang(locale)}`);
     await dark.close();
   }
 });
