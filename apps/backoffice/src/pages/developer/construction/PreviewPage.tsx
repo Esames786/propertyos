@@ -51,14 +51,12 @@ export default function PreviewPage() {
       {header(unbroken(u.title ?? t('construction:updates.tombstone')), <UpdateBadge state={u.state} />, u.ref)}
       <ConNav current={null} project={u.project.id} />
       <Review p={p} onDone={() => void q.refetch()} />
-      <div className="grid grid-cols-1 gap-5 @5xl:grid-cols-12">
-        <div className="min-w-0 @5xl:col-span-8">
-          <BuyerFrame p={p} />
-        </div>
-        <div className="min-w-0 space-y-5 @5xl:col-span-4">
-          <Audience p={p} />
-          <Details u={u} />
-        </div>
+      {/* The buyer frame takes the whole width: the portal's layout follows the window's width, so a narrower
+          column would squeeze it into something buyers never see. */}
+      <BuyerFrame p={p} />
+      <div className="grid grid-cols-1 items-start gap-5 @4xl:grid-cols-2">
+        <Audience p={p} />
+        <Details u={u} />
       </div>
       <PolicyBand policy={p.policy} />
       <ProvisionalNotice screen="preview" />
@@ -146,7 +144,10 @@ function BuyerFrame({ p }: { p: PublicationPreview }) {
           fmt={fmt}
           header={
             <div className="space-y-1">
-              <p className="text-figure-xs leading-tight font-bold tracking-tight text-text">{t('portal:construction.title')}</p>
+              {/* The portal's own title runs off a 320 px screen at 200 % text (F-E10-01); this copy may wrap. */}
+              <p className="text-figure-xs leading-tight font-bold tracking-tight [overflow-wrap:anywhere] text-text">
+                {t('portal:construction.title')}
+              </p>
               <p className="text-sm text-muted md:text-base">{t('portal:construction.description', { project: b.projectName, date: fmt.monthYear(b.completion) })}</p>
             </div>
           }

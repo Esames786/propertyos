@@ -198,7 +198,7 @@ test.describe('Gate E.10 — updates: draft → review → approved for publicat
     // The author cannot approve; publication is withheld for everyone and says why.
     await expect(page.getByTestId('con-review-approve')).toHaveCount(0);
     await expect(page.getByTestId('con-publish')).toBeDisabled();
-    await expect(page.getByTestId('con-publish-withheld')).toContainText('Not enabled — owner decision E-21 pending.');
+    await expect(page.getByTestId('con-publish-withheld')).toContainText(/Not enabled — owner decision E-⁠?21 pending\./);
     // Kamil reviews: the buyer view is the portal's own page; the audience is rules and a count.
     await office(page, KAMIL, `/backoffice/con/customer-publication-preview?record=${id}`, 'con-preview');
     await expect(page.getByTestId('con-buyer-view')).toContainText('Tower A: roof slab poured');
@@ -220,7 +220,9 @@ test.describe('Gate E.10 — updates: draft → review → approved for publicat
     await office(page, KAMIL, `/backoffice/con/customer-publication-preview?record=${id}`, 'con-preview');
     await page.getByTestId('con-review-withdraw').click();
     await expect(page.getByTestId('con-review-note')).toBeVisible();
-    await expect(page.getByText(/5 to 300 characters/).first()).toBeVisible();
+    // Refused without a note: the field says so and nothing changed.
+    await expect(page.getByTestId('con-review-note')).toHaveAttribute('aria-invalid', 'true');
+    await expect(page.getByTestId('con-preview')).toHaveAttribute('data-state', 'approved');
     await page.getByTestId('con-review-note').fill('The slab photo shows the wrong tower (demo).');
     await page.getByTestId('con-review-withdraw').click();
     await expect(page.getByTestId('con-preview')).toHaveAttribute('data-state', 'withdrawn');
