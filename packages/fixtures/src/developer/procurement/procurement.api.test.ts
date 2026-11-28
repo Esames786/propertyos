@@ -4,7 +4,7 @@ import { ALL_PERSONAS, findPersona } from '../../people';
 import { compareProjection } from '../../projection.testkit';
 import { LARKSPUR_ERP_ROLES } from '../../role-templates';
 import { ACCOUNTS_TWO, RIVERSIDE } from '../multientity.fixture';
-import { E9_BOTH_HATS, E9_BUDGET_CONTROLLER, E9_GARDENS_OFFICER, E9_HEIGHTS_BUDGET, E9_HEIGHTS_READER, E9_NO_SUPPLIER_READER, E9_RIVERSIDE_OFFICER, E9_SECOND_MATCHER, procWorld, refusal, SAMPLE_INVOICE, SAMPLE_NOTE, SAMPLE_QUOTE, type ProcWorld } from './proc-test-kit';
+import { E9_BOTH_HATS, E9_BUDGET_CONTROLLER, E9_GARDENS_OFFICER, E9_HEIGHTS_BUDGET, E9_HEIGHTS_MATCHER, E9_HEIGHTS_READER, E9_NO_SUPPLIER_READER, E9_RIVERSIDE_OFFICER, E9_SECOND_MATCHER, procWorld, refusal, SAMPLE_INVOICE, SAMPLE_NOTE, SAMPLE_QUOTE, type ProcWorld } from './proc-test-kit';
 import { seedProcurement } from './state';
 
 /**
@@ -471,6 +471,11 @@ describe('the three-way match: zero tolerance (E-31); the exception by a second 
     const u = await refusedUnchanged(w, () => w.as(MATCHER).post(`/purchase-orders/${po.id}/matches`, matchBody(po, 'sbl_never_issued', [['10', '12350.00']])));
     expect(u.errors.billId![0]!.code).toBe('procurement:errors.unknownBill');
     expect((await refusedUnchanged(w, () => w.as(MATCHER).post(`/purchase-orders/${po.id}/matches`, matchBody(po, bill.id, [['1000', '1235000.00'], ['2.5', '617500.00']])))).code).toBe('bill_already_matched');
+    // A bill the matcher may not see (a Gardens bill for a Heights-only matcher) answers exactly like an invented one.
+    const gardensBill = await w.as('lsp_accounts').post<BillView>('/supplier-bills', { legalEntityId: 'le_larkspur', supplierId: 'sup_lsp_ravi', kind: 'standard', supplierInvoiceNo: 'RCT-E9-HIDDEN', invoiceDate: '2026-10-26', dueDate: '2026-11-25', lines: [{ description: 'Cement for Block C', category: 'materials', costCentreId: 'cc_gardens', amount: '12350.00' }] });
+    const hiddenBill = await refusedUnchanged(w, () => w.as(E9_HEIGHTS_MATCHER.id).post(`/purchase-orders/${po.id}/matches`, matchBody(po, gardensBill.id, [['10', '12350.00']])));
+    const inventedBill = await refusedUnchanged(w, () => w.as(E9_HEIGHTS_MATCHER.id).post(`/purchase-orders/${po.id}/matches`, matchBody(po, 'sbl_never_issued', [['10', '12350.00']])));
+    expect(hiddenBill.text).toBe(inventedBill.text);
     // Every bill line on the order's cost centre.
     const gardens = await w.as('lsp_accounts').post<BillView>('/supplier-bills', { legalEntityId: 'le_larkspur', supplierId: 'sup_lsp_ravi', kind: 'standard', supplierInvoiceNo: 'RCT-E9-G', invoiceDate: '2026-10-26', dueDate: '2026-11-25', lines: [{ description: 'Cement for Block C', category: 'materials', costCentreId: 'cc_gardens', amount: '12350.00' }] });
     expect((await refusedUnchanged(w, () => w.as(MATCHER).post(`/purchase-orders/${po.id}/matches`, matchBody(po, gardens.id, [['10', '12350.00']])))).errors.billId![0]!.code).toBe('procurement:errors.billCostCentre');

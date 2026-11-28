@@ -30,6 +30,8 @@ export const E9_HEIGHTS_READER = principal('res_e9_heights_reader', 'E9 Test Hei
 export const E9_GARDENS_OFFICER = principal('res_e9_gardens_officer', 'E9 Test Gardens Officer', ['project.context.use', 'procurement.view', 'procurement.manage', 'supplier.view'], ['prj_gardens']);
 /** A second matcher, so the matcher's own exception and another's can be told apart. */
 export const E9_SECOND_MATCHER = principal('res_e9_matcher_two', 'E9 Test Matcher Two', ['project.context.use', 'procurement.view', 'procurement.match', 'supplier.view'], 'all', 'common:roles.invoice_matcher');
+/** A matcher for Larkspur Heights only: a Gardens bill is hidden from her (it must look like one never issued). */
+export const E9_HEIGHTS_MATCHER = principal('res_e9_heights_matcher', 'E9 Test Heights Matcher', ['project.context.use', 'procurement.view', 'procurement.match', 'supplier.view'], ['prj_heights'], 'common:roles.invoice_matcher');
 /** Reads budgets and purchase orders (budget vs actual with commitments). */
 export const E9_BUDGET_CONTROLLER = principal('res_e9_budget_controller', 'E9 Test Budget Controller', ['project.context.use', 'procurement.view', 'expense.view', 'supplier.view'], 'all', 'common:roles.finance_controller');
 /** Reads budgets of Larkspur Heights and its orders (commitments for one cost centre only). */
@@ -39,7 +41,7 @@ export const E9_RIVERSIDE_OFFICER = principal('res_e9_riverside_officer', 'E9 Te
 /** A procurement reader with no supplier access: never sees a bill's reference or amounts. */
 export const E9_NO_SUPPLIER_READER = principal('res_e9_no_supplier', 'E9 Test No Supplier Reader', ['project.context.use', 'procurement.view'], 'all');
 
-export const E9_PERSONAS: readonly Persona[] = [...E8_PERSONAS, E9_BOTH_HATS, E9_HEIGHTS_READER, E9_GARDENS_OFFICER, E9_SECOND_MATCHER, E9_BUDGET_CONTROLLER, E9_HEIGHTS_BUDGET, E9_RIVERSIDE_OFFICER, E9_NO_SUPPLIER_READER];
+export const E9_PERSONAS: readonly Persona[] = [...E8_PERSONAS, E9_BOTH_HATS, E9_HEIGHTS_READER, E9_GARDENS_OFFICER, E9_SECOND_MATCHER, E9_HEIGHTS_MATCHER, E9_BUDGET_CONTROLLER, E9_HEIGHTS_BUDGET, E9_RIVERSIDE_OFFICER, E9_NO_SUPPLIER_READER];
 
 export type AccessChange = (persona: Persona, access: EffectiveAccess) => EffectiveAccess;
 

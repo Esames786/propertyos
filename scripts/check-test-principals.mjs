@@ -28,6 +28,24 @@ if (ids.length < 5 || principalIds.length < 5 || names.length < 5 || exported.le
   console.error(`could not read the principals' source (ids ${ids.length}, principal ids ${principalIds.length}, names ${names.length}, exports ${exported.length})`);
   process.exit(2);
 }
+// ---- Gate E.9 (candidate): E.9's test-only procurement principals (developer/procurement/test-principals.ts) are
+// checked the same way: absent from a normal build, present in Playwright's backoffice build only.
+const e9 = readFileSync(join(ROOT, 'packages/fixtures/src/developer/procurement/test-principals.ts'), 'utf8');
+const e9found = (re) => [...e9.matchAll(re)].map((m) => m[1]);
+const e9ids = e9found(/principal\('(res_e9qa_[\w]+)'/g);
+const e9principalIds = e9found(/principal\('res_e9qa_[\w]+', '(usr_e9qa_[\w]+)'/g);
+const e9names = e9found(/principal\('res_e9qa_[\w]+', 'usr_e9qa_[\w]+', '([^']+)'/g);
+const e9exported = e9found(/^export const (E9QA_[A-Z_]+)/gm);
+if (e9ids.length < 2 || e9principalIds.length < 2 || e9names.length < 2 || e9exported.length < 3) {
+  console.error(`could not read E.9's principals' source (ids ${e9ids.length}, principal ids ${e9principalIds.length}, names ${e9names.length}, exports ${e9exported.length})`);
+  process.exit(2);
+}
+ids.push(...e9ids);
+principalIds.push(...e9principalIds);
+names.push(...e9names);
+// Exported names and E.9's fixed needles (searched for, never required present).
+exported.push(...e9exported, 'E9QA', 'e9qa', 'E9 QA', 'usr_e9qa', 'res_e9qa');
+// ---- end Gate E.9 ----
 const NEEDLES = [...new Set([
   'E3QA', 'e3qa', 'E3 QA', 'usr_e3qa', 'res_e3qa',
   '@repo/fixtures/testing', 'fixtures/src/testing', 'test-principals', 'build-personas.e2e',
@@ -53,7 +71,17 @@ for (const app of APPS) {
   const maps = all.filter((f) => f.endsWith('.map')).length;
   const hits = new Map();
   for (const file of all) {
-    const text = readFileSync(file).toString('latin1');
+    // ---- Gate E.9 (candidate): a sourcemap's `mappings` is base64 VLQ, in which any short letter run can occur by
+    // chance (E.9's build produced "…cAAe3qa,CAAI…" and "…cAAe9qa,CAAI…", false "e3qa"/"e9qa"). Every other field of
+    // a map (sources, sourcesContent, names, file) is still scanned, so a principal compiled in is still found. ----
+    let text = readFileSync(file).toString('latin1');
+    if (file.endsWith('.map')) {
+      try {
+        const { mappings: _mappings, ...rest } = JSON.parse(readFileSync(file, 'utf8'));
+        text = JSON.stringify(rest);
+      } catch { /* not JSON: scanned whole, as before */ }
+    }
+    // ---- end Gate E.9 ----
     for (const needle of NEEDLES) {
       const n = text.split(needle).length - 1;
       if (!n) continue;

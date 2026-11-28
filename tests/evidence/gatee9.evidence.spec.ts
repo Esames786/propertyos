@@ -184,7 +184,7 @@ test('dark mode, 1440 px (en): overview, comparison, order and its match', async
 test('the boundaries, 1440 px (en): no approval of one’s own order; a hidden request; budget vs actual with commitments (test-only reader) and without', async ({ browser }) => {
   test.setTimeout(300_000);
   const { page, made, close } = await session(browser, { locale: 'en-PK', width: 1440 });
-  // The approver cannot approve the exception he did not… the matcher cannot approve her own exception.
+  // The matcher cannot approve the exception she raised (she holds no approval permission either).
   await open(page, 'lsp_invoice_matcher', `/backoffice/proc/purchase-order-workspace?record=${made.po.id}&tab=match`, 'proc-matches');
   await expect(page.getByTestId('proc-exception-approve')).toHaveCount(0);
   await shot(page, 'e9-40-matcher-own-exception-1440-en');
@@ -194,5 +194,9 @@ test('the boundaries, 1440 px (en): no approval of one’s own order; a hidden r
   await shot(page, 'e9-42-no-procurement-access-1440-en');
   await open(page, 'lsp_finance_controller', '/backoffice/exp/budget-vs-actual', 'pay-bva');
   await shot(page, 'e9-43-bva-without-commitments-1440-en');
+  // A test-only reader of budgets and orders (Playwright's build only): commitments under each budget.
+  await open(page, 'res_e9qa_budget_controller', '/backoffice/exp/budget-vs-actual', 'proc-bva-committed');
+  await page.getByTestId('proc-bva-committed').first().scrollIntoViewIfNeeded();
+  await shot(page, 'e9-44-bva-with-commitments-1440-en');
   await close();
 });

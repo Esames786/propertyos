@@ -8,9 +8,9 @@ Agent 2 of Wave 3 (owner directive 19 Nov 2026). Worktree `D:\laragon2\www\prope
 
 | # | State | What |
 |---|---|---|
-| 1 | committed locally (targeted tests only) | Contracts, permissions, roles and personas, mock API (43 endpoints), seed, golden vectors, API tests, E.13 registry, E.8 server connections |
-| 2 | next | UI: the 8 screens, E.8 UI connections, i18n, register rows PARTIAL |
-| 3 | after | e2e, smoke, evidence specs; mutation checks |
+| 1 | committed locally `4a779bf` (targeted tests only) | Contracts, permissions, roles and personas, mock API (43 endpoints), seed, golden vectors, API tests, E.13 registry, E.8 server connections |
+| 2 | committed locally `c1da612` (typecheck + lint) | UI: the 8 screens, E.8 UI connections, i18n, register 139/108/115, e2e/smoke/evidence specs written |
+| 3 | in progress | test-only principals (E.3's build swap) for BVA commitments and a both-hats holder; principal scan ignores sourcemap `mappings` (VLQ false positives); targeted e2e; mutation checks |
 | 4 | after | complete runs on AC under the lock; docs; push; hand-off |
 
 ## Milestone 1 (targeted checks)

@@ -325,6 +325,46 @@ test.describe('Gate E.9 — maker ≠ checker, scope and no oracle on screen; fi
   });
 });
 
+test.describe('Gate E.9 — test-only principals (Playwright build only): one person holding both sides; commitments in budget vs actual', () => {
+  test('a person holding both sides of the order pair is told in words that they may not approve their own order', async ({ page, consoleErrors }) => {
+    test.setTimeout(240_000);
+    await start(page);
+    const maker = 'res_e9qa_both_hats';
+    const pr = await api<{ id: string }>(page, maker, 'POST', '/purchase-requests', { projectId: 'prj_heights', title: 'Safety helmets for Tower C', neededBy: '2026-11-15', justification: 'New crew starts in November (demo).', lines: [{ description: 'Safety helmets', category: 'site_running', uom: 'piece', quantity: '40', estimatedUnitPrice: '950' }] });
+    await page.evaluate(async ({ id }) => window.__prototype!.transport.request({ method: 'POST', path: `/purchase-requests/${id}/submit`, body: {} }), { id: pr.id });
+    await page.goto(`${BO}/backoffice/proc/purchase-request-workspace?record=${pr.id}`);
+    await expect(page.getByTestId('proc-blocked')).toHaveAttribute('data-reason', 'own_request');
+    await expect(page.getByTestId('proc-request-approve')).toHaveCount(0);
+    await api(page, 'lsp_procurement_approver', 'POST', `/purchase-requests/${pr.id}/approve`);
+    const rfq = await api<Rfq>(page, maker, 'POST', '/rfqs', { prId: pr.id, supplierIds: ['sup_lsp_ravi'], responseDue: '2026-11-02' });
+    const quoted = (await page.evaluate(async ({ id, body }) => window.__prototype!.transport.request({ method: 'POST', path: `/rfqs/${id}/quotes`, body }), { id: rfq.id, body: { supplierId: 'sup_lsp_ravi', supplierQuoteNo: 'RCT-Q-201', quotedOn: '2026-10-25', validUntil: '2026-11-30', deliveryDays: 5, lines: rfq.lines.map((l) => ({ rfqLineId: l.id, unitPrice: '900' })), evidence: QUOTE } })) as Rfq;
+    await page.evaluate(async ({ id, quoteId }) => window.__prototype!.transport.request({ method: 'POST', path: `/rfqs/${id}/select`, body: { quoteId, reason: 'The only quote, within the estimate.' } }), { id: rfq.id, quoteId: quoted.quotes[0]!.id });
+    const po = (await page.evaluate(async ({ id }) => window.__prototype!.transport.request({ method: 'POST', path: '/purchase-orders', body: { rfqId: id, deliverBy: '2026-11-10' } }), { id: rfq.id })) as Po;
+    await page.evaluate(async ({ id }) => window.__prototype!.transport.request({ method: 'POST', path: `/purchase-orders/${id}/submit`, body: {} }), { id: po.id });
+    await page.goto(`${BO}/backoffice/proc/purchase-order-workspace?record=${po.id}`);
+    await expect(page.getByTestId('proc-order-workspace')).toHaveAttribute('data-state', 'submitted');
+    await expect(page.getByTestId('proc-blocked')).toHaveAttribute('data-reason', 'own_order');
+    await expect(page.getByTestId('proc-order-approve')).toHaveCount(0);
+    expect(consoleErrors).toEqual([]);
+  });
+
+  test('a reader of budgets and orders sees "Committed — not an expense" under budget vs actual; Zubair (no procurement) does not', async ({ page, consoleErrors }, testInfo) => {
+    test.setTimeout(240_000);
+    await start(page);
+    await api(page, 'lsp_finance_controller', 'POST', '/budgets/bud_lsp_heights_fy27/versions/1/approve');
+    await issuedOrder(page, { receipt: false });
+    await office(page, 'res_e9qa_budget_controller', '/backoffice/exp/budget-vs-actual', 'pay-bva');
+    const committed = page.locator('[data-testid="proc-bva-committed"][data-cc="cc_heights"]');
+    await expect(committed).toBeVisible();
+    await expect(committed.getByTestId('proc-bva-committed-total')).toContainText('7,922,000');
+    await expect(committed).toContainText('Committed — not an expense');
+    await axe(page, testInfo, 'e9-bva-committed');
+    await office(page, 'lsp_finance_controller', '/backoffice/exp/budget-vs-actual', 'pay-bva');
+    await expect(page.getByTestId('proc-bva-committed')).toHaveCount(0);
+    expect(consoleErrors).toEqual([]);
+  });
+});
+
 test.describe('Gate E.9 — amendments, the tour, E.13 connections', () => {
   test('an issued order is amended, not edited; Danish approves the amendment someone else made', async ({ page, consoleErrors }, testInfo) => {
     test.setTimeout(240_000);
