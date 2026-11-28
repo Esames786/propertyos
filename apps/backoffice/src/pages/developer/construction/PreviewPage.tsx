@@ -145,7 +145,7 @@ function BuyerFrame({ p }: { p: PublicationPreview }) {
           header={
             <div className="space-y-1">
               {/* The portal's own title runs off a 320 px screen at 200 % text (F-E10-01); this copy may wrap. */}
-              <p className="text-figure-xs leading-tight font-bold tracking-tight [overflow-wrap:anywhere] text-text">
+              <p className="text-figure-xs leading-tight font-bold tracking-tight break-words hyphens-auto text-text">
                 {t('portal:construction.title')}
               </p>
               <p className="text-sm text-muted md:text-base">{t('portal:construction.description', { project: b.projectName, date: fmt.monthYear(b.completion) })}</p>
