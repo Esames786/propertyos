@@ -377,5 +377,27 @@
     "unitsOnlyCompleted": "Units shown are recorded only for a completed visit.",
     "unitUnavailable": "One of these units cannot be recorded for this visit.",
     "rangeTooLong": "Show at most {{max}} days."
+  },
+  "quotationPreview": {
+    "title": "Quotation worksheet",
+    "intro": "Illustrative price and payment-plan preview for a visible opportunity. No quotation is issued.",
+    "opportunity": "Opportunity",
+    "unit": "Unit in this opportunity's project",
+    "chooseOpportunity": "Choose opportunity",
+    "chooseUnit": "Choose a unit",
+    "down": "Down payment (%)",
+    "instalments": "Instalments (%)",
+    "count": "Instalment count",
+    "calculate": "Preview quotation",
+    "notApproved": "Draft illustration only. Price and plan are not approved. Nothing was sent, held, booked or paid.",
+    "total": "Fictional listed price",
+    "allocated": "Total allocated",
+    "lines": "Payment breakdown",
+    "empty": "Select an opportunity and a unit to preview.",
+    "invalid": "Enter valid percentages that total 100%, and 1–36 instalments.",
+    "failure": "Preview refused. Check access and inputs; nothing was saved.",
+    "noUnits": "No accessible units in this opportunity's project.",
+    "noOpportunities": "No accessible opportunities.",
+    "back": "Open opportunities pipeline"
   }
 }
