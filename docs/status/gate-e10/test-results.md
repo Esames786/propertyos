@@ -19,6 +19,7 @@ log checked for standby (Kernel-Power 506/507, sleep 42/107) after each step.
 | Route audit | E.10's 7 routes served exactly once | — |
 | Full Vitest, final run step 1 (16:06–16:08Z) | **2,212 / 2,213**; the one failure is the 5 s timeout of `rentals.integration.test.ts:53` (a source scan; 23.6 s while the CPU was at 100 % just after the laptop woke) | AC 4 % → 5 %, standby 0 |
 | Full Vitest after the run (17:42–17:45Z) | **2,210 / 2,213**; three 5 s timeouts in the known timeout-prone suites (community 5,000 polls, finance.api reference 2, rentals.integration), all timeouts, no assertion failure. **Not quiet:** E.4's complete Chromium run had started at 17:38Z | AC 79 % → 81 %, CPU 90 % |
+| **Quiet full Vitest** at 58eaee5, under the lock after E.4 released it (19:05:59–19:07:37Z) | **2,212 / 2,213**; the one failure is again the 5 s timeout of `rentals.integration.test.ts:53` (19.0 s in the full run). Alone it passes **4 / 4** (tests 714 ms). Its scan takes ~150 ms standalone over 725 files; E.10's 18 files are 3–7 ms of that (2–4 %), so E.10 does not cause it. The same timeout is recorded before E.10 in gate-e1 REPORT.md:87, gate-e2 test-results.md:69, gate-e7 REPORT.md:120 and integration-e-wave1 test-results.md:79. Not edited (no test loosened). | AC 100 %, standby 0 |
 | **Complete Chromium** (all 63 e2e specs + the 19-spec Wave 2 evidence set incl. gatee10; 3 workers, retries 0) | **907 / 907 passed**, 0 flaky, 0 skipped, in 1 h 16 min (16:09:12–17:25:17Z); E.10: e2e 18/18, evidence 6/6 | AC 5 % → 65 %, standby 0 |
 | Gate C.2 video specs | **2 / 2** | AC, standby 0 |
 | **Firefox + WebKit smoke** (all smoke specs, 3 workers, retries 0) | **110 / 110** in 7.0 min (17:26:53–17:33:52Z); E.10's 3 tests × 2 browsers included | AC 66 % → 72 %, standby 0 |
@@ -110,3 +111,5 @@ SHA-checked): **4 / 4 caught**, every file restored.
 | 17:33:58–17:36:45 | intermittents: identity ×10 10/10; s2a WebKit ×20 14/20 (known signature) | yes (AC, standby 0) |
 | 17:36:52 | lock released by the run's own trap; previews stopped (6), "listening after: 0" | — |
 | 17:42:55–17:45:29 | full Vitest re-run at 2d09c1f: 2,210 / 2,213 (three load timeouts). It overlapped the start of E.4's complete Chromium run (E.4 took the lock at 17:38:16) | not quiet |
+| 17:52–19:05 | one waiter (`quiet-vitest.sh`, pid file) waited for E.4's lock | — |
+| 19:05:57–19:07:40 | lock taken for a quiet full Vitest only (no browsers): 2,212 / 2,213 (the known rentals source-scan timeout); then that file alone 4 / 4 | yes (AC, standby 0) |

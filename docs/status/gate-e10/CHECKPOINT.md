@@ -40,11 +40,13 @@ base `b9fdffa` (tested code head of `integration/e-wave2`). Ports 8773–8775 (`
 - [x] Typecheck 0, lint 0, register 139/107/116 re-run at 2d09c1f after the run. Full Vitest 2,212/2,213 in the run
   (one load timeout) and 2,210/2,213 after it (three load timeouts, overlapping E.4's run: not quiet).
 - [x] 100 PNGs inspected; widths OK; F-E10-07 (cosmetic ring caption, UR 320 px at 200 %) recorded.
+- [x] Quiet full Vitest under the lock (19:05–19:07Z, after E.4): 2,212/2,213, the one failure the known
+  `rentals.integration.test.ts:53` load timeout (4/4 alone; recorded since gate E.1; E.10 is 2–4 % of its scan).
+- [x] Pushed; hand-off given; STOPPED for GPT review.
 
 ## Next
 
-1. When the lock is free (E.4's run over): one quiet full Vitest; record it in test-results.md §1.
-2. Commit; push (no force); `git ls-remote`; hand-off; STOP.
+Nothing until the GPT review. Follow-ups if asked: F-E10-07 (ring caption `whitespace-nowrap`).
 
 ## Commits
 

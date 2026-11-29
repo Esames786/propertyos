@@ -119,7 +119,9 @@ generated file (seven rows). Customer-web: `pages/portal/ConstructionPage.tsx` r
 - **Final checkpoint (29 Nov, on AC, one lock, standby 0 in every step):** complete Chromium **907/907** (all e2e +
   the Wave 2 evidence set + gatee10, 3 workers, retries off, 1 h 16 min); Firefox + WebKit smoke **110/110**; C.2
   videos 2/2; axe 0 violations in 2,055 scans; typecheck 0, lint 0, register 139/107/116, normal build 0 test
-  principals. Full Vitest 2,212/2,213 in the run (one 5 s timeout under load in the Rentals source scan). Known
+  principals. Full Vitest 2,212/2,213 in the run and again quiet under the lock: the one failure is the 5 s timeout
+  of the existing Rentals source-scan test (`rentals.integration.test.ts:53`, 4/4 alone, recorded since gate E.1;
+  E.10's files are 2–4 % of its scan). Known
   intermittents: identity ×10 10/10; WebKit s2a ×20 14/20 (its documented WebKit-under-load signature; E.10 does not
   touch that path).
 
