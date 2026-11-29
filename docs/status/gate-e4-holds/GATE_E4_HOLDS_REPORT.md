@@ -92,7 +92,18 @@ unchanged.
 
 ## 5. Tests
 
-See [test-results.md](test-results.md) for the numbers, power and lock records.
+See [test-results.md](test-results.md) for the numbers, power and lock records. Final code head **`e71389e`**.
+
+| Check | Result |
+|---|---|
+| Typecheck, lint (i18n parity 2 × 34 namespaces), register | exit 0; exit 0; 139 / 103 / 120 |
+| Normal build, test-only principals | 0 hits (the test build holds them, backoffice only) |
+| Vitest, E.4 suites | 41 / 41 (`holds.vectors.test.ts` 20, `selling.api.test.ts` 21) |
+| Vitest, full, quiet machine (`--maxWorkers=4`) | **2,213 / 2,213**; under other agents' load, four runs each lost one known load-sensitive test to the 5 s timeout (finance.api, community, rentals; each passes alone) |
+| Mutations | Vitest **34 / 35** (I01 equivalent: authority is checked before the replay); browser **3 / 3** |
+| Run 2 (counted, on AC, no standby in any step) | Chromium **902 / 902**; axe **2,049 scans, 0 violations**; C.2 videos 2 / 2; Firefox + WebKit smoke **110 / 110**; `identity:327` ×10 10 / 10; WebKit `s2a:52` ×20 17 / 20 (the known listbox intermittent, not E.4 code) |
+| Run 1 (35caba9) | Chromium 900 / 900; axe 2,029 / 0; smoke 110 / 110; intermittents 10 / 10 and 20 / 20 |
+| Screenshots | 39 PNGs, 0 width mismatches |
 
 ## 6. Open owner decisions (fail-closed, not activated)
 

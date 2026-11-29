@@ -41,7 +41,7 @@ output: `test-results-e4h/` (git-ignored).
 - Frontend: hold list (CRM-015), hold unit drawer (CRM-016), reservation list (CRM-017) and workspace (CRM-018),
   token-proof form, tour HOLDS-TOUR-001, UnitQuickView link, `selling` area registered.
 - Register 139 / 103 / 120.
-- Tests: selling Vitest 39/39; existing pins extended (never loosened); e2e e4h-holds 12/12 (1 worker);
+- Tests: selling Vitest 41/41; existing pins extended (never loosened); e2e e4h-holds 14/14 (1 worker);
   evidence gatee4h (1 worker); smoke e4h (FF + WK, 1 worker).
 - Docs: QUOTATION_INTERFACE, SECURITY_FINDINGS, FUNCTION_MATRIX, MANUAL_VERIFICATION, GATE_E4_HOLDS_REPORT (draft).
 - Scripts: test-results-e4h/scratch (env, build, preview, serve-check, stop-previews, power, lock-power, final).
@@ -71,7 +71,17 @@ output: `test-results-e4h/` (git-ignored).
   discarded. At 16:05:54Z the attempt got exit 2 (E.10's final run holds the lock from 16:04:59Z); the same single
   waiter (pid 35596) keeps polling and starts run 2 by itself.
 
+## Run 2 done (29 Nov, 17:38:16Z–19:04:21Z)
+
+- Lock taken by the single waiter at 17:38:16Z, released by `final.sh`'s trap at 19:04:21Z. AC before every step
+  (17:38:23Z, 18:53:45Z, 18:55:13Z, 19:01:50Z); 0 standby events in every step.
+- Chromium 902 / 902; axe 2,049 scans / 0 violations; C.2 videos 2 / 2; smoke 110 / 110; identity:327 10 / 10;
+  WebKit s2a:52 17 / 20 (known listbox intermittent). Agent 1's lock-free Vitest (17:42:55–17:45:29Z) overlapped the
+  first ~7 min of Chromium; recorded in test-results.md.
+- Vitest: 4th full run 2,212 / 2,213 (ran alongside Agent 1's Vitest; rentals timeout, alone 4 / 4); 5th, quiet,
+  `--maxWorkers=4`: **2,213 / 2,213**.
+- 39 screenshots checked (0 width mismatches); other gates' PNGs restored; 15 untracked other-gate files deleted.
+
 ## Next
 
-1. When run 2 is done: record it in test-results.md (RUN2), a 4th full Vitest on a quiet machine (FULL4).
-2. Commit the screenshots and docs; push (no force); ls-remote; stop previews; hand-off; STOP.
+1. Commit the screenshots and docs; push (no force); ls-remote; stop previews; hand-off; STOP.
