@@ -31,16 +31,20 @@ base `b9fdffa` (tested code head of `integration/e-wave2`). Ports 8773–8775 (`
   timeout-prone suites passed alone (community 61, finance.api 17, rentals.integration 4).
 - [x] Final head 68a3d3c (key renewal cleanup): typecheck 0, lint 0, normal build 0 test principals, test build;
   targeted re-check 3/3.
-- [ ] Final under the lock. 28 Nov 22:43Z attempt NOT COUNTED (the laptop slept 22:45Z–09:10Z and the run resumed on
+- [x] Final under the lock. 28 Nov 22:43Z attempt NOT COUNTED (the laptop slept 22:45Z–09:10Z and the run resumed on
   battery; the coordinator stopped it). 29 Nov: final.sh re-checks AC before each step, watches AC during each step
-  and refuses a step that spans a standby (rules b, c); ONE waiter (`wait-final.sh`, pid file) armed 09:18Z.
+  and refuses a step that spans a standby (rules b, c); ONE waiter (`wait-final.sh`, pid file) armed 09:18Z; it
+  waited on battery until the laptop died (12:20Z), resumed on AC 16:04Z and took the lock 16:04:59Z.
+  **Chromium 907/907 (1 h 16 min), FF+WK smoke 110/110, C.2 videos 2/2, identity ×10 10/10, s2a WebKit ×20 14/20
+  (known signature), axe 0 in 2,055 scans; AC throughout, standby 0 in every step.** Lock released 17:36:52Z.
+- [x] Typecheck 0, lint 0, register 139/107/116 re-run at 2d09c1f after the run. Full Vitest 2,212/2,213 in the run
+  (one load timeout) and 2,210/2,213 after it (three load timeouts, overlapping E.4's run: not quiet).
+- [x] 100 PNGs inspected; widths OK; F-E10-07 (cosmetic ring caption, UR 320 px at 200 %) recorded.
 
 ## Next
 
-1. Final checkpoint on AC under the lock: typecheck, lint, full Vitest, normal build + `check-test-principals`,
-   `final.sh` (complete Chromium + evidence, FF/WK smoke, intermittent repeats), restore other gates' PNGs,
-   inspect E.10 PNGs (`png-widths.cjs`), axe counts (`axe-count.cjs`).
-3. test-results.md; finish the report; commit; push (no force); `git ls-remote`; hand-off; STOP.
+1. When the lock is free (E.4's run over): one quiet full Vitest; record it in test-results.md §1.
+2. Commit; push (no force); `git ls-remote`; hand-off; STOP.
 
 ## Commits
 
@@ -54,3 +58,6 @@ base `b9fdffa` (tested code head of `integration/e-wave2`). Ports 8773–8775 (`
 | f4c0f28 | Layout and dark-mode fixes; stronger tests; docs drafts | Vitest 41/41; mutation run 1 |
 | cceb3c1, f1417cc | Buyer frame full width; title hyphenation; test-results draft | targeted 24/24 + 6/6; mutations |
 | 13a4356 | Wave 2 seam test extended for the construction area | Vitest seam 13/13 |
+| 68a3d3c | Milestone drawers renew their idempotency key after a reused-key refusal (final code head) | typecheck, lint, builds |
+| 424e736, 12f1b94, 2d09c1f | Evidence PNGs (targeted run), checkpoint, browser mutants (docs only) | — |
+| next commit | Final run results, the final run's 100 PNGs, F-E10-07 (docs only) | final run |

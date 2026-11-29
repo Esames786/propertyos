@@ -97,6 +97,11 @@ generated file (seven rows). Customer-web: `pages/portal/ConstructionPage.tsx` r
 - **PORTAL-012 itself clips at 320 px** (F-E10-01); the preview reproduces it and the layout checks set that copy
   aside, documented in the spec.
 - **Library photos:** the six fictional images without people or real places (the city window view is left out).
+- **Evidence in the screenshots:** the evidence spec attaches the first Larkspur Heights document it finds ("Land
+  registry extract (Demo)") to the Foundation report. Any document of the project that both people can open meets
+  the rule; the pairing only looks odd in the demo.
+- **F-E10-07 (cosmetic):** the progress ring's Urdu caption wraps below the ring at 320 px with 200 % text; found in
+  the final PNGs, left as a small follow-up so the counted run stays on the reviewed code.
 
 ## 6. Tests (details in test-results.md)
 
@@ -111,11 +116,17 @@ generated file (seven rows). Customer-web: `pages/portal/ConstructionPage.tsx` r
   dark mode, keyboard walk); `tests/smoke/e10.smoke.spec.ts` (3, Firefox and WebKit);
   `tests/evidence/gatee10.evidence.spec.ts` (6, 100 viewport PNGs).
 - **Mutations:** Vitest 28/28 non-equivalent caught (one equivalent, replaced); browser 4/4.
+- **Final checkpoint (29 Nov, on AC, one lock, standby 0 in every step):** complete Chromium **907/907** (all e2e +
+  the Wave 2 evidence set + gatee10, 3 workers, retries off, 1 h 16 min); Firefox + WebKit smoke **110/110**; C.2
+  videos 2/2; axe 0 violations in 2,055 scans; typecheck 0, lint 0, register 139/107/116, normal build 0 test
+  principals. Full Vitest 2,212/2,213 in the run (one 5 s timeout under load in the Rentals source scan). Known
+  intermittents: identity ×10 10/10; WebKit s2a ×20 14/20 (its documented WebKit-under-load signature; E.10 does not
+  touch that path).
 
 ## 7. Integration readiness
 
 - Every shared-file change is a `Gate E.10 (candidate)` block appended after E.8's (or keys appended at the end of
-  a JSON object); four one-line lists were extended in place (TASK_KINDS, ACTIVITY_GROUPS, PROVIDERS, TYPE_ORDER,
+  a JSON object); five one-line lists were extended in place (TASK_KINDS, ACTIVITY_GROUPS, PROVIDERS, TYPE_ORDER,
   the RootLayout tour list) and are marked inline. Reserved names only: area `construction`, namespace
   `construction`, `developer/construction/`, `contracts/src/construction.ts`, `usr_lsp_0030`–`0032`, prefixes
   `cms_ cmc_ cup_ cmd_` (registry test: one provider per prefix; `cmd_` has none).
