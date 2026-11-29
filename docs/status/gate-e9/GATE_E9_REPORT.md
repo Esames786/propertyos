@@ -1,7 +1,8 @@
 # Gate E.9 Procurement — report
 
 **Status:** the eight procurement screens (PROC-001…008) are built against the mock API and connected to E.8 and
-E.13. All eight remain **PARTIAL** (register 139 BUILT / 108 PARTIAL / 115 PLANNED). Pushed without force and
+E.13. All eight remain **PARTIAL** (register 139 BUILT / 108 PARTIAL / 115 PLANNED). The final complete run is green
+(Chromium 908/908, Firefox + WebKit smoke 114/114). Pushed without force and
 **STOPPED for GPT/owner review**. Wave 3, Agent 2, owner directive of 19 Nov 2026.
 
 ## 1. Assignment
@@ -23,7 +24,22 @@ actual) additively, and to E.13 (search, related records, favourites, recents, t
 
 ## 2. Branch and commits
 
-*(filled in at the push)*
+Branch `feature/gate-e9-procurement-claude` from `b9fdffa`, pushed without force.
+
+| Commit | Content |
+|---|---|
+| `4a779bf` | Milestone 1: contracts, permissions, roles and personas, mock API (43 endpoints), seed, golden vectors, API tests, E.13 registry, E.8 server connections |
+| `c1da612` | Milestone 2: the eight screens, E.8 UI connections, i18n, register PARTIAL, e2e/smoke/evidence specs |
+| `3fce25b` | Test-only principals behind E.3's build swap; principal scan skips sourcemap `mappings`; seam test |
+| `cef045b` | Defects found by the targeted e2e fixed (E9-D1…D6); doc drafts |
+| `7e4f3d0` | Tests for two mutation survivors (M16, M32); evidence scrolls to the comparison table and match lines |
+| `23e6e0f` | Browser mutants recorded; doc drafts (docs only) |
+| `4944bde` | E9-D7: E.3's swap line kept verbatim; `BUILD_PERSONAS_E9` beside it |
+| `2137ab8` | E9-D8: no scan needle in the shipped `build-personas.ts`; seam test checks every needle |
+| `b973aa6` | Pre-final checks recorded (docs only) |
+| final commit | Final evidence PNGs, test results, report, checkpoint (docs only) |
+
+The complete browser run was made on the test build of `2137ab8` (HEAD `b973aa6`, docs only since).
 
 ## 3. Changed files
 
@@ -122,7 +138,31 @@ PARTIAL, not BUILT, because the backend (Laravel) does not exist yet and the scr
 
 ## 6. Test outcomes
 
-*(filled in from the final run)*
+**Static checks** (HEAD `2137ab8`): typecheck 0 errors; lint 0 problems (ESLint, logical CSS, i18n parity 2 locales ×
+34 namespaces × 14,312 keys); register 449 rows / 362 screens, **139 BUILT / 108 PARTIAL / 115 PLANNED**.
+
+**Unit and API (Vitest)**
+- `procurement.test.ts` (golden vectors) 12 / 12; `procurement.api.test.ts` 39 / 39; `integration.test.ts` 5 / 5.
+- Full suite: **2,226 / 2,227**. The one failure is the known 5-second timeout in `finance.api.test.ts` under load
+  (CPU 85 %, another agent's run); alone with `community.test.ts` it passes, 78 / 78.
+
+**Builds:** normal build + `check-test-principals.mjs`: **0 hits** in all three apps, sourcemaps included; test build
++ `--expect-present`: present in the backoffice only.
+
+**Complete Chromium run** (lock 21:10:25Z–22:43:23Z on 28 Nov; 3 workers; retries off; both loopbacks checked
+against `dist`): **908 / 908 passed, 0 failed**, 1.4 h — every e2e spec plus the accepted evidence list, `gatee8`,
+`intew2` and `gatee9`. E.9: `e9-procurement.spec.ts` 19 / 19, `gatee9` evidence 6 / 6. E.8's `e8-payables.spec.ts`
+21 / 21 and `gatee8` 11 / 11 stay green. Gate C.2's two video specs 2 / 2.
+
+**Firefox + WebKit smoke:** **114 / 114** in 6.9 min (`e9.smoke.spec.ts` 5 / 5 in each).
+
+**Known intermittents** (alone, not edited or suppressed): `identity.spec.ts:327` 10 / 10; WebKit
+`s2a.smoke.spec.ts:52` 15 / 20 (it passed in the full smoke).
+
+**axe:** 2,062 scans, 0 violations across the complete run; 55 of them on E.9's screens.
+
+**Power:** AC (PowerOnline True, 93 %) at the start and end of every step, 0 sleep/standby events inside the run; the
+laptop's first standby afterwards began at 22:43:51Z, after the lock was released.
 
 ## 7. Permission and security tests
 
@@ -204,11 +244,29 @@ afterwards.
 
 ## 9. Accessibility
 
-*(filled in from the final run)*
+- **axe:** 0 violations in 2,062 scans; E.9's 55 cover the eight screens in EN and UR at 1440 and 390 px and dark mode
+  at 390 px in both languages.
+- **320 px at 200 % text:** every E.9 screen in EN and UR, checked by `layoutProblems` and `brokenReferences`: no
+  sideways scroll, nothing clipped, references whole or wrapped only between segments; the comparison is a list
+  instead of a table (browser mutant B3 proves the check).
+- **Keyboard:** the focus walk reaches every control of the order workspace, the comparison and the receipt form at
+  320 px / 200 % without the header or bottom bar covering it; the selection is a radio group with no default.
+- **Still needs a person:** NVDA, VoiceOver, real phones, a native Urdu reader (`MANUAL_VERIFICATION.md`). No WCAG
+  conformance is claimed.
 
 ## 10. Screenshots
 
-*(filled in from the final run)*
+`screenshots/`: **87 PNGs** from the complete run, every width equal to its name:
+- the eight screens and the connections (Supplier 360 orders, held bill, bill match panel, approver tasks, search) in
+  EN and UR at 1440 px, including the scrolled comparison table (`e9-05c`) and match lines (`e9-07d`);
+- 20 views at `…-200pct-320-en/ur` (viewport shots, each scrolled to its part);
+- dark mode: overview, comparison, order and its match;
+- boundaries: the matcher's own exception, a hidden request, no procurement access, budget vs actual without and with
+  commitments (test-only reader).
+
+I opened about 25 of them, both languages, both widths, dark included. Nothing is clipped. A reference wider than its
+line wraps only between its segments (E.8's shared `Ref` rule, W2-D1), and an amount wraps only between "Rs" and the
+number (the shared `WrapMoney` rule).
 
 ## 11. Defects found and fixed (all in E.9's own code)
 
@@ -265,4 +323,25 @@ storage, sending RFQ invitations, receipt reversal, the Laravel backend.
 
 ## 14. Integration readiness
 
-*(see the hand-off)*
+Ready for review, not for merging: integrate only after GPT/owner review, and after E.8 (`integration/e-wave2`) is
+the accepted base it builds on.
+
+- **Base:** `b9fdffa`. E.9 depends on E.8's payables module (scope helpers `supplierVisible`, `billVisible`,
+  `resolvePayable`, `payables/state`), E.0's canonical helpers and E.13's registry, exactly as they are in the base.
+- **Reconciliation points:**
+  - Every shared hunk is delimited "Gate E.9 (candidate)" and additive; the list-shaped ones (`TASK_KINDS`,
+    `ACTIVITY_GROUPS`, `PROVIDERS`, `TYPE_ORDER`, `TOURS`, `DEVELOPER_AREAS`, `DEVELOPER_AREA_HANDLERS`, the
+    permission and role blocks, the register rows) will conflict textually with other Wave 3 branches (E.10, E.4
+    holds) that append to the same lines; resolve by keeping both entries.
+  - E.8 behaviour changes are two: the bill approval hold (`match_exception_required`) and budget vs actual's
+    `commitments: 'included'` with the optional commitment fields. Both are no-ops when no procurement record exists,
+    and E.8's own tests stay green.
+  - `build-personas.e2e.ts` / `build-personas.ts` / `main.tsx` add a second test-only list (`BUILD_PERSONAS_E9`);
+    E.3's swap line is unchanged. If another branch also adds test-only principals, they should join the same way.
+  - The pinned rosters extended (role templates, foundation personas, handler registry, area pin) must take the union
+    of every branch's additions.
+  - `scripts/check-test-principals.mjs` now reads E.9's principals and skips sourcemap `mappings`; keep both when
+    merging another branch's change to it.
+- **Names:** no `Quotation*` names; supplier quotes are `SupplierQuote*` (`sqt_`), not an E.13 record kind.
+- **Not touched:** GPT's branches, `prototype/dev-screen.tsx`, `main`, any accepted or integration branch, VPS, Bingoo
+  POS, Laravel.

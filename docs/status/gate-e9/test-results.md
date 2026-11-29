@@ -5,7 +5,64 @@ Worktree `D:\laragon2\www\propertyos-e9`, branch `feature/gate-e9-procurement-cl
 
 ## Final checkpoint
 
-*(filled in by the final run; see below)*
+### Static checks, Vitest and builds (`pre-final.sh`, HEAD `2137ab8`, 28 Nov; Vitest 20:25:16–20:27:46Z)
+
+| Check | Result |
+|---|---|
+| Typecheck (`npm run typecheck`) | exit 0 |
+| Lint (ESLint, logical CSS, i18n parity) | exit 0; i18n 2 locales × 34 namespaces × 14,312 keys, parity OK |
+| Register (`npm run register:sync`) | 449 rows, 362 screens: **139 BUILT, 108 PARTIAL, 115 PLANNED** |
+| Full Vitest (quiet; PowerOnline True, 93 %; CPU 85 % at the start, agent-3 running) | **2,226 / 2,227**, 99 files, 118 s. The one failure is the known 5-second timeout in `finance.api.test.ts` (Reference 2); run alone with `community.test.ts`: **78 / 78** |
+| Normal build + `node scripts/check-test-principals.mjs` | build exit 0; **0 hits** (backoffice 523 files / 238 maps, customer-web 120 / 37, platform-hq 114 / 34) |
+| Test build (`PROPERTYOS_E2E_PRINCIPALS=1`) + `--expect-present` | build exit 0; present in the backoffice only (E.3's five and E.9's two) |
+
+Earlier pre-final runs that found defects (kept in `test-results-e9/`):
+
+- run 1 (`7e4f3d0`): Vitest 2,223 / 2,226: two known 5-second timeouts (`community.test.ts`, `finance.api.test.ts`)
+  and **one real failure, E9-D7** (E.3's pin `e3qa-flows.api.test.ts`), fixed in `4944bde`;
+- run 2 (`4944bde`): Vitest 2,225 / 2,227 (the same two timeouts), but the normal build's scan **failed** with one
+  hit, **E9-D8**, fixed in `2137ab8`.
+
+After the fix, the test-only principal e2e tests ran alone (lock held by agent-3, so 1 worker): **3 / 3**
+(both hats; budget-and-orders reader; budget reader without procurement).
+
+### Complete browser run (`final.sh`, on the test build of `2137ab8`; HEAD `b973aa6`, docs only since)
+
+Lock `D:\laragon2\www\.e2e-busy` taken atomically by agent-2 at **21:10:25Z** (after agent-3 released it) and released
+by its own trap at **22:43:23Z**. Before the run, both loopbacks (127.0.0.1 and ::1) on 8973–8975 served the built
+`dist` (SHA check: 13 OK, no mismatch; the customer app links to `localhost:8973`).
+
+| Step | Window (UTC, 28 Nov) | Result |
+|---|---|---|
+| Complete Chromium: every e2e spec + the accepted evidence list (gatee0, gatee1, gatee2, gatee7, gatee13, uxb10, intew1, gates3, uxb1, uxb2, cnidem, ints3b, gatebfinal, gated1, e3qa, e3int, gatee8, intew2) + **gatee9**; 3 workers, retries off | 21:10:33–22:32:13 (1.4 h) | **908 / 908 passed, 0 failed, 0 flaky** (82 spec files) |
+| Gate C.2's two video specs (retries off) | 22:32:15–22:33:36 | **2 / 2** |
+| Evidence restore: files rewritten in other gates' folders restored from HEAD | 22:33 | 630 restored; 15 new untracked PNGs (intew2's and the E.8 drawer shots) listed by the run, then deleted, never committed |
+| Firefox + WebKit smoke, 3 workers, retries off | 22:33:40–22:40:35 (6.9 min) | **114 / 114 passed** |
+| Known intermittent `identity.spec.ts:327` (Chromium) `--repeat-each=10` | 22:40:36– | **10 / 10** |
+| Known intermittent `s2a.smoke.spec.ts:52` (WebKit) `--repeat-each=20` | –22:43:21 | **15 / 20** (5 failed at line 48: the listbox still open). Not edited, not suppressed. It passed in the full smoke; E.9 touches neither society staff nor the shared picker |
+
+E.9's and related specs inside the complete run: `e9-procurement.spec.ts` **19 / 19**, `gatee9.evidence.spec.ts`
+**6 / 6**, `e9.smoke.spec.ts` **5 / 5** Firefox + **5 / 5** WebKit; E.8: `e8-payables.spec.ts` 21 / 21,
+`gatee8.evidence.spec.ts` 11 / 11, `e8.smoke.spec.ts` 3 / 3 + 3 / 3; `intew2.evidence.spec.ts` 7 / 7; every E.3 QA
+spec using the test-only principals (`e3qa-*`, `e3qa`/`e3int` evidence) passed, after E9-D7's change to the build swap.
+
+**Power** (`power.ps1`, every step): PowerOnline **True** (AC, 93 %) at 21:10:31Z (start), 22:32:13Z, 22:33:39Z,
+22:40:35Z and 22:43:21Z (end); **0 sleep / resume / standby events** in each check's 1–3 h window. The System log's
+first Modern Standby entry afterwards is at 22:43:51Z, after the lock was released.
+
+**axe** (all `axe-*.json` attachments of the complete run): **2,062 scans, 0 violations** (56,879 rule passes). E.9's
+own: 55 scans in `e9-procurement.spec.ts` (EN and UR at 1440 and 390 px, dark mode at 390 px), 0 violations.
+
+### Screenshots reviewed
+
+`docs/status/gate-e9/screenshots/`: **87 PNGs**, all rewritten by the complete run, every width equal to the one its
+name says (`png-widths.cjs`: 0 mismatches). Opened and checked by eye: the comparison table (scrolled, `e9-05c`), the
+match lines EN and UR (`e9-07d`), the dark match, the held bill in Urdu, Supplier 360's orders, budget vs actual with
+commitments, and the 320 px / 200 % shots of the overview (EN, UR figures), request list and lines, request (UR),
+comparison list (UR) and selection, orders commitments (UR) and list, order header and lines (UR), match card and
+exception (UR), receipt form and its line (UR). Nothing is clipped and nothing scrolls sideways. A reference wider than
+its line wraps only between its segments ("LSP-SB-2026-" / "00008"), as E.8's shared `Ref`/E.13's `RefSegments` rule
+(W2-D1) requires; an amount wraps only between "Rs" and the number, as the shared `WrapMoney` rule allows.
 
 ## Targeted runs (intermediate, during development)
 
@@ -35,8 +92,8 @@ Defects found by these runs and fixed (all in E.9's own code):
 |---|---|
 | `procurement.test.ts` (golden vectors `procurement.vectors.json`: quantities, rounding, document totals, receipts incl. concurrent, progress, three-way match, commitments, lowest, transitions) | 12 / 12 |
 | `procurement.api.test.ts` (§4.2–4.8 negatives, journeys, idempotency, projection, E.13, E.8 seams, money truth) | 39 / 39 |
-| `integration.test.ts` (registry owners, names, test principals, DEV only) | 4 / 4 |
-| developer + roles + contracts suites after the shared-file changes (incl. extended pins) | 541 / 541 (milestone 1) |
+| `integration.test.ts` (registry owners, names, test principals and their build swap, DEV only) | 5 / 5 |
+| developer + roles + contracts suites after the shared-file changes (incl. extended pins) | 541 / 541 (milestone 1); all inside the full run above |
 
 ## Mutation checks
 
