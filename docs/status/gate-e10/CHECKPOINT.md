@@ -29,8 +29,11 @@ base `b9fdffa` (tested code head of `integration/e-wave2`). Ports 8773–8775 (`
 - [x] Pre-final: typecheck 0, lint 0, register 139/107/116, route audit 7/7, normal build 0 test principals, test build.
 - [x] Full Vitest under load: 2208/2212; the seam test pinned DEVELOPER_AREAS (extended, 13a4356); the three known
   timeout-prone suites passed alone (community 61, finance.api 17, rentals.integration 4).
-- [ ] Final under the lock (`wait-final.sh` polls every 2 min; agent 3 held the lock at 20:00Z): quiet full Vitest,
-  complete Chromium + evidence, FF/WK smoke, intermittent repeats.
+- [x] Final head 68a3d3c (key renewal cleanup): typecheck 0, lint 0, normal build 0 test principals, test build;
+  targeted re-check 3/3.
+- [ ] Final under the lock. 28 Nov 22:43Z attempt NOT COUNTED (the laptop slept 22:45Z–09:10Z and the run resumed on
+  battery; the coordinator stopped it). 29 Nov: final.sh re-checks AC before each step, watches AC during each step
+  and refuses a step that spans a standby (rules b, c); ONE waiter (`wait-final.sh`, pid file) armed 09:18Z.
 
 ## Next
 
