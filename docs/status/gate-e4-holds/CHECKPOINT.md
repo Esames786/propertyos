@@ -58,6 +58,14 @@ output: `test-results-e4h/` (git-ignored).
 - Run 2 on e71389e waits for the shared lock (`TAG=final2 sh test-results-e4h/scratch/final-wait.sh`, logs
   `test-results-e4h/final2-*`).
 
+## 29 Nov (~09:20Z)
+
+- The laptop was in Modern Standby from about 22:45Z (28 Nov) to 09:10Z; run 2 never started (lock held by E.10, then
+  battery). No browser run spans the standby.
+- `final.sh` now re-checks AC immediately before each step (Chromium, C.2 videos, smoke, repeats) and records any
+  Kernel-Power standby event during a step (`standby-since.ps1`; such a step is "NOT COUNTED"). One waiter only
+  (`TAG=final2 sh test-results-e4h/scratch/final-wait.sh`), re-armed at 09:18Z; it waits for AC.
+
 ## Next
 
 1. When run 2 is done: record it in test-results.md (RUN2), a 4th full Vitest on a quiet machine (FULL4).
