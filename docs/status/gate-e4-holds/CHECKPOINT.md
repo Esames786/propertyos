@@ -66,6 +66,11 @@ output: `test-results-e4h/` (git-ignored).
   Kernel-Power standby event during a step (`standby-since.ps1`; such a step is "NOT COUNTED"). One waiter only
   (`TAG=final2 sh test-results-e4h/scratch/final-wait.sh`), re-armed at 09:18Z; it waits for AC.
 
+- The battery ran out: the laptop slept from 12:21:59Z to 16:04:50Z (woke on mains). Every waiter attempt in that
+  window ended with exit 4 (on battery, nothing started, no lock taken), so no step overlaps it and nothing is
+  discarded. At 16:05:54Z the attempt got exit 2 (E.10's final run holds the lock from 16:04:59Z); the same single
+  waiter (pid 35596) keeps polling and starts run 2 by itself.
+
 ## Next
 
 1. When run 2 is done: record it in test-results.md (RUN2), a 4th full Vitest on a quiet machine (FULL4).
