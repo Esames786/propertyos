@@ -62,7 +62,14 @@ Worktree `D:\laragon2\www\propertyos-e10`, branch `feature/gate-e10-construction
 | M27 | a figure not above the certified one | validation |
 
 **Browser mutants** (`test-results-e10/scratch/bmut.cjs`; office app rebuilt per mutant, file restored and
-SHA-checked): (filled in when the run ends)
+SHA-checked): **4 / 4 caught**, every file restored.
+
+| Id | Mutant | Caught by |
+|---|---|---|
+| E10-B1 | Publish to buyers enabled in the preview | e2e (CON-005 publish stays disabled) |
+| E10-B2 | a KPI that opens no records | e2e (KPIs open filtered records) |
+| E10-B3 | the Project 360 link shown to a reader PRJ-008 does not serve | e2e (contextual link) |
+| E10-B4 | the drafts group shown to a narrow reader | e2e (narrow reader note and groups) |
 
 ## 4. Run log
 
