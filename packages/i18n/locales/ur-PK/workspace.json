@@ -143,7 +143,10 @@
     "purchase_order.approve": "خریداری کے آرڈر اور ان کی ترامیم منظور کریں",
     "goods_receipt.record": "سامان اور خدمات کی وصولی درج کریں",
     "procurement.match": "سپلائر بلوں کو خریداری کے آرڈرز سے ملائیں",
-    "match_exception.approve": "سہ طرفہ مطابقت کی استثنائیں منظور کریں"
+    "match_exception.approve": "سہ طرفہ مطابقت کی استثنائیں منظور کریں",
+    "construction.manage": "سنگِ میل منصوبے میں ترمیم، پیش رفت رپورٹس اور تعمیراتی اپ ڈیٹس کا مسودہ",
+    "construction.certify": "منصوبے کی ترامیم منظور کرنا اور پیش رفت رپورٹس کی تصدیق",
+    "construction.publication.approve": "تعمیراتی اپ ڈیٹس کو اشاعت کے لیے منظور کرنا"
   },
   "hub": {
     "nav": {
@@ -188,7 +191,10 @@
       "rfq": "کوٹیشن کی درخواست",
       "purchase_order": "خریداری کا آرڈر",
       "goods_receipt": "سامان یا خدمت کی وصولی",
-      "match_exception": "مطابقت کی استثنا"
+      "match_exception": "مطابقت کی استثنا",
+      "milestone": "سنگِ میل",
+      "certification": "پیش رفت رپورٹ",
+      "construction_update": "تعمیراتی اپ ڈیٹ"
     },
     "typesPlural": {
       "lead": "لیڈز",
@@ -219,7 +225,10 @@
       "rfq": "کوٹیشن کی درخواستیں",
       "purchase_order": "خریداری کے آرڈرز",
       "goods_receipt": "سامان اور خدمات کی وصولیاں",
-      "match_exception": "مطابقت کی استثنائیں"
+      "match_exception": "مطابقت کی استثنائیں",
+      "milestone": "سنگِ میل",
+      "certification": "پیش رفت رپورٹس",
+      "construction_update": "تعمیراتی اپ ڈیٹس"
     },
     "today": "آج",
     "sessionNote": "صرف اس سائن اِن کے لیے محفوظ: سائن آؤٹ کرنے یا شناخت بدلنے سے یہ فہرست صاف ہو جاتی ہے۔ جو ریکارڈ آپ اب نہیں کھول سکتے وہ اس سے غائب ہو جاتا ہے۔",
@@ -324,7 +333,10 @@
         "pr_approval": "منظوری کی منتظر خریداری کی درخواست",
         "po_approval": "منظوری کا منتظر خریداری کا آرڈر (ایک وعدہ، خرچ نہیں)",
         "match_exception_approval": "منظوری کی منتظر سہ طرفہ مطابقت کی استثنا",
-        "goods_receipt_due": "خریداری کا آرڈر جس کی وصولی باقی ہے"
+        "goods_receipt_due": "خریداری کا آرڈر جس کی وصولی باقی ہے",
+        "certification_review": "پیش رفت رپورٹ تصدیق کی منتظر ({{progress}} %)",
+        "plan_review": "سنگِ میل منصوبے کی ترمیم {{version}} منظوری کی منتظر",
+        "update_review": "تعمیراتی اپ ڈیٹ جائزے کی منتظر"
       },
       "kindName": {
         "follow_up": "فالو اپس",
@@ -344,7 +356,10 @@
         "pr_approval": "خریداری کی درخواستوں کی منظوریاں",
         "po_approval": "خریداری کے آرڈرز کی منظوریاں",
         "match_exception_approval": "مطابقت کی استثناؤں کی منظوریاں",
-        "goods_receipt_due": "درج کرنے کے لیے وصولیاں"
+        "goods_receipt_due": "درج کرنے کے لیے وصولیاں",
+        "certification_review": "تصدیقات",
+        "plan_review": "منصوبے کی ترامیم",
+        "update_review": "اپ ڈیٹ جائزے"
       },
       "action": {
         "follow_up": "فالو اپ درج کریں",
@@ -364,7 +379,10 @@
         "pr_approval": "درخواست دیکھیں",
         "po_approval": "آرڈر دیکھیں",
         "match_exception_approval": "استثنا دیکھیں",
-        "goods_receipt_due": "وصولی درج کریں"
+        "goods_receipt_due": "وصولی درج کریں",
+        "certification_review": "ثبوت دیکھیں",
+        "plan_review": "ترمیم دیکھیں",
+        "update_review": "اپ ڈیٹ دیکھیں"
       },
       "approvalItem": "{{label}}",
       "due": "مقررہ وقت {{when}}",
@@ -416,7 +434,8 @@
         "documents": "دستاویزات",
         "templates": "ٹیمپلیٹس اور پالیسیاں",
         "payables": "واجب الادا رقوم اور اخراجات",
-        "procurement": "پروکیورمنٹ"
+        "procurement": "پروکیورمنٹ",
+        "construction": "تعمیرات"
       },
       "you": "آپ",
       "more": "پرانی سرگرمی دکھائیں",
@@ -442,7 +461,10 @@
         "purchaseRequest": "خریداری کی درخواست",
         "purchaseOrder": "خریداری کا آرڈر",
         "suppliers": "مدعو سپلائرز",
-        "receipts": "سامان اور خدمات کی وصولیاں"
+        "receipts": "سامان اور خدمات کی وصولیاں",
+        "progressReports": "پیش رفت رپورٹس",
+        "constructionUpdates": "تعمیراتی اپ ڈیٹس",
+        "milestone": "سنگِ میل"
       },
       "documents_one": "دستاویزات ({{count}})",
       "documents_other": "دستاویزات ({{count}})",

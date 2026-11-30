@@ -1,4 +1,7 @@
 import { CRM_TOUR, GLOBAL_TOUR, GuidedTourProvider, LAB_TOUR, SOCIETY_TOUR } from '@repo/ui/onboarding';
+// ---- Gate E.10 (candidate) ----
+import { CONSTRUCTION_TOUR } from '@repo/ui/onboarding';
+// ---- end Gate E.10 ----
 import { NavigationProvider } from '@repo/ui';
 import { useCallback } from 'react';
 import { Outlet, ScrollRestoration, useHref, useLocation, useNavigate } from 'react-router';
@@ -7,7 +10,7 @@ import { TOUR_LINKS } from '../nav.config';
 import { PROC_TOUR } from '../pages/developer/procurement/tour';
 // ---- end Gate E.9 ----
 
-const TOURS = [GLOBAL_TOUR, CRM_TOUR, LAB_TOUR, SOCIETY_TOUR, PROC_TOUR /* Gate E.9 (candidate): PROC-TOUR-001, procurement people only */];
+const TOURS = [GLOBAL_TOUR, CRM_TOUR, LAB_TOUR, SOCIETY_TOUR, PROC_TOUR /* Gate E.9 (candidate): PROC-TOUR-001, procurement people only */, /* Gate E.10 (candidate): replayable, never offered automatically */ CONSTRUCTION_TOUR];
 
 /** A society's staff are welcomed with the building manager's tour (GUIDE-008); everyone else with the essentials. */
 const welcomeTourFor = (personaId: string) => (SOCIETY_TOUR.applicablePersonas.includes(personaId) ? SOCIETY_TOUR.id : GLOBAL_TOUR.id);

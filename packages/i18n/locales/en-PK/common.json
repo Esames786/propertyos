@@ -318,7 +318,10 @@
     "procurement_officer": "Procurement officer",
     "procurement_approver": "Procurement approver",
     "storekeeper": "Storekeeper",
-    "invoice_matcher": "Invoice matching clerk"
+    "invoice_matcher": "Invoice matching clerk",
+    "site_engineer": "Site engineer",
+    "certifying_engineer": "Certifying engineer",
+    "communications_reviewer": "Communications reviewer"
   },
   "stepper": {
     "stepOf": "Step {{n}} of {{total}}",

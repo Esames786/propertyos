@@ -21,6 +21,10 @@ export interface Persona {
     | 'lsp_storekeeper'
     | 'lsp_invoice_matcher'
     // ---- end Gate E.9 ----
+    /** Gate E.10 (candidate; owner decision E-06, provisional): the construction maker (Heights only) and its two checkers. */
+    | 'lsp_site_engineer'
+    | 'lsp_certifying_engineer'
+    | 'lsp_comms_reviewer'
     | 'resident'
     | 'facility_manager'
     | 'society_admin'

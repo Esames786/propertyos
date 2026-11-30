@@ -318,7 +318,10 @@
     "procurement_officer": "پروکیورمنٹ آفیسر",
     "procurement_approver": "پروکیورمنٹ منظور کنندہ",
     "storekeeper": "اسٹور کیپر",
-    "invoice_matcher": "بل ملانے والا کلرک"
+    "invoice_matcher": "بل ملانے والا کلرک",
+    "site_engineer": "سائٹ انجینئر",
+    "certifying_engineer": "تصدیقی انجینئر",
+    "communications_reviewer": "کمیونیکیشن ریویوئر"
   },
   "stepper": {
     "stepOf": "{{total}} میں سے مرحلہ {{n}}",

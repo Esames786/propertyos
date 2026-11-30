@@ -13,6 +13,9 @@ import { PRICING_HANDLERS } from './pricing/handlers';
 // ---- Gate E.9 (candidate) ----
 import { PROCUREMENT_HANDLERS } from './procurement/handlers';
 // ---- end Gate E.9 ----
+// ---- Gate E.10 (candidate) ----
+import { CONSTRUCTION_HANDLERS } from './construction/handlers';
+// ---- end Gate E.10 ----
 
 /**
  * Wave 1 integration (Issue #25): the mock API of the four Wave 1 slices goes through E.0's one registration
@@ -36,6 +39,9 @@ describe('Wave 1 handler registry', () => {
       // ---- Gate E.9 (candidate) ----
       PROCUREMENT_HANDLERS,
       // ---- end Gate E.9 ----
+      // ---- Gate E.10 (candidate) ----
+      CONSTRUCTION_HANDLERS,
+      // ---- end Gate E.10 ----
     ]);
     expect(DEVELOPER_HANDLERS).toEqual([...DEVELOPER_CORE_HANDLERS, ...DEVELOPER_AREA_HANDLERS.flat()]);
     for (const h of DEVELOPER_HANDLERS) expect(HANDLERS.filter((x) => x === h), key(h)).toHaveLength(1);
@@ -57,8 +63,10 @@ describe('Wave 1 handler registry', () => {
 
 describe('Wave 1 record registry (E.13 with E.1, E.2 and E.7)', () => {
   it('every kind of record has exactly one provider, so the order of the list never decides anything', () => {
-    const samples = ['opp_0013', 'vst_001', 'stg_lh_a03', 'gla_lsp_c1000', 'jnl_lsp_0001', 'unt_lh_a_0101', 'prj_heights', 'led_0004', 'pty_0012', 'inv_0001', 'doc_lsp_0001', 'dtp_lsp_001', 'lse_rb_0001'];
+    const samples = ['opp_0013', 'vst_001', 'stg_lh_a03', 'gla_lsp_c1000', 'jnl_lsp_0001', 'unt_lh_a_0101', 'prj_heights', 'led_0004', 'pty_0012', 'inv_0001', 'doc_lsp_0001', 'dtp_lsp_001', 'lse_rb_0001', /* Gate E.10 (candidate) */ 'cms_lh_structure', 'cmc_lsp_0001', 'cup_lsp_0001', 'cup_n0001'];
     for (const id of samples) expect(PROVIDERS.filter((p) => p.owns(id)).map((p) => p.type), id).toHaveLength(1);
-    for (const type of ['opportunity', 'visit', 'storage', 'account', 'journal'] as const) expect(PROVIDERS.filter((p) => p.type === type), type).toHaveLength(1);
+    for (const type of ['opportunity', 'visit', 'storage', 'account', 'journal', /* Gate E.10 (candidate) */ 'milestone', 'certification', 'construction_update'] as const) expect(PROVIDERS.filter((p) => p.type === type), type).toHaveLength(1);
+    // Gate E.10 (candidate): media (`cmd_`) have no address of their own and no provider.
+    expect(PROVIDERS.filter((p) => p.owns('cmd_n0001'))).toHaveLength(0);
   });
 });

@@ -1,6 +1,9 @@
 import { decideTarget, MODULE_KEYS, type AccessDecision, type AccessTarget, type EffectiveAccess, type ModuleKey, type SuspensionClass } from '@repo/contracts';
 import { findScreenByRegisterRoute } from '@repo/contracts/screens';
 import { ArrowRightLeft, BadgeCheck, Banknote, BarChart3, Briefcase, Building, Building2, Calculator, CalendarClock, Car, ClipboardCheck, Compass, Contact, DatabaseZap, DoorOpen, FileText, FlaskConical, HandCoins, Coins, Home, KeyRound, Landmark, Megaphone, MessagesSquare, MonitorSmartphone, ReceiptText, Scale, Settings2, ShieldCheck, ShoppingCart, Smartphone, Users, UsersRound, Vote, Wallet, Wrench } from 'lucide-react';
+// ---- Gate E.10 (candidate) ----
+import { HardHat } from 'lucide-react';
+// ---- end Gate E.10 ----
 import { LIVE, PLANNED } from '../shell/QuickCreateMenu';
 import type { NavItem } from '../shell/types';
 
@@ -45,6 +48,11 @@ export const TENANT_NAV: NavItem[] = [
   { id: 'suppliers', labelKey: 'nav:items.suppliers', href: '/backoffice/sup/suppliers-list', icon: ReceiptText, anyOf: ['supplier.manage', 'supplier_bill.approve', 'supplier_payment.approve'], module: 'payables', group: 'workspace', suspension: 'history_read' },
   { id: 'expenses', labelKey: 'nav:items.expenses', href: '/backoffice/exp/expenses-list', icon: Wallet, permission: 'expense.view', module: 'payables', group: 'workspace', suspension: 'history_read' },
   // ---- end Gate E.8 ----
+  // ---- Gate E.10 (candidate): construction, offered to holders of the new construction permissions only, so no
+  // existing person's menu changes (existing construction.view holders reach the area from Project 360, the
+  // dashboard's site report and links). No `match`, as for E.0 and E.8. ----
+  { id: 'construction', labelKey: 'nav:items.construction', href: '/backoffice/con/construction-dashboard', icon: HardHat, anyOf: ['construction.manage', 'construction.certify', 'construction.publication.approve'], module: 'construction', group: 'workspace', suspension: 'history_read' },
+  // ---- end Gate E.10 ----
   { id: 'procurement', labelKey: 'nav:items.procurement', href: '/backoffice/proc/procurement-overview', icon: ShoppingCart, permission: 'procurement.view', match: '/backoffice/proc', group: 'operations' },
   { id: 'hr', labelKey: 'nav:items.hr', href: '/backoffice/hr/hr-dashboard', icon: UsersRound, permission: 'hr.view', match: '/backoffice/hr', group: 'operations' },
   // Gate S.2a (society HR add-on): the roster and attendance are open to supervisors who record

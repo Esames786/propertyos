@@ -12,6 +12,9 @@ import { routes as payablesRoutes } from '../pages/developer/payables/routes';
 // ---- Gate E.9 (candidate) ----
 import { routes as procurementRoutes } from '../pages/developer/procurement/routes';
 // ---- end Gate E.9 ----
+// ---- Gate E.10 (candidate) ----
+import { routes as constructionRoutes } from '../pages/developer/construction/routes';
+// ---- end Gate E.10 ----
 
 /**
  * Gate E.0 deliverable 6: the one place Gate E areas register their screens (plan §7.4: "E.0 adds one
@@ -59,6 +62,9 @@ export const DEVELOPER_AREAS: readonly DeveloperArea[] = [
   // ---- Gate E.9 (candidate) ----
   { area: 'procurement', routes: procurementRoutes }, // E.9: PROC-001…008 (DEV edition only)
   // ---- end Gate E.9 ----
+  // ---- Gate E.10 (candidate) ----
+  { area: 'construction', routes: constructionRoutes }, // E.10: PRJ-008, CON-001…006 (DEV edition only)
+  // ---- end Gate E.10 ----
 ];
 
 /** Every registered Gate E route, spread into the backoffice shell by `routes.tsx`. */

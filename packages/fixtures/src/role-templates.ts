@@ -217,6 +217,21 @@ const GATE_E8_EXTRA: Readonly<Record<string, readonly Permission[]>> = {
 };
 const withGateE8 = (roles: readonly TenantRoleTemplate[]): TenantRoleTemplate[] => roles.map((r) => (GATE_E8_EXTRA[r.id] ? { ...r, permissions: [...r.permissions, ...GATE_E8_EXTRA[r.id]!] } : r));
 // ---- end Gate E.8 ----
+// ---- Gate E.10 (candidate): construction (owner decisions E-06/E-07, provisional; conservative defaults; listed in
+// docs/status/gate-e10/GATE_E10_REPORT.md). No starter set changes and no existing role or person gains anything.
+// Three new fictional Larkspur roles, each held by one new fictional person, split every construction pair:
+// - the site engineer (Larkspur Heights only) drafts plan revisions, progress reports with an evidence document
+//   and construction updates (the maker);
+// - the certifying engineer approves plan revisions and certifies progress reports (a checker, never the maker);
+// - the communications reviewer approves updates for publication or returns them (a checker, never the author).
+// Publishing to buyers stays off for everyone (E-21). Each also reads documents (the evidence) and projects.
+const CONSTRUCTION_BASE: readonly Permission[] = ['project.context.use', 'project.view', 'construction.view', 'document.view'];
+const GATE_E10_ROLES = (): readonly TenantRoleTemplate[] => [
+  larkspurRole('site_engineer', 'common:roles.site_engineer', [...CONSTRUCTION_BASE, 'document.upload', 'construction.manage'], 'lsp_site_engineer'),
+  larkspurRole('certifying_engineer', 'common:roles.certifying_engineer', [...CONSTRUCTION_BASE, 'construction.certify'], 'lsp_certifying_engineer'),
+  larkspurRole('communications_reviewer', 'common:roles.communications_reviewer', [...CONSTRUCTION_BASE, 'construction.publication.approve'], 'lsp_comms_reviewer'),
+];
+// ---- end Gate E.10 ----
 
 /**
  * Gate E.0: Larkspur's own developer-ERP roles (Wave 1 maker-checker pairs).
@@ -265,6 +280,9 @@ export const LARKSPUR_ERP_ROLES: readonly TenantRoleTemplate[] = withGateE8([
   // Matches supplier bills (E.8, read only) to orders and their receipts, and raises match exceptions.
   larkspurRole('invoice_matcher', 'common:roles.invoice_matcher', ['project.context.use', 'procurement.view', 'procurement.match', 'supplier.view'], 'lsp_invoice_matcher'),
   // ---- end Gate E.9 ----
+  // ---- Gate E.10 (candidate): the construction maker and its two checkers ----
+  ...GATE_E10_ROLES(),
+  // ---- end Gate E.10 ----
 ]);
 
 const TENANT_ROLES: Readonly<Record<string, readonly TenantRoleTemplate[]>> = {

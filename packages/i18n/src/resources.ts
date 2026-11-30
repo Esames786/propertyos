@@ -77,6 +77,10 @@ import urPayables from '../locales/ur-PK/payables.json';
 import enProcurement from '../locales/en-PK/procurement.json';
 import urProcurement from '../locales/ur-PK/procurement.json';
 // ---- end Gate E.9 ----
+// ---- Gate E.10 (candidate) ----
+import enConstruction from '../locales/en-PK/construction.json';
+import urConstruction from '../locales/ur-PK/construction.json';
+// ---- end Gate E.10 ----
 
 export const NAMESPACES = [
   'common',
@@ -126,6 +130,7 @@ export const NAMESPACES = [
   // ---- end Gate E.3 ----
   'payables', // Gate E.8 (integration candidate): suppliers, payables and expenses (developer ERP)
   'procurement', // Gate E.9 (candidate): purchase requests, RFQs, supplier quotes, purchase orders and receipts
+  'construction', // Gate E.10 (candidate): milestones, certification and construction updates (developer ERP)
 ] as const;
 
 export type Namespace = (typeof NAMESPACES)[number];
@@ -167,6 +172,7 @@ const en = {
   // ---- end Gate E.3 ----
   payables: enPayables, // Gate E.8 (integration candidate)
   procurement: enProcurement, // Gate E.9 (candidate)
+  construction: enConstruction, // Gate E.10 (candidate)
 };
 
 const ur: typeof en = {
@@ -206,6 +212,7 @@ const ur: typeof en = {
   // ---- end Gate E.3 ----
   payables: urPayables, // Gate E.8 (integration candidate)
   procurement: urProcurement, // Gate E.9 (candidate)
+  construction: urConstruction, // Gate E.10 (candidate)
 };
 
 export const resources = { 'en-PK': en, 'ur-PK': ur };

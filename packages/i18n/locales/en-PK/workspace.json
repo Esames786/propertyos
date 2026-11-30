@@ -143,7 +143,10 @@
     "purchase_order.approve": "Approve purchase orders and their amendments",
     "goods_receipt.record": "Record goods and service receipts",
     "procurement.match": "Match supplier bills to purchase orders",
-    "match_exception.approve": "Approve three-way match exceptions"
+    "match_exception.approve": "Approve three-way match exceptions",
+    "construction.manage": "Draft milestone plan revisions, progress reports and construction updates",
+    "construction.certify": "Approve plan revisions and certify progress reports",
+    "construction.publication.approve": "Approve construction updates for publication"
   },
   "hub": {
     "nav": {
@@ -188,7 +191,10 @@
       "rfq": "Request for quotation",
       "purchase_order": "Purchase order",
       "goods_receipt": "Goods or service receipt",
-      "match_exception": "Match exception"
+      "match_exception": "Match exception",
+      "milestone": "Milestone",
+      "certification": "Progress report",
+      "construction_update": "Construction update"
     },
     "typesPlural": {
       "lead": "Leads",
@@ -219,7 +225,10 @@
       "rfq": "Requests for quotation",
       "purchase_order": "Purchase orders",
       "goods_receipt": "Goods and service receipts",
-      "match_exception": "Match exceptions"
+      "match_exception": "Match exceptions",
+      "milestone": "Milestones",
+      "certification": "Progress reports",
+      "construction_update": "Construction updates"
     },
     "today": "Today",
     "sessionNote": "Kept for this sign-in only: signing out or switching identity clears this list. A record you can no longer open disappears from it.",
@@ -324,7 +333,10 @@
         "pr_approval": "Purchase request waiting for approval",
         "po_approval": "Purchase order waiting for approval (a commitment, not an expense)",
         "match_exception_approval": "Three-way match exception waiting for approval",
-        "goods_receipt_due": "Purchase order still to receive"
+        "goods_receipt_due": "Purchase order still to receive",
+        "certification_review": "Progress report waiting for certification ({{progress}} %)",
+        "plan_review": "Milestone plan revision {{version}} waiting for approval",
+        "update_review": "Construction update waiting for review"
       },
       "kindName": {
         "follow_up": "Follow-ups",
@@ -344,7 +356,10 @@
         "pr_approval": "Purchase request approvals",
         "po_approval": "Purchase order approvals",
         "match_exception_approval": "Match exception approvals",
-        "goods_receipt_due": "Receipts to record"
+        "goods_receipt_due": "Receipts to record",
+        "certification_review": "Certifications",
+        "plan_review": "Plan revisions",
+        "update_review": "Update reviews"
       },
       "action": {
         "follow_up": "Log follow-up",
@@ -364,7 +379,10 @@
         "pr_approval": "Review request",
         "po_approval": "Review order",
         "match_exception_approval": "Review exception",
-        "goods_receipt_due": "Record receipt"
+        "goods_receipt_due": "Record receipt",
+        "certification_review": "Review evidence",
+        "plan_review": "Review revision",
+        "update_review": "Review update"
       },
       "approvalItem": "{{label}}",
       "due": "Due {{when}}",
@@ -416,7 +434,8 @@
         "documents": "Documents",
         "templates": "Templates and policies",
         "payables": "Payables and expenses",
-        "procurement": "Procurement"
+        "procurement": "Procurement",
+        "construction": "Construction"
       },
       "you": "You",
       "more": "Show older activity",
@@ -442,7 +461,10 @@
         "purchaseRequest": "Purchase request",
         "purchaseOrder": "Purchase order",
         "suppliers": "Invited suppliers",
-        "receipts": "Goods and service receipts"
+        "receipts": "Goods and service receipts",
+        "progressReports": "Progress reports",
+        "constructionUpdates": "Construction updates",
+        "milestone": "Milestone"
       },
       "documents_one": "Documents ({{count}})",
       "documents_other": "Documents ({{count}})",

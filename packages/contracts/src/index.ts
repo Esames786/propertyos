@@ -42,3 +42,6 @@ export * from './payables'; // E.8: suppliers, payables and expenses
 // ---- Gate E.9 (candidate) ----
 export * from './procurement'; // E.9: purchase requests, RFQs, supplier quotes, purchase orders, receipts and the three-way match
 // ---- end Gate E.9 ----
+// ---- Gate E.10 (candidate) ----
+export * from './construction'; // E.10: milestones, certification, construction updates (publication off, E-21)
+// ---- end Gate E.10 ----

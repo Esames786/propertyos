@@ -89,8 +89,16 @@ describe('one canonical set across the base, E.3 and E.8', () => {
     const text = source('apps/backoffice/src/prototype/routes.developer.tsx');
     const block = text.slice(text.indexOf('export const DEVELOPER_AREAS'), text.indexOf('export const DEVELOPER_ROUTES'));
     const areas = [...block.matchAll(/\{ area: '([a-z]+)'/g)].map((m) => m[1]);
-    expect(areas).toEqual(['crm', 'projects', 'inventory', 'ledger', 'workspace', 'documents', 'pricing', 'payables', /* Gate E.9 (candidate): */ 'procurement']);
+    expect(areas).toEqual(['crm', 'projects', 'inventory', 'ledger', 'workspace', 'documents', 'pricing', 'payables', /* Gate E.9 (candidate): */ 'procurement', /* Gate E.10 (candidate) */ 'construction']);
   });
+
+  // ---- Gate E.10 (candidate): construction stays DEV-only, as E.8 (edition licensing is an open owner decision). ----
+  it('E.10 stays DEV-only: no construction screen declares another edition (DevScreen serves DEV by default)', () => {
+    const routes = source('apps/backoffice/src/pages/developer/construction/routes.tsx');
+    expect(routes).toContain('<DevScreen');
+    expect(routes).not.toMatch(/edition=/);
+  });
+  // ---- end Gate E.10 ----
 
   it('E.8 stays DEV-only: no payables screen declares another edition (DevScreen serves DEV by default)', () => {
     const routes = source('apps/backoffice/src/pages/developer/payables/routes.tsx');

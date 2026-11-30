@@ -11,6 +11,9 @@ import { PAYABLES_ACTIVITY_SOURCE } from '../payables/records';
 // ---- Gate E.9 (candidate) ----
 import { PROCUREMENT_ACTIVITY_SOURCE } from '../procurement/records';
 // ---- end Gate E.9 ----
+// ---- Gate E.10 (candidate) ----
+import { CONSTRUCTION_ACTIVITY_SOURCE } from '../construction/records';
+// ---- end Gate E.10 ----
 
 /**
  * Gate E.13 recent activity (HOME-005), projected by the reader's scope before it is serialised
@@ -74,6 +77,9 @@ const SOURCES: readonly Source[] = [
   // Each procurement record's own history, projected by the reader's scope (an order's bill events by E.8's rule).
   PROCUREMENT_ACTIVITY_SOURCE,
   // ---- end Gate E.9 ----
+  // ---- Gate E.10 (candidate): each construction record's own history, projected by the reader's scope. ----
+  CONSTRUCTION_ACTIVITY_SOURCE,
+  // ---- end Gate E.10 ----
 ];
 
 export function activityFor(ctx: HandlerContext, range: ActivityRange, group: ActivityGroup | 'all', who: 'all' | 'mine'): { items: ActivityItem[]; groups: ActivityGroup[] } {

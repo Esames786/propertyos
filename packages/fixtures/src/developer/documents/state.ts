@@ -87,6 +87,15 @@ export function documentsState(ctx: HandlerContext): DocumentsState {
   return state;
 }
 
+// ---- Gate E.10 (candidate): an extension of this module, labelled. The construction area checks a progress
+// report's evidence document on its refusal paths too; `documentsState` stores the section on a first read, so a
+// refusal there would change the demo store. This read stores nothing (the stored state, else the same seed). ----
+export function documentsStateForRead(ctx: Pick<HandlerContext, 'demo' | 'tenantId'>): DocumentsState {
+  const stored = ctx.demo.peekSection<DocumentsState>(DOC_SECTION);
+  return stored && stored.version === DOC_STATE_VERSION ? stored : seeded(ctx.tenantId ?? '');
+}
+// ---- end Gate E.10 ----
+
 export const nextDocRef = (s: DocumentsState) => {
   s.counter += 1;
   return `DOC-${s.code}-${String(s.counter).padStart(4, '0')}`;

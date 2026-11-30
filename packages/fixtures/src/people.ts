@@ -146,6 +146,13 @@ export const PERSONAS: readonly Persona[] = [
   { id: 'lsp_storekeeper', tenantId: TENANT.id, principalId: 'usr_lsp_0042', app: 'backoffice', displayName: 'Yasir Nawaz', email: 'yasir.nawaz@example.com', ...holds(TENANT.id, 'storekeeper'), projectScope: ['prj_heights'] },
   { id: 'lsp_invoice_matcher', tenantId: TENANT.id, principalId: 'usr_lsp_0043', app: 'backoffice', displayName: 'Sobia Hanif', email: 'sobia.hanif@example.com', ...holds(TENANT.id, 'invoice_matcher'), projectScope: 'all' },
   // ---- end Gate E.9 ----
+  // ---- Gate E.10 (candidate; owner decision E-06, provisional): three fictional construction people. The site
+  // engineer works Larkspur Heights only (he never sees Larkspur Gardens); the certifying engineer and the
+  // communications reviewer check every project. Each holds one new Larkspur role (role-templates.ts). ----
+  { id: 'lsp_site_engineer', tenantId: TENANT.id, principalId: 'usr_lsp_0030', app: 'backoffice', displayName: 'Adeel Shafiq', email: 'adeel.shafiq@example.com', ...holds(TENANT.id, 'site_engineer'), projectScope: ['prj_heights'] },
+  { id: 'lsp_certifying_engineer', tenantId: TENANT.id, principalId: 'usr_lsp_0031', app: 'backoffice', displayName: 'Rabia Siddiq', email: 'rabia.siddiq@example.com', ...holds(TENANT.id, 'certifying_engineer'), projectScope: 'all' },
+  { id: 'lsp_comms_reviewer', tenantId: TENANT.id, principalId: 'usr_lsp_0032', app: 'backoffice', displayName: 'Kamil Hashmi', email: 'kamil.hashmi@example.com', ...holds(TENANT.id, 'communications_reviewer'), projectScope: 'all' },
+  // ---- end Gate E.10 ----
   {
     id: 'resident',
     tenantId: TENANT.id,

@@ -25,9 +25,11 @@ const NEW_PERSONAS = ['lsp_sales_manager', 'lsp_project_manager', 'lsp_accounts'
   // ---- Gate E.9 (candidate; E-06, provisional): procurement's officer, approver, storekeeper and matcher ----
   'lsp_procurement_officer', 'lsp_procurement_approver', 'lsp_storekeeper', 'lsp_invoice_matcher',
   // ---- end Gate E.9 ----
+  // Gate E.10 (candidate; E-06, provisional): the construction maker (Heights only) and its two checkers.
+  'lsp_site_engineer', 'lsp_certifying_engineer', 'lsp_comms_reviewer',
 ];
 /** The records clerk keeps one project's records only (E.13's project-limited document reader); E.8's budget holder one site's. */
-const SCOPE_OF: Record<string, 'all' | string[]> = { lsp_records_clerk: ['prj_heights'], lsp_budget_holder: ['prj_heights'], /* Gate E.9 (candidate): */ lsp_storekeeper: ['prj_heights'] };
+const SCOPE_OF: Record<string, 'all' | string[]> = { lsp_records_clerk: ['prj_heights'], lsp_budget_holder: ['prj_heights'], /* Gate E.9 (candidate): */ lsp_storekeeper: ['prj_heights'], /* Gate E.10 (candidate) */ lsp_site_engineer: ['prj_heights'] };
 /** Gate E.8 (integration candidate; E-07, provisional): the payables maker-checker pairs, checked with E.0's own. */
 const E8_PAIRS = [
   { subject: 'supplier_bill', maker: 'supplier.manage', checker: 'supplier_bill.approve' },
@@ -45,6 +47,13 @@ const E9_PAIRS = [
   { subject: 'invoice_match', maker: 'procurement.manage', checker: 'procurement.match' },
 ];
 // ---- end Gate E.9 ----
+// ---- Gate E.10 (candidate; E-07, provisional): the construction maker-checker pairs (a plan revision is approved
+// and a progress report certified with construction.certify; an update approved for publication apart). ----
+const E10_PAIRS = [
+  { subject: 'milestone_certification', maker: 'construction.manage', checker: 'construction.certify' },
+  { subject: 'publication', maker: 'construction.manage', checker: 'construction.publication.approve' },
+];
+// ---- end Gate E.10 ----
 const L = datasetFor('tnt_larkspur')!;
 const heightsLead = L.leads.find((l) => l.projectId === 'prj_heights')!;
 const NEVER_LEAD = 'led_never_issued_e0';
@@ -107,7 +116,7 @@ describe('permissions and personas (E-06, E-07)', () => {
   });
 
   it('every maker-checker pair is split: nobody holds both sides, and each side has a holder at Larkspur', () => {
-    for (const pair of [...table.pairs, ...E8_PAIRS, ...E9_PAIRS /* Gate E.9 (candidate) */]) {
+    for (const pair of [...table.pairs, ...E8_PAIRS, ...E9_PAIRS /* Gate E.9 (candidate) */, /* Gate E.10 (candidate) */ ...E10_PAIRS]) {
       for (const p of ALL_PERSONAS) expect(p.permissions.includes(pair.maker as never) && p.permissions.includes(pair.checker as never), `${pair.subject} ${p.id}`).toBe(false);
       const larkspur = PERSONAS.filter((p) => p.tenantId === 'tnt_larkspur');
       expect(larkspur.some((p) => p.permissions.includes(pair.maker as never)), pair.subject).toBe(true);

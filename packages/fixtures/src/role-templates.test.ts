@@ -43,6 +43,10 @@ describe('tenant roles', () => {
       ['storekeeper', ['lsp_storekeeper']],
       ['invoice_matcher', ['lsp_invoice_matcher']],
       // ---- end Gate E.9 ----
+      // Gate E.10 (candidate; owner decision E-06, provisional): the construction maker and its two checkers.
+      ['site_engineer', ['lsp_site_engineer']],
+      ['certifying_engineer', ['lsp_certifying_engineer']],
+      ['communications_reviewer', ['lsp_comms_reviewer']],
     ]);
     expect(rolesOf('tnt_alnoor', 'association').find((r) => r.id === 'accounts_officer')).toMatchObject({ starter: null, holders: ['alnoor_accounts'] });
     // Posting is finance's (owner decision, C.1 review): the building manager no longer holds it.

@@ -5,6 +5,10 @@ import { Loading } from '../../society/kit';
 import { LinkButton } from '../../society/hr/hkit';
 import { RelatedRecords } from '../workspace/RelatedRecords';
 import { AreaNav, BucketBar, PRJ, ProvisionalNote, SeedNote, StateBadge, unbroken, useEventText, useInvFormat } from './pkit';
+// ---- Gate E.10 (candidate) ----
+import { useSession as useE10Session } from '@repo/ui';
+import { HardHat } from 'lucide-react';
+// ---- end Gate E.10 ----
 
 /**
  * PRJ-002 Project 360: one project in fifteen register tabs. Overview, Units, Leads, Documents and
@@ -49,6 +53,9 @@ export default function Project360Page() {
         }
       />
       <AreaNav current="projects" />
+      {/* ---- Gate E.10 (candidate): a contextual link to the project's construction overview (PRJ-008) ---- */}
+      {!d.setup && <ConstructionOverviewLink projectId={p.id} />}
+      {/* ---- end Gate E.10 ---- */}
       <UrlTabs label={t('projects:tabs.label')} items={d.tabs.map((tab) => ({ id: tab.id, label: t(`projects:tabs.${tab.id}`) }))}>
         {(id) => <TabBody d={d} tab={d.tabs.find((x) => x.id === id)!} />}
       </UrlTabs>
@@ -320,3 +327,20 @@ function Activity({ d }: { d: Project360 }) {
     </Panel>
   );
 }
+
+// ---- Gate E.10 (candidate): PRJ-008's entry from Project 360, shown only to a reader PRJ-008 serves (projects +
+// project.view, its register permission); the overview itself checks the construction module for the site. ----
+function ConstructionOverviewLink({ projectId }: { projectId: string }) {
+  const { t } = useT();
+  const { allows } = useE10Session();
+  if (!allows({ module: 'projects', permission: 'project.view', suspension: 'history_read' })) return null;
+  return (
+    <p className="text-sm" data-testid="p360-construction-link">
+      <Link href={`/backoffice/prj/project-construction-overview?record=${projectId}`}>
+        <HardHat aria-hidden className="me-1.5 inline size-4 align-text-bottom" />
+        {t('construction:overview.fromProject360')}
+      </Link>
+    </p>
+  );
+}
+// ---- end Gate E.10 ----

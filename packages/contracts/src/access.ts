@@ -410,6 +410,12 @@ export const PERMISSION_MODULE: Partial<Record<Permission, ModuleKey>> = {
   'procurement.match': 'procurement',
   'match_exception.approve': 'procurement',
   // ---- end Gate E.9 ----
+  // ---- Gate E.10 (candidate) ----
+  // Construction (owner decision E-07, provisional): every E.10 permission is the construction module's (site-scoped).
+  'construction.manage': 'construction',
+  'construction.certify': 'construction',
+  'construction.publication.approve': 'construction',
+  // ---- end Gate E.10 ----
 };
 
 /** Something the UI offers (a menu item, action, tour step, link): its module and permission. */
