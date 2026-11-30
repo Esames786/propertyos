@@ -152,12 +152,12 @@ for (const locale of ['en-PK', 'ur-PK'] as Locale[]) {
       await expect(page.getByTestId('portal-construction-page')).toBeVisible();
       const tag = scale === 2 ? '200pct-320' : '320';
       found[tag] = { layoutProblems: await layoutProblems(page), sideways: await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth) };
-      await shot(page, `int-ew3-portal-012-${tag}-${l}`);
+      await shot(page, `int-ew3-portal-012-a-${tag}-${l}`);
       // The milestone list, then the updates with their "Milestone: …" chips (where the clipping is).
       await page.locator('#milestones-title').evaluate((el) => window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY - 90));
-      await shot(page, `int-ew3-portal-012-${tag}-b-${l}`);
+      await shot(page, `int-ew3-portal-012-b-${tag}-${l}`);
       await page.getByTestId('construction-updates').evaluate((el) => window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY - 90));
-      await shot(page, `int-ew3-portal-012-${tag}-c-${l}`);
+      await shot(page, `int-ew3-portal-012-c-${tag}-${l}`);
       await ctx.close();
     }
     // Recorded for PORTAL_012_320_CLIPPING.md; deliberately not asserted (the clipping is open and tracked).

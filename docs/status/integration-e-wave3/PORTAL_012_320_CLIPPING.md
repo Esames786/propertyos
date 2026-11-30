@@ -50,8 +50,8 @@ rewritten by every run of that spec):
 
 So on this build the clipping shows with 200 % text at 320 px (E.10 measured it at 320 px on its own build; the
 milestone chip widths are the same). Viewport shots, each EN and UR, in `screenshots/`:
-`int-ew3-portal-012-320-*.png` and `int-ew3-portal-012-200pct-320-*.png` (the top of the page), `…-b-*.png` (the
-milestone list), `…-c-*.png` (the updates and their chips).
+`int-ew3-portal-012-a-*.png` (the top of the page), `int-ew3-portal-012-b-*.png` (the
+milestone list), `int-ew3-portal-012-c-*.png` (the updates and their chips), each at `320` and `200pct-320`.
 
 ## 4. Scope of a fix (bounded) and proposed branch
 
