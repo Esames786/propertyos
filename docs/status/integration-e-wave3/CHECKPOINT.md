@@ -4,7 +4,7 @@ Integration agent (alone this wave). Worktree `D:\laragon2\www\propertyos-int-e-
 from `integration/e-wave2@65b8bd4` (tested code `b9fdffa` + one docs commit). Ports 9373–9375
 (`E2E_PORT_OFFSET=4200`). Test output in `test-results-ew3/` (git-ignored), docs in this folder. Helper scripts in
 `test-results-ew3/scratch/` (copied from E.4's set; paths, ports and names changed); mutation sets in
-`test-results-ew3/mut/` (each gate's own, copied unchanged, plus `seams-w3.json`, `browser-seams.json`).
+`test-results-ew3/mut/` (each gate's own, copied unchanged, plus `seams-w3.json`, `browser-seams*.json`).
 
 ## Done
 
@@ -14,27 +14,26 @@ from `integration/e-wave2@65b8bd4` (tested code `b9fdffa` + one docs commit). Po
 3. `ab7f44e` merge of E.4 holds `61aded5` (24 files by hand). Targeted: typecheck 0; Vitest 434/434 + 139/139;
    register **139/118/105**. Pushed as a checkpoint (`febc520`, targeted only).
 4. `4ba439e` one canonical roster: E.9's `usr_lsp_0040/0041` shown as Sidra Farooq / Taimur Rafiq (E-06,
-   provisional); `wave3-seams.test.ts` (19 tests). Route audit: every Wave 1–3 screen served once.
-5. `e434d9f` N1, N2, F-E10-07 fixes; `splitCurrencies`, `orphanSeparators`, `ringOverlaps` in `layout.ts`, added to
-   the E.9, E.10 and E.4 320 px / 200 % tests; the console-error audit (records only).
-6. `e7c2cd9` `intew3.evidence.spec.ts`, before PNGs, QUOTATION_COMPATIBILITY.md.
-7. Docs drafts: SECURITY_FINDINGS.md, MANUAL_VERIFICATION.md, PORTAL_012_320_CLIPPING.md (§3 to fill).
+   provisional); `wave3-seams.test.ts` (19 tests).
+5. `e434d9f`, `610bf88`: N1, N2, F-E10-07 fixes; `splitCurrencies`, `orphanSeparators`, `ringOverlaps` in
+   `layout.ts`, added to the E.9, E.10 and E.4 320 px / 200 % tests; the same defects found by them elsewhere in E.9 and
+   in E.13's RecordLine, fixed; the recording-only console-error audit.
+6. `e7c2cd9`, `8e09c84`: `intew3.evidence.spec.ts`, before/after PNGs, QUOTATION_COMPATIBILITY.md; docs drafts.
+7. The laptop slept 12:53:07Z–14:34:55Z on battery (no run in progress); AC from 14:35:20Z.
+8. Targeted t4 79/79. Mutations: seams 11/11 + 4/4; E.9 31/35 + 5/5; E.10 26/27 + 5/5; E.4 34/35; gates' browser
+   11/11 (survivors as on each gate's branch).
+9. Static checks on `16b948f` green. Final regression started 15:29:08Z under one lock, one waiter: quiet Vitest
+   2,330/2,330; builds, principal scan and the sourcesContent canary OK; Chromium (957 tests) from 15:31:31Z.
 
-Steps 5–6 have **not run in a browser yet**: the laptop was on battery (33 % → 26 %), below the 50 % rule for
-targeted runs. A single AC waiter runs in the background (`test-results-ew3/ac-wait.log`).
+## Next
 
-## Next (all on AC)
-
-1. Targeted (lock): build test; e9/e10/e4h e2e specs + intew3 evidence; fix anything found.
-2. Mutations (lock): Vitest sets `mut-e9.json` (35) + `mut-e9b.json` (5, multi), `mut-e10.json` (27) +
-   `mut-e10-b.json` (5), `e4h.json` (35), `seams-w3.json` (11); browser `browser-gates.json` (11),
-   `browser-seams.json` (3) with `bmut-w3.cjs`.
-3. Final: `TAG=final sh test-results-ew3/scratch/final-wait.sh` in the background (ONE waiter): quiet Vitest, builds
-   and the principal/sourcesContent proof, Chromium 957 tests, C.2 videos, restore, smoke 126, intermittents.
-4. Summaries (`run-summary.cjs`, `png-widths.cjs`), PORTAL §3, INTEGRATION_REPORT.md, test-results.md; push; STOP.
+1. When `final-run.log` says FINAL-DONE: `run-summary.cjs` on `final-e2e.json`, `final-smoke.json` and the repeats;
+   investigate every failure and every console error; `png-widths.cjs`; look at the after PNGs.
+2. Fill test-results.md §5–§6 and INTEGRATION_REPORT.md (RESULTS_AT_A_GLANCE, §6, §7, §10); commit; push; check
+   ls-remote = HEAD, clean tree, lock released, previews stopped, no waiter; hand off; STOP.
 
 ## How to resume
 
 `git log --oneline 65b8bd4..HEAD` shows the steps. Read this file, then continue with "Next". Never re-merge; never
-force-push; kill any stale waiter before starting one (`kill-pw.ps1`); restore other folders' PNGs from HEAD after any
-evidence run.
+force-push; never start a second waiter (check for `final-wait.sh` / `final.sh` processes first); restore other
+folders' PNGs from HEAD after any evidence run.
