@@ -287,7 +287,7 @@ export function seedProcurement(tenantId: string, dev: DeveloperState | null): P
   const st: ProcurementState = { version: PROCUREMENT_STATE_VERSION, tenantId, requests: [], rfqs: [], orders: [], receipts: [], exceptions: [], seq: {}, idempotency: {} };
   const LE = 'le_larkspur';
   if (tenantId !== 'tnt_larkspur' || !dev?.legalEntities.some((e) => e.id === LE)) return st;
-  const areeba = { by: principalOf('lsp_procurement_officer', 'usr_lsp_0040'), byName: nameOf('lsp_procurement_officer', 'Areeba Farooq') };
+  const sidra = { by: principalOf('lsp_procurement_officer', 'usr_lsp_0040'), byName: nameOf('lsp_procurement_officer', 'Sidra Farooq') }; // Wave 3 integration: display name (was Areeba Farooq; E-06)
 
   const request = (id: string, projectId: string, title: string, neededBy: string, justification: string, lines: Array<Omit<StoredPrLine, 'id'>>, state: 'draft' | 'submitted', at: string) => {
     const ref = nextRef(st, dev, LE, 'purchase_request', at.slice(0, 10));
@@ -303,16 +303,16 @@ export function seedProcurement(tenantId: string, dev: DeveloperState | null): P
       justification,
       lines: lines.map((l, i) => ({ id: `${id}_l${i + 1}`, ...l })),
       state,
-      createdBy: areeba.by,
-      createdByName: areeba.byName,
+      createdBy: sidra.by,
+      createdByName: sidra.byName,
       createdAt: at,
       demo: true,
-      history: [{ at, ...areeba, action: 'pr_created', values: { ref, amount: total } }],
+      history: [{ at, ...sidra, action: 'pr_created', values: { ref, amount: total } }],
     };
     if (state === 'submitted') {
       const sub = new Date(Date.parse(at) + 2_700_000).toISOString();
-      Object.assign(pr, { submittedBy: areeba.by, submittedByName: areeba.byName, submittedAt: sub });
-      pr.history.push({ at: sub, ...areeba, action: 'pr_submitted', values: { ref, amount: total } });
+      Object.assign(pr, { submittedBy: sidra.by, submittedByName: sidra.byName, submittedAt: sub });
+      pr.history.push({ at: sub, ...sidra, action: 'pr_submitted', values: { ref, amount: total } });
     }
     st.requests.push(pr);
   };

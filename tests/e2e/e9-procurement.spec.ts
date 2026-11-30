@@ -5,8 +5,8 @@ import { brokenReferences, focusWalk, layoutProblems } from '../support/layout';
 import { VIEWPORTS } from '../support/viewports';
 
 /**
- * Gate E.9 (candidate): procurement in the office app, with Larkspur's fictional people: Areeba Farooq
- * (procurement officer: the maker), Danish Rafiq (procurement approver: the checker), Yasir Nawaz (storekeeper,
+ * Gate E.9 (candidate): procurement in the office app, with Larkspur's fictional people: Sidra Farooq
+ * (procurement officer: the maker), Taimur Rafiq (procurement approver: the checker), Yasir Nawaz (storekeeper,
  * Larkspur Heights only), Sobia Hanif (invoice matcher), and E.8's Faiza Noor (bills) and Zubair Ansari (bill
  * approval). The server's rules are tested in procurement.api.test.ts; these tests check the screens carry them.
  * The demo's business date is Monday 26 October 2026.
@@ -99,14 +99,14 @@ test.describe('Gate E.9 — R3: request → RFQ → quotes → selection with a 
   test('the chain through the screens, each step by its own person; the lowest quote is only marked; an over-receipt is refused at its line; a difference holds the bill until a second person approves the exception', async ({ page, consoleErrors }, testInfo) => {
     test.setTimeout(420_000);
     await start(page, 'lsp_procurement_approver');
-    // Danish approves Areeba's request (he never raised it).
+    // Taimur approves Sidra's request (he never raised it).
     await page.goto(`${BO}/backoffice/proc/purchase-request-workspace?record=prq_lsp_0001`);
     await expect(page.getByTestId('proc-request-workspace')).toHaveAttribute('data-state', 'submitted');
     await page.getByTestId('proc-request-approve').click();
     await expect(page.getByTestId('proc-request-workspace')).toHaveAttribute('data-state', 'approved');
     await axe(page, testInfo, 'e9-request-approved');
 
-    // Areeba raises the RFQ to two suppliers of the same legal entity (E.8's list).
+    // Sidra raises the RFQ to two suppliers of the same legal entity (E.8's list).
     await office(page, 'lsp_procurement_officer', '/backoffice/proc/purchase-request-workspace?record=prq_lsp_0001', 'proc-request-workspace');
     await page.getByTestId('proc-request-raise-rfq').click();
     await expect(page.getByTestId('proc-rfq-drawer')).toBeVisible();
@@ -151,7 +151,7 @@ test.describe('Gate E.9 — R3: request → RFQ → quotes → selection with a 
     await page.getByTestId('proc-select-save').click();
     await expect(page.getByTestId('proc-selection')).toHaveAttribute('data-lowest', 'false');
 
-    // The draft order, submitted by Areeba, approved by Danish, issued by Areeba.
+    // The draft order, submitted by Sidra, approved by Taimur, issued by Sidra.
     await page.getByTestId('proc-create-po').click();
     await page.getByTestId('proc-po-deliver').fill('2026-11-20');
     await page.getByTestId('proc-po-save').click();
@@ -217,7 +217,7 @@ test.describe('Gate E.9 — R3: request → RFQ → quotes → selection with a 
     await expect(page.getByTestId('pay-bill-approve')).toHaveCount(0);
     await axe(page, testInfo, 'e9-bill-held');
 
-    // Danish approves the exception; then Zubair approves the bill: an obligation, nothing paid or posted.
+    // Taimur approves the exception; then Zubair approves the bill: an obligation, nothing paid or posted.
     await office(page, 'lsp_procurement_approver', `/backoffice/proc/purchase-order-workspace?record=${poId}&tab=match`, 'proc-order-workspace');
     await page.locator('[data-testid="proc-match"][data-n="1"]').getByTestId('proc-exception-approve').click();
     await page.getByRole('alertdialog').getByRole('button', { name: 'Approve the exception' }).click();
@@ -384,7 +384,7 @@ test.describe('Gate E.9 — test-only principals (Playwright build only): one pe
 });
 
 test.describe('Gate E.9 — amendments, the tour, E.13 connections', () => {
-  test('an issued order is amended, not edited; Danish approves the amendment someone else made', async ({ page, consoleErrors }, testInfo) => {
+  test('an issued order is amended, not edited; Taimur approves the amendment someone else made', async ({ page, consoleErrors }, testInfo) => {
     test.setTimeout(240_000);
     await start(page);
     const { po } = await issuedOrder(page);

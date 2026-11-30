@@ -89,8 +89,8 @@ describe('permissions and personas (E-06, E-07 conservative defaults)', () => {
       if (!NEW.includes(p.id)) expect(held, p.id).toEqual([]);
       else expect(p.permissions.filter((x) => E8_NEW.includes(x)), p.id).toEqual([]);
     }
-    expect(findPersona(OFFICER)).toMatchObject({ displayName: 'Areeba Farooq', principalId: 'usr_lsp_0040', projectScope: 'all', roleId: 'procurement_officer' });
-    expect(findPersona(APPROVER)).toMatchObject({ displayName: 'Danish Rafiq', principalId: 'usr_lsp_0041', projectScope: 'all', roleId: 'procurement_approver' });
+    expect(findPersona(OFFICER)).toMatchObject({ displayName: 'Sidra Farooq', principalId: 'usr_lsp_0040', projectScope: 'all', roleId: 'procurement_officer' });
+    expect(findPersona(APPROVER)).toMatchObject({ displayName: 'Taimur Rafiq', principalId: 'usr_lsp_0041', projectScope: 'all', roleId: 'procurement_approver' });
     expect(findPersona(STORE)).toMatchObject({ displayName: 'Yasir Nawaz', principalId: 'usr_lsp_0042', projectScope: ['prj_heights'], roleId: 'storekeeper' });
     expect(findPersona(MATCHER)).toMatchObject({ displayName: 'Sobia Hanif', principalId: 'usr_lsp_0043', projectScope: 'all', roleId: 'invoice_matcher' });
     for (const id of NEW) {
@@ -203,7 +203,7 @@ describe('purchase requests: requester ≠ approver, validation, bound idempoten
     expect((await refusedUnchanged(w, () => w.post(`/purchase-requests/${own.id}/approve`))).code).toBe('separation_of_duties');
     expect((await refusedUnchanged(w, () => w.as(APPROVER).post(`/purchase-requests/${own.id}/reject`, {}))).errors.reason).toBeDefined();
     const ok = await w.as(APPROVER).post<PrView>(`/purchase-requests/${own.id}/approve`);
-    expect(ok).toMatchObject({ state: 'approved', decidedByName: 'Danish Rafiq' });
+    expect(ok).toMatchObject({ state: 'approved', decidedByName: 'Taimur Rafiq' });
     expect((await refusedUnchanged(w, () => w.post(`/purchase-requests/${own.id}/approve`))).code).toBe('state_conflict');
     // Only the requester submits or cancels their own request.
     expect((await refusedUnchanged(w, () => w.as(E9_BOTH_HATS.id).post('/purchase-requests/prq_lsp_0003/submit'))).code).toBe('not_maker');
@@ -292,7 +292,7 @@ describe('supplier quotes and the selection: never automatic, always with a reas
     const ravi = rfq.quotes.find((q) => q.supplier.id === 'sup_lsp_ravi')!;
     const s = await w.post<RfqView>(`/rfqs/${rfq.id}/select`, { quoteId: ravi.id, reason: 'Ravi delivers both items from one depot, a week earlier.' });
     expect(s.state).toBe('selected');
-    expect(s.selection).toMatchObject({ quoteId: ravi.id, selectedIsLowest: false, byName: 'Areeba Farooq', reason: 'Ravi delivers both items from one depot, a week earlier.' });
+    expect(s.selection).toMatchObject({ quoteId: ravi.id, selectedIsLowest: false, byName: 'Sidra Farooq', reason: 'Ravi delivers both items from one depot, a week earlier.' });
     expect(s.history.at(-1)!.action).toBe('quote_selected_not_lowest');
   });
 
@@ -318,7 +318,7 @@ describe('purchase orders: maker ≠ approver; immutable once approved; amendmen
     expect((await refusedUnchanged(w, () => w.as(OFFICER).post(`/purchase-orders/${po.id}/approve`))).code).toBe('separation_of_duties');
     w.access(null);
     const ok = await w.as(APPROVER).post<PoView>(`/purchase-orders/${po.id}/approve`);
-    expect(ok).toMatchObject({ state: 'approved', approvedByName: 'Danish Rafiq', committed: { amount: '7922000.00' } });
+    expect(ok).toMatchObject({ state: 'approved', approvedByName: 'Taimur Rafiq', committed: { amount: '7922000.00' } });
   });
 
   it('only a draft is edited; an approved or issued order is immutable (409 po_immutable)', async () => {
