@@ -67,8 +67,55 @@ Windows: Vitest sets 14:56:30–15:14:16Z (AC, 35 % → 48 %); browser sets 15:1
 
 ## 5. Final browsers
 
-FINAL_BROWSERS
+One lock (taken 15:29:08Z, released 17:13:58Z), one waiter, the test build of HEAD `16b948f` (code `8e09c84`, clean
+tree) served on both loopbacks and checked against `dist`; 3 workers, **retries 0**; AC re-checked immediately before
+every step. **Standby (Kernel-Power 506/507, 42/107) events inside every step: 0**, so every step counts. (One 4-second
+Modern Standby, 15:28:38–15:28:42Z, fell between the static checks and the lock; the static checks were therefore
+run again after the regression, 17:14:26–17:17:33Z, standby 0: all green, as in §1.)
+
+| Step | Window (UTC) | Power | Result |
+|---|---|---|---|
+| Quiet full Vitest | 15:29:14–15:30:37 | AC, 59 % | **2,330 / 2,330** (104 files) |
+| Builds, principal scan, `sourcesContent` canary, previews | 15:30:41–15:31:30 | AC | all OK (§1) |
+| **Complete Chromium**: every e2e spec + the base's evidence list (gatee0, gatee1, gatee2, gatee7, gatee13, uxb10, intew1, gates3, uxb1, uxb2, cnidem, ints3b, gatebfinal, gated1, e3qa, e3int, gatee8, intew2) + **gatee9, gatee10, gatee4h, intew3** | 15:31:33–17:00:58 (1.5 h) | AC, 61 % → 100 % | **957 / 957 passed** (778 e2e, 179 evidence), 0 failed, 0 flaky, 0 skipped |
+| Gate C.2 video specs | 17:01:03–17:02:15 | AC | **2 / 2** |
+| Evidence restore | 17:02:16 | — | 736 files of other folders rewritten by evidence specs restored from HEAD; none committed; nothing untracked elsewhere |
+| **Firefox + WebKit smoke**, every smoke spec | 17:02:22–17:10:34 (8.2 min) | AC, 100 % | **126 / 126** (Firefox 63, WebKit 63) |
+| Known intermittents alone (not edited, not suppressed) | 17:10:38–17:13:51 | AC | Chromium `identity.spec.ts:327` ×10: **10 / 10**. WebKit `s2a.smoke.spec.ts:52` ×20: **18 / 20**; both failures are the known signature (the `listbox` still open after a choice, `s2a.smoke.spec.ts:48`). It passed in the full smoke |
+| Previews stopped | 17:13:58 | — | 6 stopped, 0 listening |
+
+**Wave 3 specs in the complete run:** `e9-procurement` 19/19, `e10-construction` 18/18, `e4h-holds` 14/14,
+`e13-workspaces` 22/22 (its `RecordLine` changed), `register` 16/16; evidence `gatee9` 6/6, `gatee10` 6/6, `gatee4h` 5/5,
+`intew3` 6/6. Smoke: `e9` 5+5, `e10` 3+3, `e4h` 3+3.
+
+**axe** (JSON reporter attachments, the complete Chromium run): **2,152 scans, 59,460 rule passes, 0 violations**
+(EN and UR RTL, desktop and phone, dark mode and 320 px at 200 % as the specs cover them). Wave 3's own e2e: E.9 55,
+E.10 48, E.4 42 scans, 0 violations.
+
+**320 px / 200 %, EN and UR (RTL):** every E.9, E.10 and E.4 screen in their gates' 320 px tests (`layoutProblems`,
+`brokenReferences`, and now `splitCurrencies`, `orphanSeparators`, `ringOverlaps`), all passing; the intew3 shots
+checked the same way before capture. **Keyboard and focus:** the gates' focus walks at 320 px / 200 % (E.9 order
+workspace, comparison and receipt form; E.10 dashboard, milestones, editor and preview; E.4 hold list and reservation
+workspace) pass; Issue #20's focus-ring evidence and smoke pass.
+
+**Browser console errors** (Issue #35 §7): the base asserts an empty `consoleErrors` only in tests that ask for it
+(about half). The Wave 3 audit (`tests/support/fixtures.ts`) recorded every test's console errors and uncaught page
+errors, for every context it opened: **0 errors in all 957 Chromium tests and all 126 smoke tests**. Nothing was
+filtered or hidden; the audit was proved to record both kinds with a probe (§3).
 
 ## 6. Screenshots (`docs/status/integration-e-wave3/screenshots/`)
 
-SCREENSHOTS
+- **27 PNGs, every width matching its name** (`png-widths.cjs`: 0 mismatches). All viewport shots at 320 × 700.
+- **Before** (copied from the gates' reviewed evidence): `before-e9-07-order-order-lines-200pct-320-{en,ur}` (N1),
+  `before-e9-05-comparison-selection-200pct-320-{en,ur}` (N2), `before-e10-01-dashboard-b-200pct-320-{en,ur}` and
+  `before-e10-02-overview-prj008-a-200pct-320-ur` (F-E10-07).
+- **After** (`intew3`, written by the complete run after its checks passed): `int-ew3-n1-order-lines-…`,
+  `int-ew3-n2-selected-quote-…`, `int-ew3-f-e10-07-con001-dashboard-ring-…`, `int-ew3-f-e10-07-prj008-overview-ring-…`,
+  each EN and UR at 200 %.
+- **PORTAL-012 as it is** (F-E10-01, not fixed): `int-ew3-portal-012-{a,b,c}-{320,200pct-320}-{en,ur}` (top, milestone
+  list, updates and chips), with `portal-012-320-{en,ur}.json` (the measured findings, not asserted).
+- Reviewed by eye, both languages: N1 UR reads "2,400 بوریاں ×" then "Rs 1,235.00" on the next line; N2 EN shows
+  "· LSP-SQ-2026-" / "0001" and "· Rs 7,922,000.00", no dot alone (in UR the dot sits at the start of the row, the
+  left-to-right reference across the rest of it); the ring shows only the percentage, its caption under it in both
+  languages; the renamed people appear as "SF" and "TR" in the header. PORTAL-012 at 200 % shows its clipped
+  "Milestone: …" chips and milestone names, as recorded.

@@ -12,7 +12,18 @@ policy is activated, and no existing role or person gained a permission. Not a r
 - GPT's quotations (read only): [QUOTATION_COMPATIBILITY.md](QUOTATION_COMPATIBILITY.md).
 - PORTAL-012 at 320 px (tracked apart): [PORTAL_012_320_CLIPPING.md](PORTAL_012_320_CLIPPING.md).
 
-Results at a glance: RESULTS_AT_A_GLANCE
+Results at a glance (code head `8e09c84`, final regression on HEAD `16b948f`; one lock, on AC, standby 0 in every step):
+- Register **139 / 118 / 105** (449 rows, 362 screens); typecheck 0, lint 0, i18n parity 2 × 36 namespaces.
+- Quiet full Vitest **2,330 / 2,330** (104 files).
+- Complete Chromium (every e2e + every evidence spec on the list, incl. gatee9, gatee10, gatee4h, intew3; retries 0):
+  **957 / 957**. Firefox + WebKit smoke **126 / 126**. axe **0 violations in 2,152 scans**. Browser console errors
+  **0** (recorded for every test). C.2 videos 2/2. Intermittents alone: identity:327 10/10, WebKit s2a:52 18/20 (known).
+- Normal build: **no test-only principal**, sourcemaps included; `sourcesContent` proven still scanned (canary).
+- Mutations: Wave 3 seams **11/11 Vitest + 4/4 browser**; each gate's own set re-run with the same results as on its
+  branch (E.9 31/35 + 5/5, E.10 26/27 + 5/5, E.4 34/35; browser 11/11).
+- E.9's officer and approver renamed (Sidra Farooq, Taimur Rafiq; ids unchanged; E-06). N1, N2, F-E10-07 fixed, plus
+  the same two defects the new checks found elsewhere in E.9 and in E.13's record line. PORTAL-012's 320 px clipping
+  tracked apart, not fixed, the portal not declared accessible there.
 
 ## §1. One worktree, merge order, preserved ancestry (Issue #35 item 1)
 
@@ -98,11 +109,53 @@ permission is provisional, held by no existing role, and never bypasses record s
 
 ## §6. Visible glitches (Issue #35 item 6)
 
-LAYOUT_SECTION
+| Id | Where | Was | Fix | Check that catches it | Mutant |
+|---|---|---|---|---|---|
+| **N1** | E.9 order lines, UR, 320 px / 200 % | "2,400 بوریاں × Rs" / "1,235.00": the currency ended a line, its number began the next | `InlineAmount` (E.9's `pkit.tsx`): an amount inside a running line is one inline box, so the line breaks before "Rs"; only an amount wider than the whole line still wraps between "Rs" and its number (E.8's `Amount`, S.1's WrapMoney rule, inside the box). Used for the unit prices and totals in order, amendment, request and create-order lines | `splitCurrencies` (`tests/support/layout.ts`): "Rs" on one line, its number on the next, while something else stands before "Rs" on its line | W3-B1 caught |
+| **N2** | E.9 selected-quote card, EN, 320 px | a "·" wrapped alone onto its own line (a bare text node between flex items is a flex item of its own) | `SepItem` (E.9's `pkit.tsx`): the dot and the item after it as one inline-flex row, aligned to the item's top; the item may still wrap inside its own box. Used in the card and the select-quote options | `orphanSeparators`: a "·" whose neighbours (before and after, in the same paragraph-like container) are both on other lines | W3-B2 caught |
+| **F-E10-07** | E.10 progress ring, UR, 320 px / 200 % (CON-001 and PRJ-008) | the caption "تصدیق شدہ" wrapped onto the ring's arc | The caption sits under the ring (aria-hidden as before; the ring's accessible name already says "… certified"); only the percentage is inside. `ProgressRing` in `packages/ui` unchanged | `ringOverlaps`: text inside a ring must stay within its inner square; text beside it must not overlap it | W3-B3 caught |
+
+**Found by the new checks, beyond the gates' PNGs, and fixed the same way:** E.9's order workspace ("LSP-RFQ-… ·
+LSP-PR-…" left the dot alone: `SepItem`); E.9's orders list (the total and "committed" amounts split after "Rs":
+`InlineAmount`); E.13's `RecordLine` (base component used by related records, search, tasks and activity: "Purchase
+order · LSP-PO-…" left the dot alone; now the same inline-flex hold, text content unchanged; mutant W3-B4 caught). Why
+a first fix with a no-break space was not enough is recorded in `610bf88`: a reference is an inline-block, and a line
+may break before an inline-block whatever precedes it; and baseline alignment put the dot on a wrapped reference's
+last line.
+
+The three checks run in the 320 px / 200 % loops of `e9-procurement` (every E.9 screen), `e10-construction` (every
+E.10 screen) and `e4h-holds` (every E.4 screen), EN and UR, and in `intew3.evidence.spec.ts`. Before/after viewport
+PNGs: `screenshots/before-e9-07-…`, `before-e9-05-…`, `before-e10-01-…`, `before-e10-02-…` (copied from the gates'
+reviewed evidence) and `int-ew3-n1-…`, `int-ew3-n2-…`, `int-ew3-f-e10-07-…` (after, EN and UR).
+
+**PORTAL-012 at 320 px (F-E10-01) is not fixed here**, as Issue #35 §6 asks: it is recorded with reproduction steps,
+measured findings (EN 200 %: the title runs off screen with 15 px of sideways scroll, milestone names and every
+"Milestone: …" chip clipped; UR 200 %: names and chips clipped; 100 % text: nothing found), viewport evidence, a bounded
+scope and a proposed branch `fix/portal-012-320-layout` in [PORTAL_012_320_CLIPPING.md](PORTAL_012_320_CLIPPING.md).
+**The buyer portal is not declared accessible at 320 px.** E.10's `withoutPortalCopy` exclusion in CON-005's check is
+kept, not widened. No GitHub issue was opened.
 
 ## §7. The combined regression (Issue #35 item 7)
 
-REGRESSION_SECTION
+Build head and time windows are recorded per step in [test-results.md](test-results.md) §5 (one lock 15:29:08–17:13:58Z,
+one waiter, AC re-checked before every step, Kernel-Power 506/507 inside every step: 0).
+
+| Required | Result |
+|---|---|
+| TypeScript, lint, i18n parity | 0 errors; 0 problems; 2 locales × 36 namespaces × 15,078 keys, parity OK (re-run after the regression: the same) |
+| `register:sync --check` | 139 / 118 / 105 |
+| Full Vitest, quiet, under the lock, no retries | **2,330 / 2,330** (104 files, 82 s). No load timeout occurred, so nothing was re-run alone |
+| Production build + `check-test-principals.mjs`, sourcemaps | exit 0, no needle in any app (backoffice 545 files / 249 maps). E.9 made the scan skip a map's `mappings`; **`sourcesContent` is still scanned**: a canary map carrying a test-only id only in `sourcesContent` made the scan fail on exactly that file (`e9qa×1, usr_e9qa×1`, the VLQ decoy in `mappings` ignored); removed, exit 0. Test build `--expect-present`: backoffice only |
+| Complete Chromium, all e2e + all evidence (base set, gatee9, gatee10, gatee4h, intew3), 3 workers, retries 0 | **957 / 957** (778 e2e + 179 evidence), 1.5 h |
+| Firefox + WebKit smoke (all, incl. e9, e10, e4h) | **126 / 126** |
+| axe (JSON reporter) | 2,152 scans, 59,460 passes, **0 violations** |
+| 320 px / 200 % EN and UR RTL; keyboard and focus | every E.9, E.10, E.4 screen in the gates' 320 px tests (now with the three Wave 3 checks), all green; focus walks green (test-results.md §5) |
+| Browser console errors (want 0) | The base catches them only where a test asserts `consoleErrors` (about half). A recording-only audit (`tests/support/fixtures.ts`; it cannot change a result; probed with a page error and an uncaught error in a test's own context) recorded **0 errors in 957 Chromium and 126 smoke tests**. Nothing filtered |
+| Business and invariant seams | `wave3-seams.test.ts` 19/19 (roster, names, permissions, block order, lists, one owner per record kind, one search per reader, no quotation names), `wave2-seams`, `foundation`, `registry.integration`, every gate's API suite |
+| Mutations: each gate's security set on the integrated code | E.9 **31/35** (M19, M20, M24, M31: redundant guards behind an earlier check, as on E.9's branch) + follow-up **5/5** (M16, M32 and the pairs M36–M38); E.10 **26/27** (M16 equivalent, as on E.10's branch) + **5/5** (M06, M10, M11, M16b, M16c); E.4 **34/35** (I01 equivalent: authority checked before the replay, as on E.4's branch); the gates' browser mutants **11/11** |
+| Integration seam mutations (≥ 6) | Vitest **11/11**: a gate's provider dropped; one role on both sides of a pair; a duplicate handler registration; a duplicate route area; a display-name collision; a first-name collision; E-21 publish re-enabled; a gate block dropped from `resources.ts`; a record type out of the display order; a gate's tour dropped; E.8's bill-approval hold dropped. Browser **4/4**: N1, N2, F-E10-07 and the RecordLine fix each reverted |
+| Known intermittents | identity:327 ×10 **10/10** (Chromium); s2a:52 ×20 **18/20** (WebKit, the known listbox signature; passed in the full smoke). Neither edited nor suppressed |
+| No suppression | No test skipped, retry-wrapped, loosened or rebaselined. Tests were only extended: the three new checks in the gates' 320 px loops, the seam test, the renamed people in E.9's assertions (same assertions, new names) |
 
 ## §8. Register (Issue #35 item 8)
 
@@ -122,7 +175,12 @@ home for CRM-012…014, CRM-013 PLANNED → PARTIAL, the two deliberate seam gua
 
 ## §10. Stop, push, open items (Issue #35 item 10)
 
-PUSH_SECTION
+Pushed to `origin/integration/e-wave3` only, never with force, after intermediate checkpoints labelled "targeted only"
+(`febc520`, `cd0f372`). Final state: the commit carrying this report is the pushed head (`git ls-remote` equals `HEAD`,
+recorded in the hand-off); the tree is clean; the lock was released at 17:13:58Z; this worktree's previews are stopped
+(0 listening on 9373–9375); no waiter or watcher is left running. **STOPPED for GPT review.** No `main` merge, PR, VPS
+deployment, Laravel, bank transfer, settlement, SOS, Bingoo, Issue #13 or private data change; no GitHub comment or
+issue; GPT's branches, the three feature branches and `integration/e-wave1`/`e-wave2` untouched (read only).
 
 Open, none activated: E-06, E-07, E-11, E-12, E-17, E-18, E-20, E-21, E-27, E-31; D-INT-03, D-INT-05, D-INT-06,
 D-INT-07; F-E10-01 (PORTAL-012 at 320 px, its own record), F-E10-03, F-E10-04; the E.9 storekeeper sees order prices;

@@ -22,15 +22,16 @@ from `integration/e-wave2@65b8bd4` (tested code `b9fdffa` + one docs commit). Po
 7. The laptop slept 12:53:07Z–14:34:55Z on battery (no run in progress); AC from 14:35:20Z.
 8. Targeted t4 79/79. Mutations: seams 11/11 + 4/4; E.9 31/35 + 5/5; E.10 26/27 + 5/5; E.4 34/35; gates' browser
    11/11 (survivors as on each gate's branch).
-9. Static checks on `16b948f` green. Final regression started 15:29:08Z under one lock, one waiter: quiet Vitest
-   2,330/2,330; builds, principal scan and the sourcesContent canary OK; Chromium (957 tests) from 15:31:31Z.
+9. Final regression on HEAD `16b948f` (code `8e09c84`), one lock 15:29:08–17:13:58Z, one waiter, AC, standby 0 in
+   every step: quiet Vitest 2,330/2,330; builds, principal scan and the sourcesContent canary OK; Chromium **957/957**;
+   C.2 videos 2/2; smoke **126/126**; axe 0 in 2,152 scans; console errors 0; identity:327 10/10; s2a:52 18/20 (known).
+   736 other-folder PNGs restored; previews stopped. Static checks re-run 17:14–17:17Z (standby 0): green.
+10. Reports written (INTEGRATION_REPORT, test-results, SECURITY_FINDINGS, MANUAL_VERIFICATION, QUOTATION_COMPATIBILITY,
+    PORTAL_012_320_CLIPPING), committed and pushed. **STOPPED for GPT review.**
 
 ## Next
 
-1. When `final-run.log` says FINAL-DONE: `run-summary.cjs` on `final-e2e.json`, `final-smoke.json` and the repeats;
-   investigate every failure and every console error; `png-widths.cjs`; look at the after PNGs.
-2. Fill test-results.md §5–§6 and INTEGRATION_REPORT.md (RESULTS_AT_A_GLANCE, §6, §7, §10); commit; push; check
-   ls-remote = HEAD, clean tree, lock released, previews stopped, no waiter; hand off; STOP.
+Nothing until GPT's review. Then follow its findings on this branch (never force-push).
 
 ## How to resume
 
