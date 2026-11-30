@@ -1,0 +1,31 @@
+{
+  "320": {
+    "layoutProblems": [],
+    "sideways": 0
+  },
+  "200pct-320": {
+    "layoutProblems": [
+      {
+        "kind": "clipped",
+        "text": "بیرونی حصہ",
+        "detail": "content 130px in a 126px box"
+      },
+      {
+        "kind": "clipped",
+        "text": "حتمی حوالگی",
+        "detail": "content 142px in a 100px box"
+      },
+      {
+        "kind": "clipped",
+        "text": "سنگِ میل: بیرونی حصہ",
+        "detail": "content 206px in a 178px box"
+      },
+      {
+        "kind": "clipped",
+        "text": "سنگِ میل: اندرونی کام",
+        "detail": "content 197px in a 178px box"
+      }
+    ],
+    "sideways": 0
+  }
+}

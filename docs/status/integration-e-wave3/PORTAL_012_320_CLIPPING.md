@@ -35,9 +35,23 @@ Automated capture (`tests/evidence/intew3.evidence.spec.ts`, test "PORTAL-012 �
 at 320 px and 320 px / 200 %, EN and UR, viewport shots, and `layoutProblems` written as data (not asserted) to
 `portal-012-320-en.json` and `portal-012-320-ur.json` in this folder.
 
-## 3. Evidence (final run)
+## 3. Evidence
 
-MEASURED — filled in from the final run's JSON and PNGs.
+Measured by `intew3.evidence.spec.ts` on the integration's test build (resident, Larkspur Heights; `layoutProblems`
+from `tests/support/layout.ts`; the raw data is `portal-012-320-en.json` and `portal-012-320-ur.json` in this folder,
+rewritten by every run of that spec):
+
+| Width, text | Language | Sideways scroll | Layout findings |
+|---|---|---|---|
+| 320 px, 100 % | EN | 0 px | none |
+| 320 px, 100 % | UR | 0 px | none |
+| 320 px, 200 % | EN | **15 px** | the title "Construction progress" runs off the screen (x 16–335 in 320 px); the milestone names "Structure" (125 px of text in a 117 px box) and "Final handover" (192 in 101) are clipped; every "Milestone: …" chip is clipped (206–230 px of text in a 178 px chip) |
+| 320 px, 200 % | UR | 0 px | the milestone names "بیرونی حصہ" (130 in 126) and "حتمی حوالگی" (142 in 100) and the chips "سنگِ میل: بیرونی حصہ" (206 in 178) and "سنگِ میل: اندرونی کام" (197 in 178) are clipped |
+
+So on this build the clipping shows with 200 % text at 320 px (E.10 measured it at 320 px on its own build; the
+milestone chip widths are the same). Viewport shots, each EN and UR, in `screenshots/`:
+`int-ew3-portal-012-320-*.png` and `int-ew3-portal-012-200pct-320-*.png` (the top of the page), `…-b-*.png` (the
+milestone list), `…-c-*.png` (the updates and their chips).
 
 ## 4. Scope of a fix (bounded) and proposed branch
 

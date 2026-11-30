@@ -1,0 +1,51 @@
+{
+  "320": {
+    "layoutProblems": [],
+    "sideways": 0
+  },
+  "200pct-320": {
+    "layoutProblems": [
+      {
+        "kind": "offscreen",
+        "text": "Construction progress",
+        "detail": "x 16–335 in a 320px viewport"
+      },
+      {
+        "kind": "clipped",
+        "text": "Structure",
+        "detail": "content 125px in a 117px box"
+      },
+      {
+        "kind": "clipped",
+        "text": "Final handover",
+        "detail": "content 192px in a 101px box"
+      },
+      {
+        "kind": "clipped",
+        "text": "Milestone: Structure",
+        "detail": "content 230px in a 178px box"
+      },
+      {
+        "kind": "clipped",
+        "text": "Milestone: Facade",
+        "detail": "content 206px in a 178px box"
+      },
+      {
+        "kind": "clipped",
+        "text": "Milestone: Structure",
+        "detail": "content 230px in a 178px box"
+      },
+      {
+        "kind": "clipped",
+        "text": "Milestone: Structure",
+        "detail": "content 230px in a 178px box"
+      },
+      {
+        "kind": "clipped",
+        "text": "Milestone: Interiors",
+        "detail": "content 217px in a 178px box"
+      }
+    ],
+    "sideways": 15
+  }
+}

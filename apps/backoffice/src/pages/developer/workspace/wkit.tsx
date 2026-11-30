@@ -222,7 +222,13 @@ export function RecordLine({ record }: { record: RecordRef }) {
   const dt = dynamicT(t);
   return (
     <span className="block text-xs text-muted [overflow-wrap:anywhere]">
-      {typeLabel(record.type)} · <RefSegments value={record.ref} />
+      {/* Wave 3 integration (Issue #35 §6, N2, found by the new orphanSeparators check at 320 px / 200 %): the "·" is
+          held to the reference, an inline-block, so it never stands alone on a line. */}
+      {typeLabel(record.type)}{' '}
+      <span className="inline-flex max-w-full items-start gap-x-1">
+        <span>· </span>
+        <RefSegments value={record.ref} className="min-w-0" />
+      </span>
       {record.subtitleKey ? ` · ${dt(record.subtitleKey)}` : record.subtitle ? (
         <>
           {' · '}

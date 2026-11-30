@@ -7,6 +7,7 @@ import {
   AmendmentBadge,
   Amount,
   InlineAmount,
+  SepItem,
   BlockedNote,
   CommitmentBoundary,
   CommittedLabel,
@@ -144,10 +145,10 @@ export function OrdersPage() {
                   </p>
                 </div>
                 <span className="space-y-0.5 text-end">
-                  <Amount value={o.total} className="block text-base font-semibold" />
+                  <InlineAmount value={o.total} className="text-base font-semibold" />
                   {o.committed.amount !== '0.00' && (
                     <span className="block text-xs text-muted" data-testid="proc-order-committed">
-                      {t('procurement:orders.committedShort')} <Amount value={o.committed} />
+                      {t('procurement:orders.committedShort')} <InlineAmount value={o.committed} />
                     </span>
                   )}
                 </span>
@@ -368,7 +369,11 @@ export function OrderWorkspacePage({ id }: { id: string }) {
                         <Link href={PROC.rfq(o.rfq.id)}>
                           <Ref value={o.rfq.ref} />
                         </Link>{' '}
-                        · <Link href={PROC.request(o.pr.id)}><Ref value={o.pr.ref} /></Link>
+                        <SepItem>
+                          <Link href={PROC.request(o.pr.id)}>
+                            <Ref value={o.pr.ref} />
+                          </Link>
+                        </SepItem>
                       </Fact>
                       <Fact label={t('procurement:order.orderDate')}>{fmt.date(o.orderDate)}</Fact>
                       {o.terms && (

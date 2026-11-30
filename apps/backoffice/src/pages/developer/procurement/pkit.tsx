@@ -171,14 +171,15 @@ export function InlineAmount({ value, className }: { value: ComponentProps<typeo
 }
 
 /**
- * N2: a "·" separator joined by a no-break space to the item after it, as one item of a wrapping row, so it never
- * stands alone on a line (it wraps with its neighbour).
+ * N2: a "·" separator held to the item after it, so it never stands alone on a line: one unbreakable row (the dot,
+ * then the item, which may still wrap inside its own box). A no-break space is not enough: a reference is an
+ * inline-block, and a line may break before an inline-block whatever precedes it.
  */
 export function SepItem({ children }: { children: ReactNode }) {
   return (
-    <span className="min-w-0">
-      ·{'\u00a0'}
-      {children}
+    <span className="inline-flex max-w-full min-w-0 items-start gap-x-1">
+      <span>· </span>
+      <span className="min-w-0">{children}</span>
     </span>
   );
 }

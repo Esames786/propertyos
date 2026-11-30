@@ -210,10 +210,10 @@ const LINE_CONTAINERS = 'p, li, dd, dt, td, th, h1, h2, h3, h4, h5, h6, figcapti
  * same paragraph-like container) on that line. A separator at the end or start of a line beside its neighbour is
  * fine; one on a line of its own is not. Returns each orphan with its container's text.
  */
-export async function orphanSeparators(scope: Page | Locator): Promise<Array<{ text: string }>> {
+export async function orphanSeparators(scope: Page | Locator): Promise<Array<{ text: string; detail: string }>> {
   const root = 'goto' in scope ? scope.locator('main') : scope;
   return root.first().evaluate((rootEl: Element, containers: string) => {
-    const out: Array<{ text: string }> = [];
+    const out: Array<{ text: string; detail: string }> = [];
     const visible = (el: Element) => {
       const s = getComputedStyle(el);
       return s.display !== 'none' && s.visibility !== 'hidden' && (el as HTMLElement).offsetParent !== null && !el.closest('[aria-hidden="true"], .sr-only');
@@ -244,7 +244,8 @@ export async function orphanSeparators(scope: Page | Locator): Promise<Array<{ t
         if (!dot) continue;
         const prev = k > 0 ? rectOf(chars[k - 1]!.node, chars[k - 1]!.i) : null;
         const next = k < chars.length - 1 ? rectOf(chars[k + 1]!.node, chars[k + 1]!.i) : null;
-        if ((prev || next) && !(prev && sameLine(prev, dot)) && !(next && sameLine(next, dot))) out.push({ text: (container.textContent ?? '').replace(/\s+/g, ' ').trim().slice(0, 80) });
+        const y = (r: DOMRect | null) => (r ? `${Math.round(r.top)}–${Math.round(r.bottom)}` : 'none');
+        if ((prev || next) && !(prev && sameLine(prev, dot)) && !(next && sameLine(next, dot))) out.push({ text: (container.textContent ?? '').replace(/\s+/g, ' ').trim().slice(0, 80), detail: `separator at y ${y(dot)}; the character before at ${y(prev)}; after at ${y(next)}` });
       }
     }
     return out;
