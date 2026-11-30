@@ -177,7 +177,7 @@ export function InlineAmount({ value, className }: { value: ComponentProps<typeo
 export function SepItem({ children }: { children: ReactNode }) {
   return (
     <span className="min-w-0">
-      ·{' '}
+      ·{'\u00a0'}
       {children}
     </span>
   );
