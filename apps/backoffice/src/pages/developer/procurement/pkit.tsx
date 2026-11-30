@@ -1,9 +1,9 @@
 import type { AccessTarget, AmendmentState, MatchExceptionState, MatchStatus, PoState, PrState, ProcEvent, ProcScope, RfqState, SupplierQuoteState, UnitOfMeasure } from '@repo/contracts';
 import { Badge, cn, DateTime, dynamicT, InlineAlert, Link, useQueryParam, useSession, useT, type StatusTone } from '@repo/ui';
 import { Ban, BadgeCheck, CircleDashed, ClipboardCheck, FileClock, Hourglass, PackageCheck, PencilLine, Scale, Send, ShieldAlert, ShieldCheck, ShoppingCart, Undo2, XCircle, type LucideIcon } from 'lucide-react';
-import { useRef, type ReactNode } from 'react';
+import { useRef, type ComponentProps, type ReactNode } from 'react';
 import { RadioGroup, Radio, Label } from 'react-aria-components';
-import { EXP_TARGET, PAY, SUP_TARGET, useSocietyFormat } from '../payables/apkit';
+import { Amount as WrapAmount, EXP_TARGET, PAY, SUP_TARGET, useSocietyFormat } from '../payables/apkit';
 
 /**
  * Gate E.9 (candidate): shared pieces of the procurement screens. E.8's kit is reused for amounts, references,
@@ -159,6 +159,30 @@ export function Qty({ value, uom, className }: { value: string; uom: UnitOfMeasu
     </span>
   );
 }
+
+// ---- Wave 3 integration (Issue #35 §6) ----
+/**
+ * N1: an amount inside a running line ("2,400 bags × Rs 1,235.00") moves to the next line whole, so the line breaks
+ * before "Rs", never after it. Only an amount wider than the whole line still wraps between "Rs" and its number
+ * (E.8's shared `Amount`, S.1's WrapMoney rule, inside this box).
+ */
+export function InlineAmount({ value, className }: { value: ComponentProps<typeof WrapAmount>['value']; className?: string }) {
+  return <WrapAmount value={value} className={cn('inline-block max-w-full', className)} />;
+}
+
+/**
+ * N2: a "·" separator joined by a no-break space to the item after it, as one item of a wrapping row, so it never
+ * stands alone on a line (it wraps with its neighbour).
+ */
+export function SepItem({ children }: { children: ReactNode }) {
+  return (
+    <span className="min-w-0">
+      ·{' '}
+      {children}
+    </span>
+  );
+}
+// ---- end Wave 3 integration ----
 
 /** "2400.000" → "2,400"; "18.500" → "18.5" (Latin digits in both languages, as amounts are). */
 export function qtyDisplay(value: string): string {

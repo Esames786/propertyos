@@ -6,6 +6,7 @@ import { moneyText, paisaOf } from '../payables/money';
 import {
   AmendmentBadge,
   Amount,
+  InlineAmount,
   BlockedNote,
   CommitmentBoundary,
   CommittedLabel,
@@ -321,7 +322,7 @@ export function OrderWorkspacePage({ id }: { id: string }) {
                             <span className="min-w-0 space-y-0.5">
                               <bdi className="block font-medium break-words">{l.description}</bdi>
                               <span className="block text-xs text-muted">
-                                {category(l.category)} · <Qty value={l.quantity} uom={l.uom} /> × <Amount value={l.unitPrice} />
+                                {category(l.category)} · <Qty value={l.quantity} uom={l.uom} /> × <InlineAmount value={l.unitPrice} />
                               </span>
                             </span>
                             <Amount value={l.lineTotal} className="font-semibold" />
@@ -476,7 +477,7 @@ export function OrderWorkspacePage({ id }: { id: string }) {
                         <ul className="space-y-1 text-xs">
                           {a.lines.map((l) => (
                             <li key={l.lineId} className={l.changed ? 'font-semibold' : 'text-muted'} data-changed={l.changed}>
-                              <bdi>{l.description}</bdi>: <Qty value={l.quantity} uom={l.uom} /> × <Amount value={l.unitPrice} /> = <Amount value={l.lineTotal} />
+                              <bdi>{l.description}</bdi>: <Qty value={l.quantity} uom={l.uom} /> × <InlineAmount value={l.unitPrice} /> = <InlineAmount value={l.lineTotal} />
                               {l.changed ? ` (${t('procurement:order.changed')})` : ''}
                             </li>
                           ))}

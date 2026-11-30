@@ -1,7 +1,7 @@
 import type { Page, TestInfo } from '@playwright/test';
 import { scanA11y } from '../support/axe';
 import { BO, CU, displayKey, expect, seed, test, type Locale, type PersonaId } from '../support/fixtures';
-import { brokenReferences, focusWalk, layoutProblems } from '../support/layout';
+import { brokenReferences, focusWalk, layoutProblems, orphanSeparators, ringOverlaps, splitCurrencies } from '../support/layout';
 import { VIEWPORTS } from '../support/viewports';
 
 /**
@@ -400,6 +400,10 @@ for (const locale of ['en-PK', 'ur-PK'] as const) {
       await expect(page.getByTestId(ready).first()).toBeVisible();
       const scope = name === 'report' ? page.getByTestId('con-report-drawer') : page;
       const [problems, refs, overflow] = await withoutPortalCopy(page, async () => [await layoutProblems(scope), await brokenReferences(scope), await overflowOf(page)] as const);
+      // Wave 3 integration (Issue #35 §6, F-E10-07; N1 and N2 too): no text on a progress ring's arc, no currency split
+      // from its amount, no separator alone on a line (the PORTAL-012 copy stays set aside: F-E10-01, tracked apart).
+      const [rings, currencies, separators] = await withoutPortalCopy(page, async () => [await ringOverlaps(scope), await splitCurrencies(scope), await orphanSeparators(scope)] as const);
+      if (rings.length || currencies.length || separators.length) found[`${name} (Wave 3 checks)`] = { rings, currencies, separators };
       if (problems.length || refs.length || overflow > 0) found[name] = { problems, refs, overflow };
     }
     expect(found, `${lang(locale)} 200 %`).toEqual({});

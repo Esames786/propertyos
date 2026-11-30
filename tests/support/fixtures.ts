@@ -147,8 +147,28 @@ export async function seed(page: Page, options: SeedOptions = {}) {
   );
 }
 
+// ---- Wave 3 integration (Issue #35 §7: browser console errors) ----
+// The base catches console errors only in tests that ask for `consoleErrors` and assert it is empty (about half of
+// them). This audit RECORDS, for every test, each console error and uncaught page error of every browser context the
+// test opens (its own `context`/`page` and any `browser.newContext()`), as `console-error` annotations in the
+// reporters' output. It never fails, skips or changes a test: no assertion, and its own failures are swallowed.
+const AUDIT_CAP = 25;
+let auditSink: string[] | null = null;
+const audited = new WeakSet<object>();
+const auditContext = (ctx: import('@playwright/test').BrowserContext) => {
+  if (audited.has(ctx)) return;
+  audited.add(ctx);
+  ctx.on('console', (m) => {
+    if (m.type() === 'error' && auditSink) auditSink.push(`console: ${m.text()} @ ${m.location().url}:${m.location().lineNumber}`);
+  });
+  ctx.on('weberror', (e) => {
+    if (auditSink) auditSink.push(`pageerror: ${e.error().message}`);
+  });
+};
+// ---- end Wave 3 integration ----
+
 /** Collects uncaught errors and console errors; tests assert the list stays empty. */
-export const test = base.extend<{ consoleErrors: string[] }>({
+export const test = base.extend<{ consoleErrors: string[]; consoleAudit: void }, object>({
   consoleErrors: async ({ page }, use) => {
     const errors: string[] = [];
     page.on('pageerror', (e) => errors.push(`pageerror: ${e.message}`));
@@ -157,6 +177,48 @@ export const test = base.extend<{ consoleErrors: string[] }>({
     });
     await use(errors);
   },
+  // ---- Wave 3 integration: the console-error audit (records only) ----
+  browser: [
+    async ({ browser }, use) => {
+      const original = browser.newContext.bind(browser);
+      browser.newContext = async (...args: Parameters<typeof original>) => {
+        const ctx = await original(...args);
+        try {
+          auditContext(ctx);
+        } catch {
+          /* recording only */
+        }
+        return ctx;
+      };
+      await use(browser);
+    },
+    { scope: 'worker' },
+  ],
+  context: async ({ context }, use) => {
+    try {
+      auditContext(context);
+    } catch {
+      /* recording only */
+    }
+    await use(context);
+  },
+  consoleAudit: [
+    // eslint-disable-next-line no-empty-pattern -- Playwright reads the fixture's dependencies from this pattern: none.
+    async ({}, use, testInfo) => {
+      const sink: string[] = [];
+      auditSink = sink;
+      await use();
+      auditSink = null;
+      try {
+        for (const e of sink.slice(0, AUDIT_CAP)) testInfo.annotations.push({ type: 'console-error', description: e.slice(0, 500) });
+        if (sink.length > AUDIT_CAP) testInfo.annotations.push({ type: 'console-error', description: `… and ${sink.length - AUDIT_CAP} more` });
+      } catch {
+        /* recording only */
+      }
+    },
+    { auto: true },
+  ],
+  // ---- end Wave 3 integration ----
 });
 
 export { expect };

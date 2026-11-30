@@ -199,3 +199,154 @@ export async function brokenReferences(scope: Page | Locator): Promise<Array<{ r
     return out;
   });
 }
+
+// ---- Wave 3 integration (Issue #35 \u00a76: N1, N2, F-E10-07) ----
+
+/** Text containers inside which a line is judged: a paragraph-like element, else the text's own parent. */
+const LINE_CONTAINERS = 'p, li, dd, dt, td, th, h1, h2, h3, h4, h5, h6, figcaption, label, legend, button, a';
+
+/**
+ * N2: a "\u00b7" separator standing alone on its line, with neither the character before it nor the one after it (in the
+ * same paragraph-like container) on that line. A separator at the end or start of a line beside its neighbour is
+ * fine; one on a line of its own is not. Returns each orphan with its container's text.
+ */
+export async function orphanSeparators(scope: Page | Locator): Promise<Array<{ text: string }>> {
+  const root = 'goto' in scope ? scope.locator('main') : scope;
+  return root.first().evaluate((rootEl: Element, containers: string) => {
+    const out: Array<{ text: string }> = [];
+    const visible = (el: Element) => {
+      const s = getComputedStyle(el);
+      return s.display !== 'none' && s.visibility !== 'hidden' && (el as HTMLElement).offsetParent !== null && !el.closest('[aria-hidden="true"], .sr-only');
+    };
+    const rectOf = (node: Node, i: number) => {
+      const range = document.createRange();
+      range.setStart(node, i);
+      range.setEnd(node, i + 1);
+      return [...range.getClientRects()].find((x) => x.width > 0.5 && x.height > 0.5) ?? null;
+    };
+    const sameLine = (a: DOMRect, b: DOMRect) => Math.abs(a.top + a.height / 2 - (b.top + b.height / 2)) < Math.min(a.height, b.height) / 2;
+    const walker = document.createTreeWalker(rootEl, NodeFilter.SHOW_TEXT);
+    for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+      const text = node.textContent ?? '';
+      if (!text.includes('\u00b7') || !node.parentElement || !visible(node.parentElement)) continue;
+      const container = node.parentElement.closest(containers) ?? node.parentElement;
+      // Every visible character of the container in document order, with its node and offset.
+      const chars: Array<{ node: Node; i: number; ch: string }> = [];
+      const inner = document.createTreeWalker(container, NodeFilter.SHOW_TEXT);
+      for (let n = inner.nextNode(); n; n = inner.nextNode()) {
+        if (!n.parentElement || !visible(n.parentElement)) continue;
+        const s = n.textContent ?? '';
+        for (let i = 0; i < s.length; i++) if (!/\s/.test(s[i]!)) chars.push({ node: n, i, ch: s[i]! });
+      }
+      for (let k = 0; k < chars.length; k++) {
+        if (chars[k]!.node !== node || chars[k]!.ch !== '\u00b7') continue;
+        const dot = rectOf(node, chars[k]!.i);
+        if (!dot) continue;
+        const prev = k > 0 ? rectOf(chars[k - 1]!.node, chars[k - 1]!.i) : null;
+        const next = k < chars.length - 1 ? rectOf(chars[k + 1]!.node, chars[k + 1]!.i) : null;
+        if ((prev || next) && !(prev && sameLine(prev, dot)) && !(next && sameLine(next, dot))) out.push({ text: (container.textContent ?? '').replace(/\s+/g, ' ').trim().slice(0, 80) });
+      }
+    }
+    return out;
+  }, LINE_CONTAINERS);
+}
+
+/**
+ * N1: a currency split from its amount although the line could have broken before the currency: "Rs" ends a line,
+ * its number starts the next, and something else stands before "Rs" on its line. (An amount wider than the whole
+ * line may still wrap between "Rs" and its number: then "Rs" starts its line.) Amounts are the `[data-amount]`
+ * elements (S.1's WrapMoney, E.8's and E.9's `Amount`).
+ */
+export async function splitCurrencies(scope: Page | Locator): Promise<Array<{ amount: string; text: string }>> {
+  const root = 'goto' in scope ? scope.locator('main') : scope;
+  return root.first().evaluate((rootEl: Element, containers: string) => {
+    const out: Array<{ amount: string; text: string }> = [];
+    const firstRect = (node: Node, from: number, to: number) => {
+      const range = document.createRange();
+      range.setStart(node, from);
+      range.setEnd(node, to);
+      return [...range.getClientRects()].find((x) => x.width > 0.5 && x.height > 0.5) ?? null;
+    };
+    const sameLine = (a: DOMRect, b: DOMRect) => Math.abs(a.top + a.height / 2 - (b.top + b.height / 2)) < Math.min(a.height, b.height) / 2;
+    for (const el of rootEl.querySelectorAll('[data-amount]')) {
+      const s = getComputedStyle(el);
+      if (s.display === 'none' || s.visibility === 'hidden' || (el as HTMLElement).offsetParent === null || el.closest('[aria-hidden="true"], .sr-only')) continue;
+      const node = [...el.childNodes].find((n) => n.nodeType === Node.TEXT_NODE && /Rs/.test(n.textContent ?? ''));
+      if (!node) continue;
+      const text = node.textContent ?? '';
+      const at = text.indexOf('Rs');
+      const digit = text.slice(at + 2).search(/\d/);
+      if (digit < 0) continue;
+      const cur = firstRect(node, at, at + 2);
+      const num = firstRect(node, at + 2 + digit, at + 3 + digit);
+      if (!cur || !num || sameLine(cur, num)) continue;
+      // What stands before the currency, in document order inside the same paragraph-like container?
+      const container = el.parentElement?.closest(containers) ?? el.parentElement ?? el;
+      let before: DOMRect | null = null;
+      for (let i = at - 1; i >= 0 && !before; i--) if (!/\s/.test(text[i]!)) before = firstRect(node, i, i + 1);
+      if (!before) {
+        const walker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT);
+        for (let n = walker.nextNode(); n && n !== node; n = walker.nextNode()) {
+          const t = n.textContent ?? '';
+          for (let i = t.length - 1; i >= 0; i--) {
+            if (/\s/.test(t[i]!)) continue;
+            const r = firstRect(n, i, i + 1);
+            if (r) {
+              before = r;
+              break;
+            }
+          }
+        }
+      }
+      if (before && sameLine(before, cur)) out.push({ amount: text.trim(), text: (container.textContent ?? '').replace(/\s+/g, ' ').trim().slice(0, 80) });
+    }
+    return out;
+  }, LINE_CONTAINERS);
+}
+
+/**
+ * F-E10-07: text laid over a progress ring's arc. For every ProgressRing (`[role="img"]` holding an `svg` circle), the
+ * text inside the ring must stay within the ring's inner square (inside the stroke), and text beside it (the ring's
+ * parent's other children, such as a caption) must not overlap the ring at all.
+ */
+export async function ringOverlaps(scope: Page | Locator): Promise<Array<{ text: string; detail: string }>> {
+  const root = 'goto' in scope ? scope.locator('main') : scope;
+  return root.first().evaluate((rootEl: Element) => {
+    const out: Array<{ text: string; detail: string }> = [];
+    const textRects = (el: Element) => {
+      const rects: Array<{ r: DOMRect; text: string }> = [];
+      const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+      for (let n = walker.nextNode(); n; n = walker.nextNode()) {
+        const t = (n.textContent ?? '').trim();
+        if (!t || !n.parentElement) continue;
+        const s = getComputedStyle(n.parentElement);
+        if (s.display === 'none' || s.visibility === 'hidden') continue;
+        const range = document.createRange();
+        range.selectNodeContents(n);
+        for (const r of range.getClientRects()) if (r.width > 0.5 && r.height > 0.5) rects.push({ r, text: t.slice(0, 40) });
+      }
+      return rects;
+    };
+    for (const ring of rootEl.querySelectorAll('[role="img"]')) {
+      const svg = ring.querySelector(':scope > svg');
+      const circle = svg?.querySelector('circle');
+      if (!svg || !circle || (ring as HTMLElement).offsetParent === null) continue;
+      const box = svg.getBoundingClientRect();
+      const r = Number(circle.getAttribute('r'));
+      const stroke = Number(circle.getAttribute('stroke-width'));
+      const inner = r - stroke / 2;
+      const cx = box.left + box.width / 2;
+      const cy = box.top + box.height / 2;
+      for (const { r: t, text } of textRects(ring)) {
+        if (t.left < cx - inner - 1 || t.right > cx + inner + 1 || t.top < cy - inner - 1 || t.bottom > cy + inner + 1) out.push({ text, detail: `inside the ring: x ${Math.round(t.left)}\u2013${Math.round(t.right)}, y ${Math.round(t.top)}\u2013${Math.round(t.bottom)} beyond its inner square ${Math.round(cx - inner)}\u2013${Math.round(cx + inner)} \u00d7 ${Math.round(cy - inner)}\u2013${Math.round(cy + inner)}` });
+      }
+      for (const sibling of ring.parentElement ? [...ring.parentElement.children].filter((c) => c !== ring) : []) {
+        for (const { r: t, text } of textRects(sibling)) {
+          if (t.right > box.left + 1 && t.left < box.right - 1 && t.bottom > box.top + 1 && t.top < box.bottom - 1) out.push({ text, detail: `beside the ring, overlapping it: x ${Math.round(t.left)}\u2013${Math.round(t.right)}, y ${Math.round(t.top)}\u2013${Math.round(t.bottom)} over ${Math.round(box.left)}\u2013${Math.round(box.right)} \u00d7 ${Math.round(box.top)}\u2013${Math.round(box.bottom)}` });
+        }
+      }
+    }
+    return out;
+  });
+}
+// ---- end Wave 3 integration ----

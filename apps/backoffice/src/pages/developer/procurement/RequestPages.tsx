@@ -6,6 +6,7 @@ import { useState } from 'react';
 import { paisaOf as paisaText, moneyText } from '../payables/money';
 import {
   Amount,
+  InlineAmount,
   BlockedNote,
   CostCentreName,
   DateInput,
@@ -365,7 +366,7 @@ export function RequestWorkspacePage({ id }: { id: string }) {
                   <span className="min-w-0 space-y-0.5">
                     <bdi className="block font-medium break-words">{l.description}</bdi>
                     <span className="block text-xs text-muted">
-                      {category(l.category)} · <Qty value={l.quantity} uom={l.uom} /> × <Amount value={l.estimatedUnitPrice} />
+                      {category(l.category)} · <Qty value={l.quantity} uom={l.uom} /> × <InlineAmount value={l.estimatedUnitPrice} />
                     </span>
                   </span>
                   <Amount value={l.estimatedTotal} className="font-semibold @2xl:text-end" />

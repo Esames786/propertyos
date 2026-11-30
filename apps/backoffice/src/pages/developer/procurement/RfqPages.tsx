@@ -5,6 +5,8 @@ import { useState } from 'react';
 import { moneyText } from '../payables/money';
 import {
   Amount,
+  InlineAmount,
+  SepItem,
   ChoiceList,
   DateInput,
   DemoTag,
@@ -262,7 +264,13 @@ export function ComparisonPage({ id }: { id: string }) {
           <div className="space-y-2 text-sm" data-testid="proc-selection" data-lowest={r.selection.selectedIsLowest}>
             <p className="flex flex-wrap items-center gap-2">
               <BadgeCheck aria-hidden className="size-4 text-success" />
-              <bdi className="font-semibold">{r.selection.supplierName}</bdi> · <Ref value={r.selection.quoteRef} /> · <Amount value={r.selection.total} />
+              <bdi className="font-semibold">{r.selection.supplierName}</bdi>
+              <SepItem>
+                <Ref value={r.selection.quoteRef} />
+              </SepItem>
+              <SepItem>
+                <Amount value={r.selection.total} />
+              </SepItem>
             </p>
             <p>{t(r.selection.selectedIsLowest ? 'procurement:comparison.wasLowest' : 'procurement:comparison.wasNotLowest')}</p>
             <p className="rounded-tile bg-sunken p-2">
@@ -512,7 +520,10 @@ function SelectQuote({ rfq, quotes, onDone }: { rfq: RfqView; quotes: SupplierQu
             isDisabled: x.expired,
             label: (
               <span className="flex flex-wrap items-center gap-2">
-                <bdi className="font-medium">{x.supplier.name}</bdi> · <Amount value={x.total} />
+                <bdi className="font-medium">{x.supplier.name}</bdi>
+                <SepItem>
+                  <Amount value={x.total} />
+                </SepItem>
               </span>
             ),
             hint: [t('procurement:comparison.days', { count: x.deliveryDays }), x.lowest ? t('procurement:comparison.lowestHint') : '', x.expired ? t('procurement:comparison.expired') : ''].filter(Boolean).join(' · '),
@@ -657,7 +668,7 @@ function CreatePoDrawer({ rfq, onClose }: { rfq: RfqView; onClose: () => void })
         <InlineAlert tone="info">{t('procurement:comparison.createPoHint')}</InlineAlert>
         {rfq.selection && (
           <p className="text-sm">
-            {t('procurement:comparison.createPoFrom')} <Ref value={rfq.selection.quoteRef} /> · <Amount value={rfq.selection.total} className="font-semibold" />
+            {t('procurement:comparison.createPoFrom')} <Ref value={rfq.selection.quoteRef} /> · <InlineAmount value={rfq.selection.total} className="font-semibold" />
           </p>
         )}
         <DateInput id="proc-po-deliver" label={t('procurement:orders.deliverBy')} value={deliverBy} min={rfq.today} onChange={setDeliverBy} testId="proc-po-deliver" />

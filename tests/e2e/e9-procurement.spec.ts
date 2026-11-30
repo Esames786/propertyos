@@ -1,7 +1,7 @@
 import type { Page, TestInfo } from '@playwright/test';
 import { scanA11y } from '../support/axe';
 import { BO, expect, seed, test, type Locale, type PersonaId } from '../support/fixtures';
-import { brokenReferences, focusWalk, layoutProblems } from '../support/layout';
+import { brokenReferences, focusWalk, layoutProblems, orphanSeparators, splitCurrencies } from '../support/layout';
 import { VIEWPORTS } from '../support/viewports';
 
 /**
@@ -493,7 +493,10 @@ for (const locale of ['en-PK', 'ur-PK'] as const) {
       const problems = await layoutProblems(page);
       const overflow = await overflowOf(page);
       const refs = await brokenReferences(page);
-      if (problems.length || overflow > 0 || refs.length) found[name] = { problems, overflow, refs };
+      // Wave 3 integration (Issue #35 §6, N1 and N2): no currency split from its amount, no separator alone on a line.
+      const currencies = await splitCurrencies(page);
+      const separators = await orphanSeparators(page);
+      if (problems.length || overflow > 0 || refs.length || currencies.length || separators.length) found[name] = { problems, overflow, refs, currencies, separators };
     }
     expect(found, `${lang(locale)} 200 %`).toEqual({});
     // The comparison is a list here, not a table.

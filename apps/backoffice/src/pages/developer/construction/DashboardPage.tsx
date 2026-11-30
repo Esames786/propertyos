@@ -97,12 +97,18 @@ export function ProjectProgress({ p, className, headingLevel = 2 }: { p: ConDash
   return (
     <Panel className={className} headingLevel={headingLevel} title={t('construction:dashboard.progressTitle', { project: p.project.name })}>
       <div className="flex flex-wrap items-center gap-5" data-tour-id="con-progress" data-testid="con-progress" data-progress={p.progress}>
-        <ProgressRing value={p.progress} label={t('construction:dashboard.progressLabel', { project: p.project.name, percent: fmt.percent(p.progress) })}>
-          <span className="leading-none">
-            <Pct value={p.progress} className="block text-xl font-bold" />
-            <span className="text-mini text-muted">{t('construction:dashboard.certified')}</span>
+        {/* Wave 3 integration (F-E10-07): the caption sits under the ring, never on it. Inside the ring it wrapped onto
+            the arc in Urdu at 320 px with 200 % text. The ring's accessible name already says "… certified". */}
+        <div className="flex shrink-0 flex-col items-center gap-1" data-testid="con-progress-ring">
+          <ProgressRing value={p.progress} label={t('construction:dashboard.progressLabel', { project: p.project.name, percent: fmt.percent(p.progress) })}>
+            <span className="leading-none">
+              <Pct value={p.progress} className="block text-xl font-bold" />
+            </span>
+          </ProgressRing>
+          <span aria-hidden className="text-center text-mini text-muted" data-testid="con-progress-caption">
+            {t('construction:dashboard.certified')}
           </span>
-        </ProgressRing>
+        </div>
         <div className="min-w-0 flex-1 basis-48 space-y-1 text-sm">
           <p className="break-words text-text">{t('construction:dashboard.progressExplain')}</p>
           <p className="text-muted">{t('construction:dashboard.completion', { date: fmt.date(p.completion) })}</p>
