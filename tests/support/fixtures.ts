@@ -52,6 +52,9 @@ export type PersonaId =
   | 'lsp_site_engineer'
   | 'lsp_certifying_engineer'
   | 'lsp_comms_reviewer'
+  // Gate E.4 (candidate; owner decision E-06, provisional): the reservation maker and the hold-override supervisor.
+  | 'lsp_sales_executive'
+  | 'lsp_sales_supervisor'
   | 'supreme_admin'
   | 'commercial_approver'
   | 'platform_support';

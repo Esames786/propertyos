@@ -1,0 +1,27 @@
+{
+  "about": "Gate E.4 (candidate) reservation states and their words (owner decision E-12 open; E.6 verifies bank evidence, not built). No reservation reaches a confirmed state, and no state, badge or history line says Paid, Received (except in the mandated 'Proof received — awaiting bank evidence'), Confirmed or Booked.",
+  "states": ["reserved", "proof_received", "expired", "cancelled"],
+  "never": ["confirmed", "paid", "booked", "settled", "received"],
+  "labels": {
+    "en-PK": {
+      "reserved": "Reserved — token not verified",
+      "proof_received": "Proof received — awaiting bank evidence",
+      "expired": "Expired — never confirmed",
+      "cancelled": "Cancelled — nothing forfeited"
+    }
+  },
+  "allowedPhrases": ["Proof received — awaiting bank evidence"],
+  "bannedWords": ["paid", "received", "confirmed", "booked", "settled"],
+  "flow": [
+    { "step": "reserve", "state": "reserved", "unitHeld": true },
+    { "step": "token-proof", "state": "proof_received", "unitHeld": true },
+    { "step": "confirm", "status": 409, "code": "confirmation_not_available", "state": "proof_received" },
+    { "step": "cancel", "state": "cancelled", "unitHeld": false }
+  ],
+  "expiryFlow": [
+    { "step": "reserve", "state": "reserved" },
+    { "advanceMs": 172800000, "state": "expired", "unitHeld": false },
+    { "step": "token-proof", "status": 409, "code": "reservation_expired" },
+    { "step": "cancel", "status": 409, "code": "reservation_expired" }
+  ]
+}

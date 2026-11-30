@@ -25,6 +25,9 @@ export interface Persona {
     | 'lsp_site_engineer'
     | 'lsp_certifying_engineer'
     | 'lsp_comms_reviewer'
+    /** Gate E.4 (candidate; owner decision E-06, provisional): the reservation maker and the hold-override supervisor, both fictional. */
+    | 'lsp_sales_executive'
+    | 'lsp_sales_supervisor'
     | 'resident'
     | 'facility_manager'
     | 'society_admin'

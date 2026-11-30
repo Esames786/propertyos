@@ -47,6 +47,9 @@ describe('tenant roles', () => {
       ['site_engineer', ['lsp_site_engineer']],
       ['certifying_engineer', ['lsp_certifying_engineer']],
       ['communications_reviewer', ['lsp_comms_reviewer']],
+      // Gate E.4 (candidate; owner decision E-06, provisional): the reservation maker and the hold-override supervisor.
+      ['sales_executive', ['lsp_sales_executive']],
+      ['sales_supervisor', ['lsp_sales_supervisor']],
     ]);
     expect(rolesOf('tnt_alnoor', 'association').find((r) => r.id === 'accounts_officer')).toMatchObject({ starter: null, holders: ['alnoor_accounts'] });
     // Posting is finance's (owner decision, C.1 review): the building manager no longer holds it.

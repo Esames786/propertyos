@@ -416,6 +416,11 @@ export const PERMISSION_MODULE: Partial<Record<Permission, ModuleKey>> = {
   'construction.certify': 'construction',
   'construction.publication.approve': 'construction',
   // ---- end Gate E.10 ----
+  // ---- Gate E.4 (candidate) ----
+  // Holds and reservations are sales work, like `unit.hold` (owner decision E-07, provisional).
+  'unit.hold.override': 'sales',
+  'reservation.manage': 'sales',
+  // ---- end Gate E.4 ----
 };
 
 /** Something the UI offers (a menu item, action, tour step, link): its module and permission. */

@@ -146,7 +146,9 @@
     "match_exception.approve": "سہ طرفہ مطابقت کی استثنائیں منظور کریں",
     "construction.manage": "سنگِ میل منصوبے میں ترمیم، پیش رفت رپورٹس اور تعمیراتی اپ ڈیٹس کا مسودہ",
     "construction.certify": "منصوبے کی ترامیم منظور کرنا اور پیش رفت رپورٹس کی تصدیق",
-    "construction.publication.approve": "تعمیراتی اپ ڈیٹس کو اشاعت کے لیے منظور کرنا"
+    "construction.publication.approve": "تعمیراتی اپ ڈیٹس کو اشاعت کے لیے منظور کرنا",
+    "unit.hold.override": "وجہ کے ساتھ کسی ساتھی کا یونٹ ہولڈ ختم کرنا",
+    "reservation.manage": "اپنے ہولڈز سے یونٹ ریزرو کرنا اور ٹوکن کے ثبوت درج کرنا"
   },
   "hub": {
     "nav": {
@@ -194,7 +196,8 @@
       "match_exception": "مطابقت کی استثنا",
       "milestone": "سنگِ میل",
       "certification": "پیش رفت رپورٹ",
-      "construction_update": "تعمیراتی اپ ڈیٹ"
+      "construction_update": "تعمیراتی اپ ڈیٹ",
+      "reservation": "ریزرویشن"
     },
     "typesPlural": {
       "lead": "لیڈز",
@@ -228,7 +231,8 @@
       "match_exception": "مطابقت کی استثنائیں",
       "milestone": "سنگِ میل",
       "certification": "پیش رفت رپورٹس",
-      "construction_update": "تعمیراتی اپ ڈیٹس"
+      "construction_update": "تعمیراتی اپ ڈیٹس",
+      "reservation": "ریزرویشنز"
     },
     "today": "آج",
     "sessionNote": "صرف اس سائن اِن کے لیے محفوظ: سائن آؤٹ کرنے یا شناخت بدلنے سے یہ فہرست صاف ہو جاتی ہے۔ جو ریکارڈ آپ اب نہیں کھول سکتے وہ اس سے غائب ہو جاتا ہے۔",
@@ -336,7 +340,8 @@
         "goods_receipt_due": "خریداری کا آرڈر جس کی وصولی باقی ہے",
         "certification_review": "پیش رفت رپورٹ تصدیق کی منتظر ({{progress}} %)",
         "plan_review": "سنگِ میل منصوبے کی ترمیم {{version}} منظوری کی منتظر",
-        "update_review": "تعمیراتی اپ ڈیٹ جائزے کی منتظر"
+        "update_review": "تعمیراتی اپ ڈیٹ جائزے کی منتظر",
+        "token_proof": "ٹوکن کا ثبوت، بینک ثبوت کا منتظر"
       },
       "kindName": {
         "follow_up": "فالو اپس",
@@ -359,7 +364,8 @@
         "goods_receipt_due": "درج کرنے کے لیے وصولیاں",
         "certification_review": "تصدیقات",
         "plan_review": "منصوبے کی ترامیم",
-        "update_review": "اپ ڈیٹ جائزے"
+        "update_review": "اپ ڈیٹ جائزے",
+        "token_proof": "ٹوکن کے ثبوت"
       },
       "action": {
         "follow_up": "فالو اپ درج کریں",
@@ -382,7 +388,8 @@
         "goods_receipt_due": "وصولی درج کریں",
         "certification_review": "ثبوت دیکھیں",
         "plan_review": "ترمیم دیکھیں",
-        "update_review": "اپ ڈیٹ دیکھیں"
+        "update_review": "اپ ڈیٹ دیکھیں",
+        "token_proof": "ریزرویشن کھولیں"
       },
       "approvalItem": "{{label}}",
       "due": "مقررہ وقت {{when}}",
@@ -435,12 +442,14 @@
         "templates": "ٹیمپلیٹس اور پالیسیاں",
         "payables": "واجب الادا رقوم اور اخراجات",
         "procurement": "پروکیورمنٹ",
-        "construction": "تعمیرات"
+        "construction": "تعمیرات",
+        "reservations": "ریزرویشنز"
       },
       "you": "آپ",
       "more": "پرانی سرگرمی دکھائیں",
       "none": "اس مدت میں کوئی سرگرمی نہیں",
-      "noneBody": "طویل مدت چنیں، یا کام شروع کرنے کے لیے کوئی ریکارڈ کھولیں۔"
+      "noneBody": "طویل مدت چنیں، یا کام شروع کرنے کے لیے کوئی ریکارڈ کھولیں۔",
+      "colleague": "ایک ساتھی"
     },
     "related": {
       "rel": {
@@ -464,7 +473,9 @@
         "receipts": "سامان اور خدمات کی وصولیاں",
         "progressReports": "پیش رفت رپورٹس",
         "constructionUpdates": "تعمیراتی اپ ڈیٹس",
-        "milestone": "سنگِ میل"
+        "milestone": "سنگِ میل",
+        "unit": "یونٹ",
+        "lead": "لیڈ"
       },
       "documents_one": "دستاویزات ({{count}})",
       "documents_other": "دستاویزات ({{count}})",

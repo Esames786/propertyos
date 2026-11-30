@@ -1,0 +1,31 @@
+{
+  "about": "Gate E.4 (candidate) hold rules on the one hold store, at the fixture clock (vi fake Date). Owner decision E-11 is open: one active hold per unit, the illustrative 48 hours, no extension, release by the holder or by unit.hold.override with a reason. Every refusal leaves the store byte-identical.",
+  "clock": "2026-11-08T10:00:00.000Z",
+  "durationMs": 172800000,
+  "expiry": [
+    { "name": "one millisecond before its expiry the hold is active", "advanceMs": 172799999, "state": "active", "unitAvailable": false },
+    { "name": "at its expiry the hold is expired, never held", "advanceMs": 172800000, "state": "expired", "unitAvailable": true },
+    { "name": "a day after, still expired (reading never deletes it)", "advanceMs": 259200000, "state": "expired", "unitAvailable": true }
+  ],
+  "concurrency": [
+    { "name": "a second salesperson on the same unit gets the answer of an unavailable unit", "first": "lsp_sales_executive", "second": "lsp_sales_manager", "status": 409, "code": "unit_unavailable" },
+    { "name": "the same holder again gets the same answer", "first": "lsp_sales_executive", "second": "lsp_sales_executive", "status": 409, "code": "unit_unavailable" }
+  ],
+  "release": [
+    { "name": "the holder releases (E.2's canonical endpoint)", "by": "lsp_sales_executive", "status": 200, "ended": "released" },
+    { "name": "a colleague who may hold units: not found, holder never named", "by": "lsp_sales_manager", "status": 404, "code": "not_found" },
+    { "name": "a salesperson of the project: not found", "by": "sales", "status": 404, "code": "not_found" }
+  ],
+  "override": [
+    { "name": "the supervisor, with a reason", "by": "lsp_sales_supervisor", "reason": "Customer withdrew in writing; unit needed for the launch list", "status": 200, "ended": "cancelled" },
+    { "name": "a reason too short", "by": "lsp_sales_supervisor", "reason": "too short", "status": 422, "field": "reason", "code": "validation_failed" },
+    { "name": "no reason", "by": "lsp_sales_supervisor", "reason": "", "status": 422, "field": "reason", "code": "validation_failed" },
+    { "name": "without the override permission (refused by the transport)", "by": "lsp_sales_manager", "reason": "Customer withdrew in writing; unit needed", "status": 403, "code": "permission_missing" },
+    { "name": "a supervisor of another project: like a unit never issued", "by": "res_e4_gardens_sup", "reason": "Customer withdrew in writing; unit needed", "status": 404, "code": "not_found" },
+    { "name": "one's own hold is released, never overridden", "by": "res_e4_both", "holder": "res_e4_both", "reason": "Trying to override my own hold here", "status": 403, "code": "own_hold" }
+  ],
+  "extension": [
+    { "name": "the holder: not enabled (E-11), nothing changes", "by": "lsp_sales_executive", "status": 409, "code": "extension_not_enabled" },
+    { "name": "anyone else: not found", "by": "lsp_sales_manager", "status": 404, "code": "not_found" }
+  ]
+}

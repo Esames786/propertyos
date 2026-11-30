@@ -45,3 +45,6 @@ export * from './procurement'; // E.9: purchase requests, RFQs, supplier quotes,
 // ---- Gate E.10 (candidate) ----
 export * from './construction'; // E.10: milestones, certification, construction updates (publication off, E-21)
 // ---- end Gate E.10 ----
+// ---- Gate E.4 (candidate) ----
+export * from './reservations'; // E.4: unit holds and reservations (CRM-015…018; quotations are GPT's)
+// ---- end Gate E.4 ----

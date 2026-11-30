@@ -21,11 +21,46 @@ export interface DemoOverlay {
   visits: SiteVisit[];
   visitPatches: Record<string, Partial<SiteVisit>>;
   /** Unit holds placed in this session (unit id → hold). */
-  holds: Record<string, { leadId: string; leadRef: string; until: string; principalId?: string }>;
+  // Gate E.4 (candidate): `convertedTo` marks a hold made into a reservation (the unit stays held until it ends).
+  holds: Record<string, { leadId: string; leadRef: string; until: string; principalId?: string; convertedTo?: string }>;
+  // ---- Gate E.4 (candidate): the history of the one hold store ----
+  /** Holds that left `holds` (released, cancelled by an override, replaced after they lapsed, or ended with their reservation), oldest first. Append-only. */
+  holdHistory: EndedHold[];
+  // ---- end Gate E.4 ----
   workspace: WorkspaceProfile | null;
   /** Feature-owned state (e.g. the customer portal), created lazily with `section()`. */
   sections: Record<string, unknown>;
 }
+
+// ---- Gate E.4 (candidate): ended holds and hold ids ----
+/** How a hold left the store: by its holder, by an override with a reason, replaced after it lapsed, or with its reservation. */
+export type HoldEnding = 'released' | 'cancelled' | 'expired' | 'converted';
+
+export interface HoldEnd {
+  ended: HoldEnding;
+  endedAt: string;
+  /** The principal who ended it (absent for the clock's own expiry). */
+  endedBy?: string;
+  reason?: string;
+}
+
+/** A hold that ended, as kept in the store's history (never rewritten). */
+export interface EndedHold extends HoldEnd {
+  id: string;
+  unitId: string;
+  leadId: string;
+  leadRef: string;
+  until: string;
+  principalId?: string;
+  convertedTo?: string;
+}
+
+/**
+ * The id of a unit's n-th hold (`hld_<unit>_<n>`). Ids are derived, never stored on the hold in force: the hold now
+ * on a unit is that unit's (number of ended holds + 1)-th, and keeps that number when it ends.
+ */
+export const holdIdFor = (unitId: string, n: number): string => `hld_${unitId.replace(/^unt_/, '')}_${n}`;
+// ---- end Gate E.4 ----
 
 export const DEMO_STORE_KEY = 'demo:store:v2';
 
@@ -49,6 +84,7 @@ const empty = (): DemoOverlay => ({
   visits: [],
   visitPatches: {},
   holds: {},
+  holdHistory: [], // Gate E.4 (candidate)
   workspace: null,
   sections: {},
 });
@@ -215,14 +251,43 @@ export class DemoPartition {
   }
 
   hold(unitId: string, hold: DemoOverlay['holds'][string]): void {
+    // Gate E.4 (candidate): a hold is placed only when none is in force, so the record it replaces had lapsed (or
+    // lapsed with its reservation); it is kept in the history instead of being overwritten.
+    const previous = this.overlay.holds[unitId];
+    if (previous) this.archiveHold(unitId, previous, { ended: previous.convertedTo ? 'converted' : 'expired', endedAt: previous.until });
     this.overlay.holds[unitId] = hold;
     this.save();
   }
 
-  release(unitId: string): void {
+  /**
+   * Gate E.4 (candidate): ending a hold keeps it in the history. Without `end` (E.0's and E.2's release by the
+   * holder, who alone may release) it is "released" by its holder, now.
+   */
+  release(unitId: string, end?: HoldEnd): void {
+    const hold = this.overlay.holds[unitId];
+    if (hold) this.archiveHold(unitId, hold, end ?? { ended: 'released', endedAt: new Date().toISOString(), ...(hold.principalId ? { endedBy: hold.principalId } : {}) });
     delete this.overlay.holds[unitId];
     this.save();
   }
+
+  // ---- Gate E.4 (candidate): the history of the one hold store, and conversion into a reservation ----
+  /** Ended holds of this organisation, oldest first. */
+  holdHistory(): readonly EndedHold[] {
+    return this.overlay.holdHistory;
+  }
+
+  /** Marks the hold in force on a unit as made into a reservation (it keeps the unit until the reservation ends). */
+  convertHold(unitId: string, reservationId: string): void {
+    const hold = this.overlay.holds[unitId];
+    if (hold) hold.convertedTo = reservationId;
+    this.save();
+  }
+
+  private archiveHold(unitId: string, hold: DemoOverlay['holds'][string], end: HoldEnd): void {
+    const n = this.overlay.holdHistory.filter((h) => h.unitId === unitId).length + 1;
+    this.overlay.holdHistory.push({ id: holdIdFor(unitId, n), unitId, ...hold, ...end });
+  }
+  // ---- end Gate E.4 ----
 
   get workspace(): WorkspaceProfile | null {
     return this.overlay.workspace;

@@ -14,6 +14,9 @@ import { PROCUREMENT_ACTIVITY_SOURCE } from '../procurement/records';
 // ---- Gate E.10 (candidate) ----
 import { CONSTRUCTION_ACTIVITY_SOURCE } from '../construction/records';
 // ---- end Gate E.10 ----
+// ---- Gate E.4 (candidate) ----
+import { SELLING_ACTIVITY_SOURCE } from '../selling/records';
+// ---- end Gate E.4 ----
 
 /**
  * Gate E.13 recent activity (HOME-005), projected by the reader's scope before it is serialised
@@ -80,6 +83,8 @@ const SOURCES: readonly Source[] = [
   // ---- Gate E.10 (candidate): each construction record's own history, projected by the reader's scope. ----
   CONSTRUCTION_ACTIVITY_SOURCE,
   // ---- end Gate E.10 ----
+  // Gate E.4 (candidate): each reservation's own history, projected by the reader's scope.
+  SELLING_ACTIVITY_SOURCE,
 ];
 
 export function activityFor(ctx: HandlerContext, range: ActivityRange, group: ActivityGroup | 'all', who: 'all' | 'mine'): { items: ActivityItem[]; groups: ActivityGroup[] } {

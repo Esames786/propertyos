@@ -14,6 +14,9 @@ import { PROCUREMENT_RECORD_PROVIDERS } from '../procurement/records';
 // ---- Gate E.10 (candidate) ----
 import { CONSTRUCTION_RECORD_PROVIDERS } from '../construction/records';
 // ---- end Gate E.10 ----
+// ---- Gate E.4 (candidate) ----
+import { SELLING_RECORD_PROVIDERS } from '../selling/records';
+// ---- end Gate E.4 ----
 import { CORE_PROVIDERS, otherSearch, resolveWith, type RecordProvider } from './records';
 import { isFavourite } from './store';
 
@@ -26,13 +29,15 @@ import { isFavourite } from './store';
  */
 // Gate E.8 (integration candidate): PAYABLES_RECORD_PROVIDERS (supplier, bill, payment instruction, expense, budget) before CORE_PROVIDERS.
 // Gate E.10 (candidate): CONSTRUCTION_RECORD_PROVIDERS (milestone, certification, construction update) after E.8's (and E.9's).
-export const PROVIDERS: readonly RecordProvider[] = [...DOCUMENT_PROVIDERS, ...CRM_RECORD_PROVIDERS, ...INVENTORY_RECORD_PROVIDERS, ...LEDGER_RECORD_PROVIDERS, ...PAYABLES_RECORD_PROVIDERS, ...PROCUREMENT_RECORD_PROVIDERS /* Gate E.9 (candidate) */, /* Gate E.10 (candidate) */ ...CONSTRUCTION_RECORD_PROVIDERS, ...CORE_PROVIDERS];
+// Gate E.4 (candidate): SELLING_RECORD_PROVIDERS (reservation) after E.8's (and E.9's and E.10's), before CORE_PROVIDERS.
+export const PROVIDERS: readonly RecordProvider[] = [...DOCUMENT_PROVIDERS, ...CRM_RECORD_PROVIDERS, ...INVENTORY_RECORD_PROVIDERS, ...LEDGER_RECORD_PROVIDERS, ...PAYABLES_RECORD_PROVIDERS, ...PROCUREMENT_RECORD_PROVIDERS /* Gate E.9 (candidate) */, /* Gate E.10 (candidate) */ ...CONSTRUCTION_RECORD_PROVIDERS, /* Gate E.4 (candidate) */ ...SELLING_RECORD_PROVIDERS, ...CORE_PROVIDERS];
 
 export const resolveRecord = (ctx: HandlerContext, id: string): RecordRef | null => resolveWith(PROVIDERS, ctx, id);
 
 // Gate E.8 (integration candidate): supplier … budget, after the ledger's kinds.
 // Gate E.10 (candidate): milestone, certification, construction_update, after E.8's kinds (and E.9's).
-const TYPE_ORDER: readonly WorkspaceRecordType[] = ['document', 'lead', 'opportunity', 'visit', 'party', 'unit', 'project', 'storage', 'invoice', 'account', 'journal', 'supplier', 'supplier_bill', 'supplier_payment', 'expense', 'budget', 'purchase_request', 'rfq', 'purchase_order', 'goods_receipt', 'match_exception' /* Gate E.9 (candidate) */, /* Gate E.10 (candidate) */ 'milestone', 'certification', 'construction_update', 'lease', 'template', 'request', 'maintenance', 'pass', 'vehicle', 'notice', 'tenant'];
+// Gate E.4 (candidate): reservation, after the CRM's opportunity and visit.
+const TYPE_ORDER: readonly WorkspaceRecordType[] = ['document', 'lead', 'opportunity', 'visit', /* Gate E.4 (candidate) */ 'reservation', 'party', 'unit', 'project', 'storage', 'invoice', 'account', 'journal', 'supplier', 'supplier_bill', 'supplier_payment', 'expense', 'budget', 'purchase_request', 'rfq', 'purchase_order', 'goods_receipt', 'match_exception' /* Gate E.9 (candidate) */, /* Gate E.10 (candidate) */ 'milestone', 'certification', 'construction_update', 'lease', 'template', 'request', 'maintenance', 'pass', 'vehicle', 'notice', 'tenant'];
 const byTypeOrder = (a: WorkspaceRecordType, b: WorkspaceRecordType) => TYPE_ORDER.indexOf(a) - TYPE_ORDER.indexOf(b);
 
 export const PAGE_SIZE = 20;

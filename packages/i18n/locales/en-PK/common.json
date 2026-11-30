@@ -72,7 +72,9 @@
     "alnoor_admin": "Committee secretary",
     "landlord": "Landlord",
     "landlord_company": "Landlord (signs for a company)",
-    "lessee": "Tenant (rents a flat)"
+    "lessee": "Tenant (rents a flat)",
+    "lsp_sales_executive": "Hold units for your own leads, turn your hold into a reservation and record the token proof. Nothing is confirmed until bank evidence is verified.",
+    "lsp_sales_supervisor": "Release a colleague’s unit hold when it must end early, always with a reason. You never hold units yourself."
   },
   "welcomeBenefit": {
     "manager": "See every project, approve work and move anywhere quickly.",
@@ -220,7 +222,11 @@
     "unitHeld": "Held unit {{unit}} until {{until}}",
     "unitReleased": "Released the hold on unit {{unit}}",
     "followUpDone": "Completed the follow-up",
-    "followUpSet": "Set the next follow-up for {{at}}"
+    "followUpSet": "Set the next follow-up for {{at}}",
+    "unitHoldCancelled": "Cancelled the hold on unit {{unit}} (override, with a reason)",
+    "unitReserved": "Reserved unit {{unit}} ({{ref}}); token not verified",
+    "tokenProofReceived": "Recorded a token proof for {{ref}}; awaiting bank evidence",
+    "reservationCancelled": "Cancelled reservation {{ref}}; unit {{unit}} is available again"
   },
   "quickCreate": {
     "label": "Quick create",
@@ -321,7 +327,9 @@
     "invoice_matcher": "Invoice matching clerk",
     "site_engineer": "Site engineer",
     "certifying_engineer": "Certifying engineer",
-    "communications_reviewer": "Communications reviewer"
+    "communications_reviewer": "Communications reviewer",
+    "sales_executive": "Sales executive",
+    "sales_supervisor": "Sales supervisor"
   },
   "stepper": {
     "stepOf": "Step {{n}} of {{total}}",

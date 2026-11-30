@@ -27,6 +27,8 @@ const NEW_PERSONAS = ['lsp_sales_manager', 'lsp_project_manager', 'lsp_accounts'
   // ---- end Gate E.9 ----
   // Gate E.10 (candidate; E-06, provisional): the construction maker (Heights only) and its two checkers.
   'lsp_site_engineer', 'lsp_certifying_engineer', 'lsp_comms_reviewer',
+  // Gate E.4 (candidate; E-06, provisional): the reservation maker and the hold-override supervisor.
+  'lsp_sales_executive', 'lsp_sales_supervisor',
 ];
 /** The records clerk keeps one project's records only (E.13's project-limited document reader); E.8's budget holder one site's. */
 const SCOPE_OF: Record<string, 'all' | string[]> = { lsp_records_clerk: ['prj_heights'], lsp_budget_holder: ['prj_heights'], /* Gate E.9 (candidate): */ lsp_storekeeper: ['prj_heights'], /* Gate E.10 (candidate) */ lsp_site_engineer: ['prj_heights'] };
@@ -54,6 +56,14 @@ const E10_PAIRS = [
   { subject: 'publication', maker: 'construction.manage', checker: 'construction.publication.approve' },
 ];
 // ---- end Gate E.10 ----
+/**
+ * Gate E.4 (candidate; E-07/E-11/E-12, provisional): the holder of a unit never overrides holds, and the reservation
+ * maker who records a token proof never holds the evidence-review permission (E-12's checker is E.6's verification).
+ */
+const E4_PAIRS = [
+  { subject: 'hold_override', maker: 'unit.hold', checker: 'unit.hold.override' },
+  { subject: 'token_evidence', maker: 'reservation.manage', checker: 'finance.evidence.review' },
+];
 const L = datasetFor('tnt_larkspur')!;
 const heightsLead = L.leads.find((l) => l.projectId === 'prj_heights')!;
 const NEVER_LEAD = 'led_never_issued_e0';
@@ -98,6 +108,17 @@ describe('permissions and personas (E-06, E-07)', () => {
     }
   });
 
+  // ---- Gate E.4 (candidate; E-06/E-07, provisional) ----
+  it('Gate E.4: only the two new people hold the new hold and reservation permissions; no existing person, role or starter set does', () => {
+    const E4 = ['unit.hold.override', 'reservation.manage'];
+    const holders = (perm: string) => ALL_PERSONAS.filter((p) => p.permissions.includes(perm as never)).map((p) => p.id);
+    expect(holders('unit.hold.override')).toEqual(['lsp_sales_supervisor']);
+    expect(holders('reservation.manage')).toEqual(['lsp_sales_executive']);
+    for (const r of rolesOf('tnt_test_dev', 'developer')) expect(r.permissions.some((x) => E4.includes(x)), r.id).toBe(false);
+    for (const r of LARKSPUR_ERP_ROLES.filter((x) => !['sales_executive', 'sales_supervisor'].includes(x.id))) expect(r.permissions.some((x) => E4.includes(x)), r.id).toBe(false);
+  });
+  // ---- end Gate E.4 ----
+
   it('every developer starter set is unchanged (Larkspur and Crescent Bay change their own roles only)', () => {
     for (const r of rolesOf('tnt_test_dev', 'developer')) expect(r.permissions.some((x) => GATE_E.includes(x)), r.id).toBe(false);
   });
@@ -116,7 +137,7 @@ describe('permissions and personas (E-06, E-07)', () => {
   });
 
   it('every maker-checker pair is split: nobody holds both sides, and each side has a holder at Larkspur', () => {
-    for (const pair of [...table.pairs, ...E8_PAIRS, ...E9_PAIRS /* Gate E.9 (candidate) */, /* Gate E.10 (candidate) */ ...E10_PAIRS]) {
+    for (const pair of [...table.pairs, ...E8_PAIRS, ...E9_PAIRS /* Gate E.9 (candidate) */, /* Gate E.10 (candidate) */ ...E10_PAIRS, /* Gate E.4 (candidate) */ ...E4_PAIRS]) {
       for (const p of ALL_PERSONAS) expect(p.permissions.includes(pair.maker as never) && p.permissions.includes(pair.checker as never), `${pair.subject} ${p.id}`).toBe(false);
       const larkspur = PERSONAS.filter((p) => p.tenantId === 'tnt_larkspur');
       expect(larkspur.some((p) => p.permissions.includes(pair.maker as never)), pair.subject).toBe(true);

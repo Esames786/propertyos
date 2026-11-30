@@ -19,6 +19,9 @@ import { procurementTaskProviders } from '../procurement/records';
 // ---- Gate E.10 (candidate) ----
 import { constructionTaskProviders } from '../construction/records';
 // ---- end Gate E.10 ----
+// ---- Gate E.4 (candidate) ----
+import { sellingTaskProviders } from '../selling/records';
+// ---- end Gate E.4 ----
 
 /**
  * Gate E.13 task providers (HOME-002 my tasks, HOME-004 work queue). Each provider declares what it
@@ -224,6 +227,8 @@ const AREA_PROVIDERS: readonly TaskProvider[] = [
   // checkers who may decide them; never the maker's own (developer/construction/records.ts). ----
   ...constructionTaskProviders(),
   // ---- end Gate E.10 ----
+  // Gate E.4 (candidate): token proofs awaiting bank evidence (developer/selling/records.ts); hold expiry stays the one above.
+  ...sellingTaskProviders(urgencyOf),
 ];
 
 export function tasksFor(ctx: HandlerContext, scope: Scope): { items: TaskItem[]; kinds: TaskKind[] } {

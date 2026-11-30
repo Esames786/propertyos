@@ -248,7 +248,9 @@ describe('HOME-005 recent activity (scope-projected)', () => {
   it('filters by group and by who did it; Bilal sees CRM activity only', async () => {
     const s = e13Session('sales');
     const a = await s.get<ActivityResponse>('/workspace/activity', { range: '30d' });
-    expect(a.groups).toEqual(['crm']);
+    // Gate E.4 (candidate): reservations of his own leads are a group of their own (none exist in this session).
+    expect(a.groups).toEqual(['crm', 'reservations']);
+    expect(a.items.some((i) => i.group === 'reservations')).toBe(false);
     const mine = await s.get<ActivityResponse>('/workspace/activity', { range: '30d', who: 'mine' });
     expect(mine.items.every((i) => i.mine && i.actorName === 'Bilal Ahmed')).toBe(true);
   });

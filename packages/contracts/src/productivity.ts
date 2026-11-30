@@ -59,6 +59,10 @@ export const WORKSPACE_RECORD_TYPES = [
   'certification',
   'construction_update',
   // ---- end Gate E.10 ----
+  // ---- Gate E.4 (candidate) ----
+  // E.4's reservations (developer/selling/records.ts); holds stay a state of the unit record.
+  'reservation',
+  // ---- end Gate E.4 ----
 ] as const;
 export type WorkspaceRecordType = (typeof WORKSPACE_RECORD_TYPES)[number];
 
@@ -129,7 +133,7 @@ export interface SavedListResponse<T> {
 // Wave 1 integration (Issue #25): E.7's journals and E.2's project setups waiting for a second person.
 // Gate E.8 (integration candidate): the last four are E.8's approvals, for someone other than their maker (developer/payables/records.ts).
 // Gate E.10 (candidate): 'certification_review', 'plan_review' and 'update_review' are E.10's reviews (a report to certify, a plan revision, an update), never the maker's own.
-export const TASK_KINDS = ['follow_up', 'site_visit', 'hold_expiry', 'document_expiry', 'template_approval', 'template_returned', 'society_task', 'society_approval', 'journal_approval', 'project_activation', 'bill_approval', 'payment_approval', 'expense_approval', 'budget_approval', /* Gate E.9 (candidate): */ 'pr_approval', 'po_approval', 'match_exception_approval', 'goods_receipt_due', /* Gate E.10 (candidate): */ 'certification_review', 'plan_review', 'update_review'] as const;
+export const TASK_KINDS = ['follow_up', 'site_visit', 'hold_expiry', 'document_expiry', 'template_approval', 'template_returned', 'society_task', 'society_approval', 'journal_approval', 'project_activation', 'bill_approval', 'payment_approval', 'expense_approval', 'budget_approval', /* Gate E.9 (candidate): */ 'pr_approval', 'po_approval', 'match_exception_approval', 'goods_receipt_due', /* Gate E.10 (candidate): */ 'certification_review', 'plan_review', 'update_review', 'token_proof' /* Gate E.4 (candidate): a token proof awaiting bank evidence */] as const;
 export type TaskKind = (typeof TASK_KINDS)[number];
 
 export const TASK_URGENCIES = ['overdue', 'today', 'soon', 'later'] as const;
@@ -175,7 +179,7 @@ export interface WorkQueueResponse extends TasksResponse {
 export const ACTIVITY_RANGES = ['today', '7d', '30d'] as const;
 export type ActivityRange = (typeof ACTIVITY_RANGES)[number];
 
-export const ACTIVITY_GROUPS = ['crm', 'documents', 'templates', 'payables' /* Gate E.8 (integration candidate) */, 'procurement' /* Gate E.9 (candidate) */, 'construction' /* Gate E.10 (candidate) */] as const;
+export const ACTIVITY_GROUPS = ['crm', 'documents', 'templates', 'payables' /* Gate E.8 (integration candidate) */, 'procurement' /* Gate E.9 (candidate) */, 'construction' /* Gate E.10 (candidate) */, 'reservations' /* Gate E.4 (candidate) */] as const;
 export type ActivityGroup = (typeof ACTIVITY_GROUPS)[number];
 
 export interface ActivityItem {

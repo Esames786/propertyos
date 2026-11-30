@@ -146,7 +146,9 @@
     "match_exception.approve": "Approve three-way match exceptions",
     "construction.manage": "Draft milestone plan revisions, progress reports and construction updates",
     "construction.certify": "Approve plan revisions and certify progress reports",
-    "construction.publication.approve": "Approve construction updates for publication"
+    "construction.publication.approve": "Approve construction updates for publication",
+    "unit.hold.override": "Release a colleague’s unit hold, with a reason",
+    "reservation.manage": "Reserve units from your own holds and record token proofs"
   },
   "hub": {
     "nav": {
@@ -194,7 +196,8 @@
       "match_exception": "Match exception",
       "milestone": "Milestone",
       "certification": "Progress report",
-      "construction_update": "Construction update"
+      "construction_update": "Construction update",
+      "reservation": "Reservation"
     },
     "typesPlural": {
       "lead": "Leads",
@@ -228,7 +231,8 @@
       "match_exception": "Match exceptions",
       "milestone": "Milestones",
       "certification": "Progress reports",
-      "construction_update": "Construction updates"
+      "construction_update": "Construction updates",
+      "reservation": "Reservations"
     },
     "today": "Today",
     "sessionNote": "Kept for this sign-in only: signing out or switching identity clears this list. A record you can no longer open disappears from it.",
@@ -336,7 +340,8 @@
         "goods_receipt_due": "Purchase order still to receive",
         "certification_review": "Progress report waiting for certification ({{progress}} %)",
         "plan_review": "Milestone plan revision {{version}} waiting for approval",
-        "update_review": "Construction update waiting for review"
+        "update_review": "Construction update waiting for review",
+        "token_proof": "Token proof awaiting bank evidence"
       },
       "kindName": {
         "follow_up": "Follow-ups",
@@ -359,7 +364,8 @@
         "goods_receipt_due": "Receipts to record",
         "certification_review": "Certifications",
         "plan_review": "Plan revisions",
-        "update_review": "Update reviews"
+        "update_review": "Update reviews",
+        "token_proof": "Token proofs"
       },
       "action": {
         "follow_up": "Log follow-up",
@@ -382,7 +388,8 @@
         "goods_receipt_due": "Record receipt",
         "certification_review": "Review evidence",
         "plan_review": "Review revision",
-        "update_review": "Review update"
+        "update_review": "Review update",
+        "token_proof": "Open reservation"
       },
       "approvalItem": "{{label}}",
       "due": "Due {{when}}",
@@ -435,12 +442,14 @@
         "templates": "Templates and policies",
         "payables": "Payables and expenses",
         "procurement": "Procurement",
-        "construction": "Construction"
+        "construction": "Construction",
+        "reservations": "Reservations"
       },
       "you": "You",
       "more": "Show older activity",
       "none": "No activity in this period",
-      "noneBody": "Choose a longer period, or open a record to start working."
+      "noneBody": "Choose a longer period, or open a record to start working.",
+      "colleague": "A colleague"
     },
     "related": {
       "rel": {
@@ -464,7 +473,9 @@
         "receipts": "Goods and service receipts",
         "progressReports": "Progress reports",
         "constructionUpdates": "Construction updates",
-        "milestone": "Milestone"
+        "milestone": "Milestone",
+        "unit": "Unit",
+        "lead": "Lead"
       },
       "documents_one": "Documents ({{count}})",
       "documents_other": "Documents ({{count}})",

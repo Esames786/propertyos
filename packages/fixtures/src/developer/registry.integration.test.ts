@@ -5,6 +5,8 @@ import { DEVELOPER_AREA_HANDLERS, DEVELOPER_CORE_HANDLERS, DEVELOPER_HANDLERS } 
 import { DEV_INVENTORY_HANDLERS } from './inventory/handlers';
 import { LEDGER_HANDLERS } from './ledger/handlers';
 import { PAYABLES_HANDLERS } from './payables/handlers';
+// Gate E.4 (candidate)
+import { SELLING_HANDLERS } from './selling/handlers';
 import { E13_HANDLERS } from './workspace/handlers';
 import { PROVIDERS } from './workspace/registry';
 // ---- Gate E.3 (integration candidate) ----
@@ -42,6 +44,9 @@ describe('Wave 1 handler registry', () => {
       // ---- Gate E.10 (candidate) ----
       CONSTRUCTION_HANDLERS,
       // ---- end Gate E.10 ----
+      // ---- Gate E.4 (candidate) ----
+      SELLING_HANDLERS,
+      // ---- end Gate E.4 ----
     ]);
     expect(DEVELOPER_HANDLERS).toEqual([...DEVELOPER_CORE_HANDLERS, ...DEVELOPER_AREA_HANDLERS.flat()]);
     for (const h of DEVELOPER_HANDLERS) expect(HANDLERS.filter((x) => x === h), key(h)).toHaveLength(1);

@@ -18,6 +18,9 @@ import { PROCUREMENT_HANDLERS } from './procurement/handlers';
 // ---- Gate E.10 (candidate) ----
 import { CONSTRUCTION_HANDLERS } from './construction/handlers';
 // ---- end Gate E.10 ----
+// ---- Gate E.4 (candidate) ----
+import { SELLING_HANDLERS } from './selling/handlers';
+// ---- end Gate E.4 ----
 
 /**
  * Gate E.0 deliverable 6 (mock API): the developer ERP's handler registration point.
@@ -130,6 +133,9 @@ export const DEVELOPER_AREA_HANDLERS: ReadonlyArray<readonly Handler[]> = [
   // ---- Gate E.10 (candidate) ----
   CONSTRUCTION_HANDLERS, // E.10: milestones and their plan, progress certification, construction updates (publication off, E-21)
   // ---- end Gate E.10 ----
+  // ---- Gate E.4 (candidate) ----
+  SELLING_HANDLERS, // E.4: holds (list, unit drawer, override, conversion) and reservations (token proof, cancellation)
+  // ---- end Gate E.4 ----
 ];
 
 export const DEVELOPER_HANDLERS: readonly Handler[] = [...DEVELOPER_CORE_HANDLERS, ...DEVELOPER_AREA_HANDLERS.flat()];

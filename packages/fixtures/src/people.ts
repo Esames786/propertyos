@@ -153,6 +153,14 @@ export const PERSONAS: readonly Persona[] = [
   { id: 'lsp_certifying_engineer', tenantId: TENANT.id, principalId: 'usr_lsp_0031', app: 'backoffice', displayName: 'Rabia Siddiq', email: 'rabia.siddiq@example.com', ...holds(TENANT.id, 'certifying_engineer'), projectScope: 'all' },
   { id: 'lsp_comms_reviewer', tenantId: TENANT.id, principalId: 'usr_lsp_0032', app: 'backoffice', displayName: 'Kamil Hashmi', email: 'kamil.hashmi@example.com', ...holds(TENANT.id, 'communications_reviewer'), projectScope: 'all' },
   // ---- end Gate E.10 ----
+  // ---- Gate E.4 (candidate; owner decision E-06, provisional): holds and reservations, both fictional ----
+  // Areeba Shaikh, sales executive: works her own leads (assigned to her or created by her), holds units for them and
+  // converts her own active hold into a reservation, records the token proof and cancels with a reason. Never
+  // verifies evidence (E-12, E.6). Danish Malik, sales supervisor: releases a colleague's hold with a reason
+  // (E-11's override); he never holds units himself and sees no lead he is not assigned.
+  { id: 'lsp_sales_executive', tenantId: TENANT.id, principalId: 'usr_lsp_0050', app: 'backoffice', displayName: 'Areeba Shaikh', email: 'areeba.shaikh@example.com', ...holds(TENANT.id, 'sales_executive'), projectScope: 'all' },
+  { id: 'lsp_sales_supervisor', tenantId: TENANT.id, principalId: 'usr_lsp_0051', app: 'backoffice', displayName: 'Danish Malik', email: 'danish.malik@example.com', ...holds(TENANT.id, 'sales_supervisor'), projectScope: 'all' },
+  // ---- end Gate E.4 ----
   {
     id: 'resident',
     tenantId: TENANT.id,

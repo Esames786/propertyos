@@ -89,7 +89,8 @@ describe('one canonical set across the base, E.3 and E.8', () => {
     const text = source('apps/backoffice/src/prototype/routes.developer.tsx');
     const block = text.slice(text.indexOf('export const DEVELOPER_AREAS'), text.indexOf('export const DEVELOPER_ROUTES'));
     const areas = [...block.matchAll(/\{ area: '([a-z]+)'/g)].map((m) => m[1]);
-    expect(areas).toEqual(['crm', 'projects', 'inventory', 'ledger', 'workspace', 'documents', 'pricing', 'payables', /* Gate E.9 (candidate): */ 'procurement', /* Gate E.10 (candidate) */ 'construction']);
+    // Gate E.4 (candidate): then selling (holds and reservations; GPT's quotations join the same entry later).
+    expect(areas).toEqual(['crm', 'projects', 'inventory', 'ledger', 'workspace', 'documents', 'pricing', 'payables', /* Gate E.9 (candidate): */ 'procurement', /* Gate E.10 (candidate) */ 'construction', /* Gate E.4 (candidate) */ 'selling']);
   });
 
   // ---- Gate E.10 (candidate): construction stays DEV-only, as E.8 (edition licensing is an open owner decision). ----
@@ -109,7 +110,7 @@ describe('one canonical set across the base, E.3 and E.8', () => {
 
 describe('the E.13 record registry with E.8 beside the CRM, inventory and ledger providers', () => {
   it('every record kind has exactly one owner; E.3 drafts have none (and the shell posts no visit for them)', () => {
-    const samples = ['led_0001', 'opp_0001', 'vst_0001', 'pty_0001', 'unt_lh_a_0101', 'prj_heights', 'stg_lh_c01', 'gla_lsp_c1000', 'jnl_lsp_0001', 'doc_lsp_0001', 'dtp_lsp_001', 'inv_0001', 'sup_lsp_ravi', 'sbl_lsp_0001', 'spi_lsp_0001', 'exp_lsp_0001', 'bud_lsp_0001'];
+    const samples = ['led_0001', 'opp_0001', 'vst_0001', 'pty_0001', 'unt_lh_a_0101', 'prj_heights', 'stg_lh_c01', 'gla_lsp_c1000', 'jnl_lsp_0001', 'doc_lsp_0001', 'dtp_lsp_001', 'inv_0001', 'sup_lsp_ravi', 'sbl_lsp_0001', 'spi_lsp_0001', 'exp_lsp_0001', 'bud_lsp_0001', /* Gate E.4 (candidate) */ 'rsv_s1'];
     for (const id of samples) expect(PROVIDERS.filter((p) => p.owns(id)).length, id).toBe(1);
     for (const prefix of PRICING_DRAFT_ID_PREFIXES) expect(PROVIDERS.filter((p) => p.owns(`${prefix}000001`)).length, prefix).toBe(0);
     // The shell's visit rule names the same prefixes.

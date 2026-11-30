@@ -9,8 +9,12 @@ import { TOUR_LINKS } from '../nav.config';
 // ---- Gate E.9 (candidate) ----
 import { PROC_TOUR } from '../pages/developer/procurement/tour';
 // ---- end Gate E.9 ----
+// ---- Gate E.4 (candidate) ----
+import { HOLDS_TOUR } from '../pages/developer/selling/tour';
+// ---- end Gate E.4 ----
 
-const TOURS = [GLOBAL_TOUR, CRM_TOUR, LAB_TOUR, SOCIETY_TOUR, PROC_TOUR /* Gate E.9 (candidate): PROC-TOUR-001, procurement people only */, /* Gate E.10 (candidate): replayable, never offered automatically */ CONSTRUCTION_TOUR];
+// Gate E.4 (candidate): HOLDS_TOUR, the hold and reservation screens' replayable tour (never offered on its own).
+const TOURS = [GLOBAL_TOUR, CRM_TOUR, LAB_TOUR, SOCIETY_TOUR, PROC_TOUR /* Gate E.9 (candidate): PROC-TOUR-001, procurement people only */, /* Gate E.10 (candidate): replayable, never offered automatically */ CONSTRUCTION_TOUR, /* Gate E.4 (candidate) */ HOLDS_TOUR];
 
 /** A society's staff are welcomed with the building manager's tour (GUIDE-008); everyone else with the essentials. */
 const welcomeTourFor = (personaId: string) => (SOCIETY_TOUR.applicablePersonas.includes(personaId) ? SOCIETY_TOUR.id : GLOBAL_TOUR.id);
