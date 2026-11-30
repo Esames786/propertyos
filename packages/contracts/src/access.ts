@@ -401,6 +401,15 @@ export const PERMISSION_MODULE: Partial<Record<Permission, ModuleKey>> = {
   'budget.manage': 'payables',
   'budget.approve': 'payables',
   // ---- end Gate E.8 ----
+  // ---- Gate E.9 (candidate) ----
+  // Procurement (owner decision E-07, provisional): every E.9 permission is the procurement module's.
+  'procurement.manage': 'procurement',
+  'purchase_request.approve': 'procurement',
+  'purchase_order.approve': 'procurement',
+  'goods_receipt.record': 'procurement',
+  'procurement.match': 'procurement',
+  'match_exception.approve': 'procurement',
+  // ---- end Gate E.9 ----
 };
 
 /** Something the UI offers (a menu item, action, tour step, link): its module and permission. */

@@ -252,6 +252,19 @@ export const LARKSPUR_ERP_ROLES: readonly TenantRoleTemplate[] = withGateE8([
   larkspurRole('records_clerk', 'common:roles.records_clerk', ['project.context.use', 'lead.view', 'unit.view', 'customer.view', 'document.view', 'document.upload', 'document_template.manage'], 'lsp_records_clerk'),
   // Gate E.8 (integration candidate): the Larkspur Heights budget holder, cost-centre limited by project scope.
   larkspurRole('budget_holder', 'common:roles.budget_holder', ['project.context.use', 'expense.view', 'expense.create', 'budget.manage'], 'lsp_budget_holder'),
+  // ---- Gate E.9 (candidate): procurement (owner decisions E-06/E-07, provisional; conservative defaults) ----
+  // Four new fictional people, each with a role of its own, so every procurement pair is split between two
+  // people and no existing role or person gains anything (no starter set changes; D-INT-07 is not extended).
+  // None holds an E.8 permission: they read E.8's suppliers and bills through supplier.view only.
+  // Maker: raises purchase requests, RFQs, supplier quotes, the selection, purchase orders and amendments.
+  larkspurRole('procurement_officer', 'common:roles.procurement_officer', ['project.context.use', 'procurement.view', 'procurement.manage', 'supplier.view'], 'lsp_procurement_officer'),
+  // Checker: approves requests, orders, amendments and match exceptions that someone else prepared or raised.
+  larkspurRole('procurement_approver', 'common:roles.procurement_approver', ['project.context.use', 'procurement.view', 'purchase_request.approve', 'purchase_order.approve', 'match_exception.approve', 'supplier.view'], 'lsp_procurement_approver'),
+  // Records goods and service receipts for Larkspur Heights only (people.ts): no supplier or bill access.
+  larkspurRole('storekeeper', 'common:roles.storekeeper', ['project.context.use', 'procurement.view', 'goods_receipt.record'], 'lsp_storekeeper'),
+  // Matches supplier bills (E.8, read only) to orders and their receipts, and raises match exceptions.
+  larkspurRole('invoice_matcher', 'common:roles.invoice_matcher', ['project.context.use', 'procurement.view', 'procurement.match', 'supplier.view'], 'lsp_invoice_matcher'),
+  // ---- end Gate E.9 ----
 ]);
 
 const TENANT_ROLES: Readonly<Record<string, readonly TenantRoleTemplate[]>> = {

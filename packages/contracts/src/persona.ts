@@ -15,6 +15,12 @@ export interface Persona {
     | 'lsp_finance_controller'
     /** Gate E.8 (integration candidate; owner decision E-06, provisional): the Larkspur Heights budget holder (cost-centre limited). */
     | 'lsp_budget_holder'
+    // ---- Gate E.9 (candidate; owner decision E-06, provisional): procurement's officer, approver, Heights storekeeper and invoice matcher ----
+    | 'lsp_procurement_officer'
+    | 'lsp_procurement_approver'
+    | 'lsp_storekeeper'
+    | 'lsp_invoice_matcher'
+    // ---- end Gate E.9 ----
     | 'resident'
     | 'facility_manager'
     | 'society_admin'

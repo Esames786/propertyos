@@ -137,7 +137,13 @@
     "expense.view": "اخراجات اور بجٹ دیکھیں",
     "expense.approve": "اخراجات اور دعوے منظور کریں، نقدی کی گنتی کی گواہی دیں",
     "budget.manage": "بجٹ کے ورژن تیار کریں",
-    "budget.approve": "بجٹ کے ورژن منظور کریں"
+    "budget.approve": "بجٹ کے ورژن منظور کریں",
+    "procurement.manage": "خریداری کی درخواستیں، آر ایف کیو، سپلائر کوٹیشنز اور خریداری کے آرڈر بنائیں",
+    "purchase_request.approve": "خریداری کی درخواستیں منظور کریں",
+    "purchase_order.approve": "خریداری کے آرڈر اور ان کی ترامیم منظور کریں",
+    "goods_receipt.record": "سامان اور خدمات کی وصولی درج کریں",
+    "procurement.match": "سپلائر بلوں کو خریداری کے آرڈرز سے ملائیں",
+    "match_exception.approve": "سہ طرفہ مطابقت کی استثنائیں منظور کریں"
   },
   "hub": {
     "nav": {
@@ -177,7 +183,12 @@
       "supplier_bill": "سپلائر بل",
       "supplier_payment": "ادائیگی کی ہدایت",
       "expense": "خرچ",
-      "budget": "بجٹ"
+      "budget": "بجٹ",
+      "purchase_request": "خریداری کی درخواست",
+      "rfq": "کوٹیشن کی درخواست",
+      "purchase_order": "خریداری کا آرڈر",
+      "goods_receipt": "سامان یا خدمت کی وصولی",
+      "match_exception": "مطابقت کی استثنا"
     },
     "typesPlural": {
       "lead": "لیڈز",
@@ -203,7 +214,12 @@
       "supplier_bill": "سپلائر بل",
       "supplier_payment": "ادائیگی کی ہدایات",
       "expense": "اخراجات اور دعوے",
-      "budget": "بجٹ"
+      "budget": "بجٹ",
+      "purchase_request": "خریداری کی درخواستیں",
+      "rfq": "کوٹیشن کی درخواستیں",
+      "purchase_order": "خریداری کے آرڈرز",
+      "goods_receipt": "سامان اور خدمات کی وصولیاں",
+      "match_exception": "مطابقت کی استثنائیں"
     },
     "today": "آج",
     "sessionNote": "صرف اس سائن اِن کے لیے محفوظ: سائن آؤٹ کرنے یا شناخت بدلنے سے یہ فہرست صاف ہو جاتی ہے۔ جو ریکارڈ آپ اب نہیں کھول سکتے وہ اس سے غائب ہو جاتا ہے۔",
@@ -304,7 +320,11 @@
         "bill_approval": "منظوری کا منتظر سپلائر بل",
         "payment_approval": "منظوری کی منتظر ادائیگی کی ہدایت (ادائیگی نہیں)",
         "expense_approval": "منظوری کا منتظر خرچ",
-        "budget_approval": "منظوری کا منتظر بجٹ ورژن {{version}}"
+        "budget_approval": "منظوری کا منتظر بجٹ ورژن {{version}}",
+        "pr_approval": "منظوری کی منتظر خریداری کی درخواست",
+        "po_approval": "منظوری کا منتظر خریداری کا آرڈر (ایک وعدہ، خرچ نہیں)",
+        "match_exception_approval": "منظوری کی منتظر سہ طرفہ مطابقت کی استثنا",
+        "goods_receipt_due": "خریداری کا آرڈر جس کی وصولی باقی ہے"
       },
       "kindName": {
         "follow_up": "فالو اپس",
@@ -320,7 +340,11 @@
         "bill_approval": "بلوں کی منظوریاں",
         "payment_approval": "ادائیگی کی ہدایات کی منظوریاں",
         "expense_approval": "اخراجات کی منظوریاں",
-        "budget_approval": "بجٹ کی منظوریاں"
+        "budget_approval": "بجٹ کی منظوریاں",
+        "pr_approval": "خریداری کی درخواستوں کی منظوریاں",
+        "po_approval": "خریداری کے آرڈرز کی منظوریاں",
+        "match_exception_approval": "مطابقت کی استثناؤں کی منظوریاں",
+        "goods_receipt_due": "درج کرنے کے لیے وصولیاں"
       },
       "action": {
         "follow_up": "فالو اپ درج کریں",
@@ -336,7 +360,11 @@
         "bill_approval": "بل دیکھیں",
         "payment_approval": "ہدایت دیکھیں",
         "expense_approval": "خرچ دیکھیں",
-        "budget_approval": "بجٹ دیکھیں"
+        "budget_approval": "بجٹ دیکھیں",
+        "pr_approval": "درخواست دیکھیں",
+        "po_approval": "آرڈر دیکھیں",
+        "match_exception_approval": "استثنا دیکھیں",
+        "goods_receipt_due": "وصولی درج کریں"
       },
       "approvalItem": "{{label}}",
       "due": "مقررہ وقت {{when}}",
@@ -387,7 +415,8 @@
         "crm": "سیلز",
         "documents": "دستاویزات",
         "templates": "ٹیمپلیٹس اور پالیسیاں",
-        "payables": "واجب الادا رقوم اور اخراجات"
+        "payables": "واجب الادا رقوم اور اخراجات",
+        "procurement": "پروکیورمنٹ"
       },
       "you": "آپ",
       "more": "پرانی سرگرمی دکھائیں",
@@ -408,7 +437,12 @@
         "paymentInstructions": "ادائیگی کی ہدایات (تصفیہ نہیں ہوا)",
         "budgets": "وہ بجٹ جن میں یہ بل شمار ہوگا",
         "budget": "وہ بجٹ جس میں یہ خرچ شمار ہوگا",
-        "expenses": "اس لاگت مرکز کے اخراجات"
+        "expenses": "اس لاگت مرکز کے اخراجات",
+        "rfq": "کوٹیشن کی درخواست",
+        "purchaseRequest": "خریداری کی درخواست",
+        "purchaseOrder": "خریداری کا آرڈر",
+        "suppliers": "مدعو سپلائرز",
+        "receipts": "سامان اور خدمات کی وصولیاں"
       },
       "documents_one": "دستاویزات ({{count}})",
       "documents_other": "دستاویزات ({{count}})",

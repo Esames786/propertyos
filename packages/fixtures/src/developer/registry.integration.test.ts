@@ -10,6 +10,9 @@ import { PROVIDERS } from './workspace/registry';
 // ---- Gate E.3 (integration candidate) ----
 import { PRICING_HANDLERS } from './pricing/handlers';
 // ---- end Gate E.3 ----
+// ---- Gate E.9 (candidate) ----
+import { PROCUREMENT_HANDLERS } from './procurement/handlers';
+// ---- end Gate E.9 ----
 
 /**
  * Wave 1 integration (Issue #25): the mock API of the four Wave 1 slices goes through E.0's one registration
@@ -30,6 +33,9 @@ describe('Wave 1 handler registry', () => {
       // ---- Gate E.8 (integration candidate) ----
       PAYABLES_HANDLERS,
       // ---- end Gate E.8 ----
+      // ---- Gate E.9 (candidate) ----
+      PROCUREMENT_HANDLERS,
+      // ---- end Gate E.9 ----
     ]);
     expect(DEVELOPER_HANDLERS).toEqual([...DEVELOPER_CORE_HANDLERS, ...DEVELOPER_AREA_HANDLERS.flat()]);
     for (const h of DEVELOPER_HANDLERS) expect(HANDLERS.filter((x) => x === h), key(h)).toHaveLength(1);

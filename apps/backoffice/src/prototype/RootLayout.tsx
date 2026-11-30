@@ -3,8 +3,11 @@ import { NavigationProvider } from '@repo/ui';
 import { useCallback } from 'react';
 import { Outlet, ScrollRestoration, useHref, useLocation, useNavigate } from 'react-router';
 import { TOUR_LINKS } from '../nav.config';
+// ---- Gate E.9 (candidate) ----
+import { PROC_TOUR } from '../pages/developer/procurement/tour';
+// ---- end Gate E.9 ----
 
-const TOURS = [GLOBAL_TOUR, CRM_TOUR, LAB_TOUR, SOCIETY_TOUR];
+const TOURS = [GLOBAL_TOUR, CRM_TOUR, LAB_TOUR, SOCIETY_TOUR, PROC_TOUR /* Gate E.9 (candidate): PROC-TOUR-001, procurement people only */];
 
 /** A society's staff are welcomed with the building manager's tour (GUIDE-008); everyone else with the essentials. */
 const welcomeTourFor = (personaId: string) => (SOCIETY_TOUR.applicablePersonas.includes(personaId) ? SOCIETY_TOUR.id : GLOBAL_TOUR.id);

@@ -29,6 +29,9 @@ import { projectHistory, wholeOnly } from '../../projection';
 import { seesBank as seesBankFor } from '../ledger/scope';
 import { costCentreVisible, entityVisible, entityWhole, type ScopeNeed } from '../scope';
 import { developerState } from '../state';
+// ---- Gate E.9 (candidate) ----
+import { matchHoldsBill } from '../procurement/bridge';
+// ---- end Gate E.9 ----
 import { approvedVersion, BILL_FROM, BUDGET_FROM, can, EXPENSE_FROM, fiscalYearOf, instructable, instructedOn, lineTotal, LIVE_PAYMENTS, money, openVersion, PAYMENT_FROM, sum, paisa, supplierLedger } from './rules';
 import { payablesState, payablesStateForWrite, type PayablesState, type StoredBill, type StoredBudget, type StoredEvent, type StoredExpense, type StoredFloat, type StoredPayment, type StoredSupplier } from './state';
 
@@ -238,6 +241,9 @@ export function billView(p: Px, b: StoredBill): BillView {
   const maker = may(p, 'supplier.manage') && billVisible(p, b, SUP_MANAGE);
   const left = instructable(b, p.st.payments);
   const blocked = b.state === 'submitted' && decider && mine ? 'own_bill' : b.state === 'submitted' && !decider ? 'no_permission' : undefined;
+  // ---- Gate E.9 (candidate): held by its three-way match until a second person approves the exception (E-31) ----
+  const held = b.state === 'submitted' && matchHoldsBill(p.ctx, b.id);
+  // ---- end Gate E.9 ----
   return {
     ...billSummary(p, b),
     legalEntity: entityOf(p, b.legalEntityId),
@@ -258,13 +264,16 @@ export function billView(p: Px, b: StoredBill): BillView {
     history: b.history.map(event),
     actions: {
       submit: maker && can(BILL_FROM, 'submit', b.state),
-      approve: decider && !mine && can(BILL_FROM, 'approve', b.state),
+      approve: decider && !mine && can(BILL_FROM, 'approve', b.state) && !held, // Gate E.9 (candidate): `&& !held`
       reject: decider && !mine && can(BILL_FROM, 'reject', b.state),
       cancel: maker && can(BILL_FROM, 'cancel', b.state),
       instruct: maker && left > 0n,
       attach: maker && b.state === 'draft' && b.createdBy === who,
     },
     ...(blocked ? { blocked } : {}),
+    // ---- Gate E.9 (candidate) ----
+    ...(held ? { procurementHold: 'match_exception_required' as const } : {}),
+    // ---- end Gate E.9 ----
   };
 }
 

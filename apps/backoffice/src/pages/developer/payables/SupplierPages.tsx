@@ -58,6 +58,9 @@ import {
   WRAP,
 } from './apkit';
 import { FavouriteStar, PayRelated } from './connect';
+// ---- Gate E.9 (candidate) ----
+import { SupplierProcurementPanel } from '../procurement/connect';
+// ---- end Gate E.9 ----
 
 /**
  * Gate E.8 SUP-001 suppliers, SUP-002 Supplier 360 and SUP-007 supplier ledger (provisional, PARTIAL).
@@ -386,7 +389,10 @@ export function Supplier360Page({ id }: { id: string }) {
                 )}
               </Panel>
             )}
-            {(tab === 'orders' || tab === 'contracts') && (
+            {/* ---- Gate E.9 (candidate): the supplier's RFQs, quotes and purchase orders (procurement's own endpoint) ---- */}
+            {tab === 'orders' && <SupplierProcurementPanel supplierId={s.id} />}
+            {/* ---- end Gate E.9 ---- */}
+            {tab === 'contracts' /* Gate E.9 (candidate): was `(tab === 'orders' || tab === 'contracts')` */ && (
               <EmptyState title={t(`payables:supplier.${tab}Planned`)} body={t(`payables:supplier.${tab}PlannedBody`)} />
             )}
             {tab === 'projects' && (
